@@ -9,7 +9,6 @@ export type * from './types/hunk';
 export type * from './types/line';
 export type * from './types/magnitude';
 export type * from './types/operation';
-export type * from './types/renderer';
 export type * from './types/similarity';
 export type * from './types/tokenizer';
 
@@ -37,26 +36,21 @@ import { Inline } from './formatters/Inline';
 import { SideBySide } from './formatters/SideBySide';
 import { Unified } from './formatters/Unified';
 
-import { ANSI } from './renderers/ANSI';
-import { ASCII } from './renderers/ASCII';
-import { HTML } from './renderers/HTML';
-import { Markdown } from './renderers/Markdown';
-
 import { Diff } from './Diff';
 
 
 export {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
-  Custom, Diff, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
-  Inline, LCS, LineParser, Magnitude, Markdown, Myers, Patience,
+  Analyzer, Character, COMPARATORS, createComparator,
+  Custom, Diff, Engine, Heatmap, Histogram, Hunk, HuntSzymanski,
+  Inline, LCS, LineParser, Magnitude, Myers, Patience,
   SideBySide, Similarity, Unified, Word
 };
 
 
 export const diffJs = Object.assign( Diff, {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
-  Custom, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
-  Inline, LCS, LineParser, Magnitude, Markdown, Myers, Patience,
+  Analyzer, Character, COMPARATORS, createComparator,
+  Custom, Engine, Heatmap, Histogram, Hunk, HuntSzymanski,
+  Inline, LCS, LineParser, Magnitude, Myers, Patience,
   SideBySide, Similarity, Unified, Word
 } );
 
