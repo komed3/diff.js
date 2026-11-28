@@ -25,3 +25,15 @@ export interface SideBySideRender< O, P = void > {
   rows: RenderGenerator< SideBySideRowRender< O, P > >;
   all: () => O;
 }
+
+export interface UnifiedHunkRender< O, P = void > {
+  render: RenderFunction< O, P >;
+  header: RenderFunction< O, P >;
+  lines: RenderGenerator< InlineLineRender< O, P > >;
+  magnitude: RenderFunction< O, P >;
+}
+
+export interface UnifiedRender< O, P = void > {
+  hunks: RenderGenerator< UnifiedHunkRender< O, P > >;
+  all: () => O;
+}
