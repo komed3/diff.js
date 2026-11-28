@@ -37,3 +37,12 @@ export interface UnifiedRender< O, P = void > {
   hunks: RenderGenerator< UnifiedHunkRender< O, P > >;
   all: () => O;
 }
+
+export type RenderData< O, P = void > =
+  | InlineRender< O, P >
+  | SideBySideRender< O, P >
+  | UnifiedRender< O, P >;
+
+export interface Renderer< O, P = void > {
+  render () : RenderData< O, P >;
+}
