@@ -41,7 +41,6 @@ import { ANSI } from './renderers/ANSI';
 import { ASCII } from './renderers/ASCII';
 import { HTML } from './renderers/HTML';
 import { Markdown } from './renderers/Markdown';
-import { React } from './renderers/React';
 
 import { Diff } from './Diff';
 
@@ -50,7 +49,7 @@ export {
   Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
   Custom, Diff, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
   Inline, LCS, LineParser, Magnitude, Markdown, Myers, Patience,
-  React, SideBySide, Similarity, Unified, Word
+  SideBySide, Similarity, Unified, Word
 };
 
 
@@ -58,7 +57,7 @@ export const diffJs = Object.assign( Diff, {
   Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
   Custom, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
   Inline, LCS, LineParser, Magnitude, Markdown, Myers, Patience,
-  React, SideBySide, Similarity, Unified, Word
+  SideBySide, Similarity, Unified, Word
 } );
 
 export default diffJs;
