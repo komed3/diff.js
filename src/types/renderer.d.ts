@@ -1,48 +1,50 @@
-export type RenderFunction< O, P = void, N extends object = {} > = ( ( options?: P ) => O ) & N;
+export interface RenderOptions {}
+
+export type RenderFunction< O, N extends object = {} > = ( ( options?: unknown ) => O ) & N;
 
 export type RenderGenerator< F > = () => Generator< F, void, unknown >;
 
-export interface InlineTokenRender< O, P = void > {
-  tokens: RenderGenerator< RenderFunction< O, P > >;
+export interface InlineTokenRender< O > {
+  tokens: RenderGenerator< RenderFunction< O > >;
 }
 
-export interface InlineLineRender< O, P = void > extends InlineTokenRender< O, P > {
-  render: RenderFunction< O, P >;
+export interface InlineLineRender< O > extends InlineTokenRender< O > {
+  render: RenderFunction< O >;
 }
 
-export interface InlineRender< O, P = void > {
-  lines: RenderGenerator< InlineLineRender< O, P > >;
+export interface InlineRender< O > {
+  lines: RenderGenerator< InlineLineRender< O > >;
   all: () => O;
 }
 
-export interface SideBySideRowRender< O, P = void > {
-  render: RenderFunction< O, P >;
-  original: InlineLineRender< O, P > | null;
-  modified: InlineLineRender< O, P > | null;
+export interface SideBySideRowRender< O > {
+  render: RenderFunction< O >;
+  original: InlineLineRender< O > | null;
+  modified: InlineLineRender< O > | null;
 }
 
-export interface SideBySideRender< O, P = void > {
-  rows: RenderGenerator< SideBySideRowRender< O, P > >;
+export interface SideBySideRender< O > {
+  rows: RenderGenerator< SideBySideRowRender< O > >;
   all: () => O;
 }
 
-export interface UnifiedHunkRender< O, P = void > {
-  render: RenderFunction< O, P >;
-  header: RenderFunction< O, P >;
-  lines: RenderGenerator< InlineLineRender< O, P > >;
-  magnitude: RenderFunction< O, P >;
+export interface UnifiedHunkRender< O > {
+  render: RenderFunction< O >;
+  header: RenderFunction< O >;
+  lines: RenderGenerator< InlineLineRender< O > >;
+  magnitude: RenderFunction< O >;
 }
 
-export interface UnifiedRender< O, P = void > {
-  hunks: RenderGenerator< UnifiedHunkRender< O, P > >;
+export interface UnifiedRender< O > {
+  hunks: RenderGenerator< UnifiedHunkRender< O > >;
   all: () => O;
 }
 
-export type RenderData< O, P = void > =
-  | InlineRender< O, P >
-  | SideBySideRender< O, P >
-  | UnifiedRender< O, P >;
+export type RenderData< O > =
+  | InlineRender< O >
+  | SideBySideRender< O >
+  | UnifiedRender< O >;
 
-export interface Renderer< O, P = void > {
-  render () : RenderData< O, P >;
+export interface Renderer< O > {
+  render ( data: unknown ) : RenderData< O >;
 }
