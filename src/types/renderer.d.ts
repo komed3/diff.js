@@ -14,3 +14,14 @@ export interface InlineRender< O, P = void > {
   lines: RenderGenerator< InlineLineRender< O, P > >;
   all: () => O;
 }
+
+export interface SideBySideRowRender< O, P = void > {
+  render: RenderFunction< O, P >;
+  original: InlineLineRender< O, P > | null;
+  modified: InlineLineRender< O, P > | null;
+}
+
+export interface SideBySideRender< O, P = void > {
+  rows: RenderGenerator< SideBySideRowRender< O, P > >;
+  all: () => O;
+}
