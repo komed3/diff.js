@@ -1,5 +1,5 @@
-import type { FormatterData, InlineToken } from '../types/formatter';
-import type { Renderer, RenderGenerator, RenderOptions, RenderOutput, TokenRender } from '../types/renderer';
+import type { FormatSide, FormatterData, InlineLine, InlineToken } from '../types/formatter';
+import type { LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, TokenRender } from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
@@ -12,6 +12,14 @@ export class Base< O > implements Renderer< O > {
   private renderTokens ( tokens: readonly InlineToken[] ) : RenderGenerator< TokenRender< O > > {
     const render = this.renderToken.bind( this );
     return function* () { for ( const token of tokens ) yield render( token ) };
+  }
+
+  private renderLine ( { number, tokens }: InlineLine, side: FormatSide = 'inline' ) : LineRender< O > {
+    const render = this.renderTokens( tokens );
+
+    return Object.assign( () => this.options.line(
+      this.options.lineNumber( number, side ), Array.from( render(), token => token() ), side
+    ), { tokens: render } );
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
