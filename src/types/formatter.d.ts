@@ -50,13 +50,15 @@ export interface UnifiedOptions extends FormatterOptions {
   };
 }
 
+export interface UnifiedHunkMagnitude {
+  absolute?: MagnitudeAbsolute;
+  relative?: MagnitudeRelative;
+  percentage?: MagnitudePercentage;
+  boxes?: MagnitudeBoxes;
+}
+
 export interface UnifiedHunk< T extends TokenMeta = {} > extends HunkData< T > {
-  readonly magnitude: {
-    absolute?: MagnitudeAbsolute;
-    relative?: MagnitudeRelative;
-    percentage?: MagnitudePercentage;
-    boxes?: MagnitudeBoxes;
-  };
+  readonly magnitude: UnifiedHunkMagnitude;
 }
 
 export interface UnifiedData< T extends TokenMeta = {} > extends FormatterData {
