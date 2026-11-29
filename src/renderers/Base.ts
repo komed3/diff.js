@@ -32,12 +32,13 @@ export class Base< O > implements Renderer< O > {
     return function* () { for ( const token of tokens ) yield render( token ) };
   }
 
-  private renderLine ( { number, tokens }: InlineLine, token: boolean, width: number, side: FormatSide = 'inline' ) : LineRender< O > {
+  private renderLine ( { number, tokens, ending }: InlineLine, token: boolean, width: number, side: FormatSide = 'inline' ) : LineRender< O > {
     const render = token && this.renderTokens( tokens );
 
     return Object.assign(
-      () => this.options.line( this.options.lineNumber( number, width, side ), render ?
-        Array.from( render(), token => token() ) : tokens.map( ( { value } ) => value ), width, side ),
+      () => this.options.line( this.options.lineNumber( number, width, side ),
+        render ? Array.from( render(), token => token() ) : tokens.map( ( { value } ) => value ),
+        this.options.ending( ending, side ), width, side ),
       render && { tokens: render }
     );
   }
