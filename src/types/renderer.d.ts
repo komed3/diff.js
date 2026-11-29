@@ -37,14 +37,6 @@ export type UnifiedRender< O > = BaseRender< O, {
   hunks () : Generator< UnifiedHunkRender< O >, void, never >;
 } >;
 
-export interface Renderer< O > {
-  render < D extends FormatterData > ( data: D )
-    : D extends InlineData ? InlineRender< O >
-    : D extends SideBySideData ? SideBySideRender< O >
-    : D extends UnifiedData ? UnifiedRender< O >
-    : never;
-}
-
 export interface RenderOptions< O > {
   token?: { [ K in ( 'insert' | 'delete' | 'equal' ) ]?: ( value: string ) => O };
   lineNumber?: ( number: number, side: RenderSide ) => O;
@@ -59,4 +51,12 @@ export interface RenderOptions< O > {
   magnitude?: ( magnitude: UnifiedHunkMagnitude ) => O;
   hunk?: ( header: O, lines: O[], magnitude: O ) => O;
   hunks?: ( hunks: O[] ) => O;
+}
+
+export interface Renderer< O > {
+  render < D extends FormatterData > ( data: D )
+    : D extends InlineData ? InlineRender< O >
+    : D extends SideBySideData ? SideBySideRender< O >
+    : D extends UnifiedData ? UnifiedRender< O >
+    : never;
 }
