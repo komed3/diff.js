@@ -14,6 +14,17 @@ export type InlineRender< O > = BaseRender< O, {
   lines () : Generator< LineRender< O >, void, never >;
 } >;
 
+export interface InlineOptions< O > {
+  token?: {
+    insert?: ( value: string ) => O;
+    delete?: ( value: string ) => O;
+    eqal?: ( value: string ) => O;
+  };
+  lineNumber?: ( number: number ) => O;
+  line?: ( number: O, tokens: O[] ) => O;
+  render?: ( lines: O[] ) => O;
+}
+
 export type SideBySideRowRender< O > = BaseRender< O, {
   original: LineRender< O > | null;
   modified: LineRender< O > | null;
