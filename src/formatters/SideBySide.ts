@@ -9,10 +9,11 @@ export class SideBySide extends Base implements Formatter< SideBySideData > {
 
     for ( const line of lines ) {
       const { original, modified, operation: { original: os, modified: ms } } = line;
+      const ending = this.getEnding( line );
 
       rows.push( {
-        original: original ? { number: os.start + 1, tokens: this.formatLine( line, 'original' ) } : null,
-        modified: modified ? { number: ms.start + 1, tokens: this.formatLine( line, 'modified' ) } : null
+        original: original ? { number: os.start + 1, tokens: this.formatLine( line, 'original' ), ending } : null,
+        modified: modified ? { number: ms.start + 1, tokens: this.formatLine( line, 'modified' ), ending } : null
       } );
     }
 
