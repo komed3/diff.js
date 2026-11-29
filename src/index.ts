@@ -3,11 +3,14 @@ export type * from './types/analyze';
 export type * from './types/comparator';
 export type * from './types/context';
 export type * from './types/engine';
+export type * from './types/formatter';
+export type * from './types/group';
 export type * from './types/heatmap';
 export type * from './types/hunk';
 export type * from './types/line';
 export type * from './types/magnitude';
 export type * from './types/operation';
+export type * from './types/renderer';
 export type * from './types/similarity';
 export type * from './types/tokenizer';
 
