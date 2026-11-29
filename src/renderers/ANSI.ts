@@ -20,9 +20,9 @@ export class ANSI extends Base< string > implements Renderer< string > {
         this.escape( '+', '1;32' ) : side === 'original' ? this.escape( '-', '1;31' ) :
         ' ' } ${ tokens.join( '' ) }${ ending ? ` ${ ending }` : '' }`,
 
-      lines: ( lines ) => '',
+      lines: lines => lines.join( '\n' ),
 
-      row: ( original, modified ) => '',
+      row: ( o, m ) => [ o, m ].filter( Boolean ).join( '\n' ) + ( ( o && ! m ) || ( ! o && m ) ? '\n' : '' ),
       rows: ( rows ) => '',
 
       header: ( header ) => '',
