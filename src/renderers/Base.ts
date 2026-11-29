@@ -22,6 +22,11 @@ export class Base< O > implements Renderer< O > {
     ), { tokens: render } );
   }
 
+  private renderLines ( lines: readonly InlineLine[], side: FormatSide = 'inline' ) : RenderGenerator< LineRender< O > > {
+    const render = this.renderLine.bind( this );
+    return function* () { for ( const line of lines ) yield render( line, side ) };
+  }
+
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
