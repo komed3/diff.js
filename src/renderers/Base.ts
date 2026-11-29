@@ -11,6 +11,10 @@ import type {
 export class Base< O > implements Renderer< O > {
   protected readonly options: Required< RenderOptions< O > >;
 
+  protected signed ( value: number | null ) : string {
+    return value === null ? '' : `${ value > 0 ? '+' : '' }${ value }`;
+  }
+
   private getWidth ( data: InlineData | SideBySideData | UnifiedData ) : number {
     const lines = 'lines' in data ? data.lines : 'rows' in data
       ? data.rows.flatMap( ( { original: o, modified: m } ) => [ o, m ].filter( l => !! l ) )
