@@ -61,5 +61,5 @@ export interface UnifiedRenderOptions< O > extends RenderOptions< O > {
   header?: ( header: HunkHeader ) => O;
   magnitude?: ( magnitude: UnifiedHunkMagnitude ) => O;
   hunk?: ( header: O, lines: O[], magnitude: O ) => O;
-  render?: ( hunks: O[] ) => O;
+  document?: ( hunks: O[] ) => O;
 }
