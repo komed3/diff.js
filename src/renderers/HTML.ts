@@ -3,6 +3,12 @@ import { Base } from './Base';
 
 
 export class HTML extends Base< string > implements Renderer< string > {
+  private escape ( value: string ) : string {
+    return value.replace( /[&<>"']/g, char => ( {
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    } )[ char ]! );
+  }
+
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
       token: ( value, type ) => '',
