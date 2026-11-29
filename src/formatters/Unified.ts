@@ -21,16 +21,16 @@ export class Unified extends Base implements Formatter< UnifiedData > {
         const magnitude = new Magnitude( hunk ), lines: InlineLine[] = [];
 
         for ( const line of hunk.lines ) {
-          const { type, original, modified } = line.operation;
+          const { type, original, modified } = line.operation, ending = this.getEnding( line );
 
           if ( type === 'change' ) lines.push(
-            { number: original.start + 1, tokens: this.formatLine( line, 'original' ) },
-            { number: modified.start + 1, tokens: this.formatLine( line, 'modified' ) }
+            { number: original.start + 1, tokens: this.formatLine( line, 'original' ), ending },
+            { number: modified.start + 1, tokens: this.formatLine( line, 'modified' ), ending }
           );
 
           else lines.push( {
             number: ( type === 'delete' ? original.start : modified.start ) + 1,
-            tokens: this.formatLine( line )
+            tokens: this.formatLine( line ), ending
           } );
         }
 
