@@ -6,15 +6,15 @@ export class ASCII extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
       token: ( value, type ) => ( type === 'insert' ? '+' : type === 'delete' ? '-' : '' ) + value,
-      lineNumber: ( number, width, side ) => '',
+      lineNumber: ( number, width ) => String( number ).padStart( width ),
       line: ( number, tokens, side ) => '',
 
-      lines: ( lines ) => '',
+      lines: lines => lines.join( '\n' ),
 
       row: ( original, modified ) => '',
-      rows: ( rows ) => '',
+      rows: rows => rows.join( '\n' ),
 
-      header: ( header ) => '',
+      header: ( { original: o, modified: m } ) => `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`,
       magnitude: ( magnitude ) => '',
       hunk: ( header, lines, magnitude ) => '',
       hunks: ( hunks ) => ''
