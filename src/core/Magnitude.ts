@@ -85,7 +85,7 @@ export class Magnitude {
       seg[ index ]++, amounts[ index ] = 0, remaining--;
     }
 
-    return { value, baseValue, insert, delete: del, change: c, total, segments: [
+    return { value, baseValue, insert: insert + c, delete: del + c, total, segments: [
       seg[ 0 ], seg[ 1 ], seg[ 2 ], total - seg.reduce( ( a, b ) => a + b, 0 )
     ] };
   }
