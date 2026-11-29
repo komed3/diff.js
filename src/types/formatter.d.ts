@@ -22,9 +22,15 @@ export interface InlineToken {
   readonly value: string;
 }
 
+export interface InlineEnding {
+  readonly original: string | null;
+  readonly modified: string | null;
+}
+
 export interface InlineLine {
   readonly number: number;
   readonly tokens: readonly InlineToken[];
+  readonly ending: InlineEnding;
 }
 
 export interface InlineData extends FormatterData {
