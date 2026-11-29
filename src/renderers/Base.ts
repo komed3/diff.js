@@ -24,7 +24,7 @@ export class Base< O > implements Renderer< O > {
     const render = this.renderTokens( tokens );
 
     return Object.assign(
-      () => this.options.line( this.options.lineNumber( number, side ), Array.from( render(), token => token() ), side ),
+      () => this.options.line( this.options.lineNumber( number, 0, side ), Array.from( render(), token => token() ), side ),
       { tokens: render }
     );
   }
