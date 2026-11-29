@@ -86,4 +86,13 @@ test( 'Unified', async t => {
       [ 'equal', 'delete', 'equal', 'insert' ]
     );
   } );
+
+  await t.test( 'carries both endings on unified change lines', () => {
+    const { hunks } = format( 'text\n', 'text\r\n', { context: 0 } );
+
+    assert.deepEqual( hunks[ 0 ].lines, [
+      { number: 1, tokens: [ { type: 'delete', value: 'text' } ], ending: { original: '\n', modified: '\r\n' } },
+      { number: 1, tokens: [ { type: 'insert', value: 'text' } ], ending: { original: '\n', modified: '\r\n' } }
+    ] );
+  } );
 } );
