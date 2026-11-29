@@ -28,7 +28,7 @@ export class ANSI extends Base< string > implements Renderer< string > {
       header: ( { original: o, modified: m } ) =>
         this.escape( `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`, '1;36' ),
       magnitude: ( magnitude ) => '',
-      hunk: ( header, lines, magnitude ) => '',
+      hunk: ( header, lines, mag ) => `${ header }${ mag.length ? `  ${ mag }` : '' }\n${ lines.join( '\n\n' ) }\n`,
       hunks: hunks => hunks.join( '\n\n' )
     } );
   }
