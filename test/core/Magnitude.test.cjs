@@ -41,7 +41,7 @@ test( 'Magnitude', async t => {
     const [ magnitude ] = analyze( 'a\nold\nremoved\nb\n', 'a\nnew\nb\nadded\n' );
 
     assert.deepEqual( magnitude.boxes( { total: 8 } ), {
-      value: 1, baseValue: 4, insert: 1, delete: 1, change: 1, segments: [ 2, 2, 0, 4 ], total: 8
+      value: 1, baseValue: 4, insert: 2, delete: 2, segments: [ 2, 2, 0, 4 ], total: 8
     } );
   } );
 
@@ -49,7 +49,7 @@ test( 'Magnitude', async t => {
     const [ magnitude ] = analyze( 'old', 'new' );
 
     assert.deepEqual( magnitude.boxes( { change: true } ), {
-      value: 1, baseValue: 1, insert: 0, delete: 0, change: 1, segments: [ 0, 0, 1, 4 ], total: 5
+      value: 1, baseValue: 1, insert: 1, delete: 1, segments: [ 0, 0, 1, 4 ], total: 5
     } );
   } );
 
@@ -57,7 +57,7 @@ test( 'Magnitude', async t => {
     const [ magnitude ] = analyze( 'a\nold\nb', 'a\nnew\nb' );
 
     assert.deepEqual( magnitude.boxes(), {
-      value: 1, baseValue: 3, insert: 0, delete: 0, change: 1, segments: [ 1, 1, 0, 3 ], total: 5
+      value: 1, baseValue: 3, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5
     } );
   } );
 
@@ -67,7 +67,7 @@ test( 'Magnitude', async t => {
     assert.equal( magnitudes.length, 2 );
 
     for ( const magnitude of magnitudes ) assert.deepEqual( magnitude.boxes(), {
-      value: 1, baseValue: 1, insert: 0, delete: 0, change: 1, segments: [ 1, 1, 0, 3 ], total: 5
+      value: 1, baseValue: 1, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5
     } );
   } );
 
@@ -78,7 +78,7 @@ test( 'Magnitude', async t => {
     assert.deepEqual( magnitude.percentage( { base: 0 } ), { value: 0, baseValue: 0, percentage: null } );
 
     assert.deepEqual( magnitude.boxes( { base: 0 } ), {
-      value: 0, baseValue: 0, insert: 0, delete: 0, change: 0, segments: [ 0, 0, 0, 5 ], total: 5
+      value: 0, baseValue: 0, insert: 0, delete: 0, segments: [ 0, 0, 0, 5 ], total: 5
     } );
   } );
 
