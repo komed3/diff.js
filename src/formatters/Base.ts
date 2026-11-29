@@ -2,20 +2,19 @@ import { Hunk } from '../core/Hunk';
 import type { LineScript, Result } from '../types/engine';
 import type { FormatSide, FormatterOptions, Granularity, InlineToken } from '../types/formatter';
 import type { HunkContext, HunkData } from '../types/hunk';
-import type { TokenMeta } from '../types/tokenizer';
 import { assertOption } from '../utils/assert';
 
 
-export class Base< T extends TokenMeta = {} > {
+export class Base {
   protected readonly granularity: Granularity;
   private readonly hunk: Hunk;
   private readonly context: HunkContext;
 
-  protected getHunks ( result: Result< T > ) : HunkData< T >[] {
+  protected getHunks ( result: Result ) : HunkData[] {
     return this.hunk.create( result );
   }
 
-  protected getLines ( result: Result< T > ) : LineScript< T >[] {
+  protected getLines ( result: Result ) : LineScript[] {
     return this.context === 'all' ? result.script : this.getHunks( result ).flatMap( ( { lines } ) => lines );
   }
 
@@ -27,7 +26,7 @@ export class Base< T extends TokenMeta = {} > {
     else tokens.push( { type, value } );
   }
 
-  protected formatLine ( { original, modified, operation: { type }, edit }: LineScript< T >, side: FormatSide = 'inline' ) : InlineToken[] {
+  protected formatLine ( { original, modified, operation: { type }, edit }: LineScript, side: FormatSide = 'inline' ) : InlineToken[] {
     const tokens: InlineToken[] = [];
 
     if ( type === 'change' && this.granularity === 'token' && edit ) {
