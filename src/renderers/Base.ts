@@ -1,5 +1,5 @@
-import type { FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow } from '../types/formatter';
-import type { InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, SideBySideRender, SideBySideRowRender, TokenRender } from '../types/renderer';
+import type { FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow, UnifiedHunk } from '../types/formatter';
+import type { InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, SideBySideRender, SideBySideRowRender, TokenRender, UnifiedHunkRender } from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
@@ -54,6 +54,17 @@ export class Base< O > implements Renderer< O > {
     return Object.assign(
       () => this.options.rows( Array.from( renderRows(), row => row() ) ),
       { rows: renderRows }
+    );
+  }
+
+  private renderHunk ( { header, magnitude, lines }: UnifiedHunk ) : UnifiedHunkRender< O > {
+    const renderHeader = () => this.options.header( header );
+    const renderMagnitude = () => this.options.magnitude( magnitude );
+    const renderLines = this.renderLines( lines );
+
+    return Object.assign(
+      () => this.options.hunk( renderHeader(), Array.from( renderLines(), line => line() ), renderMagnitude() ),
+      { header: renderHeader, magnitude: renderMagnitude, lines: renderLines }
     );
   }
 
