@@ -35,4 +35,19 @@ test( 'ANSI', async t => {
     const data = formatInline( 'same\r\n', 'same\r\n', { context: 'all' } );
     assert.equal( render( data ), '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   same' );
   } );
+
+  await t.test( 'renders changed line endings', () => {
+    const data = formatInline( 'same\n', 'same\r\n', { context: 0 } );
+    assert.equal( render( data ), '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   samesame \x1b[33m[LF → CRLF]\x1b[0m' );
+  } );
+
+  await t.test( 'renders missing line endings as EOF', () => {
+    const data = formatInline( 'same\n', 'same', { context: 0 } );
+    assert.equal( render( data ), '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   samesame \x1b[33m[LF → EOF]\x1b[0m' );
+  } );
+
+  await t.test( 'renders side-by-side rows with side markers', () => {
+    const data = formatSideBySide( 'old', 'new' );
+    assert.equal( render( data ), '\x1b[2m1\x1b[0m   \x1b[1;31m-\x1b[0m old\n  \x1b[2m1\x1b[0m \x1b[1;32m+\x1b[0m new' );
+  } );
 } );
