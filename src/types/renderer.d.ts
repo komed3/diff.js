@@ -37,7 +37,7 @@ export type UnifiedRender< O > = Renderable< O, {
 
 export interface RenderOptions< O > {
   token?: ( value: string, type: 'equal' | 'insert' | 'delete' ) => O;
-  lineNumber?: ( number: number, side: FormatSide, width: number ) => O;
+  lineNumber?: ( number: number, width: number, side: FormatSide ) => O;
   line?: ( number: O, tokens: O[], side: FormatSide ) => O;
 
   lines?: ( lines: O[] ) => O;
