@@ -6,8 +6,8 @@ export class ANSI extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
       token: ( value, type ) => '',
-      lineNumber: ( number, side ) => '',
-      line: ( number, tokens, side ) => '',
+      lineNumber: ( number, side, operation ) => '',
+      line: ( number, tokens, side, operation ) => '',
 
       lines: ( lines ) => '',
 
