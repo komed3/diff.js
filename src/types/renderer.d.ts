@@ -2,6 +2,9 @@ import type { FormatterData, InlineData, SideBySideData, UnifiedData, UnifiedHun
 import type { HunkHeader } from './hunk';
 
 
+export type RenderSide = 'inline' | 'original' | 'modified';
+export type RenderFormat = 'inline' | 'sideBySide' | 'unified';
+
 export type RenderFn< O > = () => O;
 export type BaseRender< O, T = {} > = RenderFn< O > & T;
 
@@ -44,22 +47,16 @@ export interface Renderer< O > {
 
 export interface RenderOptions< O > {
   token?: { [ K in ( 'insert' | 'delete' | 'equal' ) ]?: ( value: string ) => O };
-  lineNumber?: ( number: number ) => O;
-  line?: ( number: O, tokens: O[] ) => O;
-}
+  lineNumber?: ( number: number, side: RenderSide ) => O;
+  line?: ( number: O, tokens: O[], side: RenderSide ) => O;
 
-export interface InlineOptions< O > extends RenderOptions< O > {
-  document?: ( lines: O[] ) => O;
-}
+  lines?: ( lines: O[] ) => O;
 
-export interface SideBySideOptions< O > extends RenderOptions< O > {
   row?: ( original: O, modified: O ) => O;
-  document?: ( rows: O[] ) => O;
-}
+  rows?: ( rows: O[] ) => O;
 
-export interface UnifiedRenderOptions< O > extends RenderOptions< O > {
   header?: ( header: HunkHeader ) => O;
   magnitude?: ( magnitude: UnifiedHunkMagnitude ) => O;
   hunk?: ( header: O, lines: O[], magnitude: O ) => O;
-  document?: ( hunks: O[] ) => O;
+  hunks?: ( hunks: O[] ) => O;
 }
