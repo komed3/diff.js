@@ -38,4 +38,13 @@ test( 'ASCII', async t => {
     const data = formatUnified( 'first\nold\nmiddle\nremoved\nlast', 'first\nnew\nmiddle\nadded\nlast', { context: 0 } );
     assert.equal( render( data ), '@@ -2,1 +2,1 @@\n2 2   old\n\n2 2   new\n\n\n@@ -4,1 +4,1 @@\n4 4   removed\n\n4 4   added\n' );
   } );
+
+  await t.test( 'renders requested magnitudes', () => {
+    const data = formatUnified( 'first\nold\nlast', 'first\nnew\nlast', { context: 1, magnitude: { percentage: {}, boxes: {} } } );
+    const { magnitude } = data.hunks[ 0 ], output = render( data );
+
+    assert.deepEqual( magnitude.percentage, { value: 1, baseValue: 3, percentage: 33.3 } );
+    assert.deepEqual( magnitude.boxes, { value: 1, baseValue: 3, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5 } );
+    assert.ok( output.startsWith( '@@ -1,3 +1,3 @@  +33.3% +1 -1 [+-   ]\n' ) );
+  } );
 } );
