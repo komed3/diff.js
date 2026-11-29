@@ -15,6 +15,10 @@ export class Base< O > implements Renderer< O > {
     return value === null ? '' : `${ value > 0 ? '+' : value < 0 ? '' : '±' }${ value }`;
   }
 
+  protected endingLabel ( ending: string ) : string {
+    return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
+  }
+
   private getWidth ( data: InlineData | SideBySideData | UnifiedData ) : number {
     const lines = 'lines' in data ? data.lines : 'rows' in data
       ? data.rows.flatMap( ( { original: o, modified: m } ) => [ o, m ].filter( l => !! l ) )
