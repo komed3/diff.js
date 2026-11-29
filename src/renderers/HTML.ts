@@ -7,7 +7,8 @@ export class HTML extends Base< string > implements Renderer< string > {
     super( options, {
       token: ( value, type ) => '',
       lineNumber: ( number, width, side ) => '',
-      line: ( number, tokens, side ) => '',
+      ending: ( ending, side ) => '',
+      line: ( number, tokens, ending, width, side ) => '',
 
       lines: ( lines ) => '',
 
