@@ -29,9 +29,9 @@
     "unified-diff",
     "side-by-side",
     "html",
-    "markdown",
-    "react",
-    "cli"
+    "cli",
+    "ascii",
+    "ansi"
   ],
   "repository": {
     "type": "git",
