@@ -18,21 +18,24 @@ test( 'SideBySide', async t => {
   await t.test( 'aligns changed and unchanged lines', () => {
     const { rows } = format( 'first\nold\nlast', 'first\nnew\nlast', { context: 'all' } );
 
-    assert.deepEqual( rows.map( ( { original, modified } ) => [
-      original?.number, original?.tokens, modified?.number, modified?.tokens
-    ] ), [
-      [ 1, [ { type: 'equal', value: 'first\n' } ], 1, [ { type: 'equal', value: 'first\n' } ] ],
-      [ 2, [ { type: 'delete', value: 'old\n' } ], 2, [ { type: 'insert', value: 'new\n' } ] ],
-      [ 3, [ { type: 'equal', value: 'last' } ], 3, [ { type: 'equal', value: 'last' } ] ]
-    ] );
+    assert.deepEqual( rows, [ {
+      original: { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' } },
+      modified: { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' } }
+    }, {
+      original: { number: 2, tokens: [ { type: 'delete', value: 'old' } ], ending: { original: '\n', modified: '\n' } },
+      modified: { number: 2, tokens: [ { type: 'insert', value: 'new' } ], ending: { original: '\n', modified: '\n' } }
+    }, {
+      original: { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' } },
+      modified: { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' } }
+    } ] );
   } );
 
   await t.test( 'keeps inserted and deleted lines on their own sides', () => {
     const { rows } = format( 'first\nremoved\nlast', 'first\nadded\nlast', { context: 0 } );
 
     assert.deepEqual( rows, [ {
-      original: { number: 2, tokens: [ { type: 'delete', value: 'removed\n' } ] },
-      modified: { number: 2, tokens: [ { type: 'insert', value: 'added\n' } ] }
+      original: { number: 2, tokens: [ { type: 'delete', value: 'removed' } ], ending: { original: '\n', modified: '\n' } },
+      modified: { number: 2, tokens: [ { type: 'insert', value: 'added' } ], ending: { original: '\n', modified: '\n' } }
     } ] );
   } );
 
@@ -51,8 +54,25 @@ test( 'SideBySide', async t => {
     } );
 
     assert.deepEqual( rows, [ {
-      original: { number: 1, tokens: [ { type: 'equal', value: 'hello ' }, { type: 'delete', value: 'world' } ] },
-      modified: { number: 1, tokens: [ { type: 'equal', value: 'hello ' }, { type: 'insert', value: 'there' } ] }
+      original: {
+        number: 1,
+        tokens: [ { type: 'equal', value: 'hello ' }, { type: 'delete', value: 'world' } ],
+        ending: { original: '', modified: '' }
+      },
+      modified: {
+        number: 1,
+        tokens: [ { type: 'equal', value: 'hello ' }, { type: 'insert', value: 'there' } ],
+        ending: { original: '', modified: '' }
+      }
+    } ] );
+  } );
+
+  await t.test( 'carries both endings when they differ', () => {
+    const { rows } = format( 'text\n', 'text\r\n', { context: 0 } );
+
+    assert.deepEqual( rows, [ {
+      original: { number: 1, tokens: [ { type: 'delete', value: 'text' } ], ending: { original: '\n', modified: '\r\n' } },
+      modified: { number: 1, tokens: [ { type: 'insert', value: 'text' } ], ending: { original: '\n', modified: '\r\n' } }
     } ] );
   } );
 } );
