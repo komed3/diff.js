@@ -103,4 +103,11 @@ test( 'ANSI', async t => {
       '\x1b[2m2\x1b[0m   \x1b[1;31m-\x1b[0m removed\n'
     );
   } );
+
+  await t.test( 'preserves empty lines in changes', () => {
+    assert.equal(
+      render( formatSideBySide( 'first\nlast', 'first\n\nlast', { context: 0 } ) ),
+      '  \x1b[2m2\x1b[0m \x1b[1;32m+\x1b[0m \n'
+    );
+  } );
 } );
