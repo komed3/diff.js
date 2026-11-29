@@ -16,8 +16,8 @@ export class ASCII extends Base< string > implements Renderer< string > {
 
       header: ( { original: o, modified: m } ) => `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`,
       magnitude: ( magnitude ) => '',
-      hunk: ( header, lines, magnitude ) => '',
-      hunks: ( hunks ) => ''
+      hunk: ( header, lines, magnitude ) => `${ header }${ magnitude.length ? `  ${ magnitude }` : '' }\n${ lines }`,
+      hunks: ( hunks ) => hunks.join( '\n\n' )
     } );
   }
 }
