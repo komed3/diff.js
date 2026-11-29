@@ -77,12 +77,24 @@ test( 'ANSI', async t => {
   } );
 
   await t.test( 'renders requested magnitudes', () => {
-    const data = formatUnified( 'first\nold\nlast', 'first\nnew\nlast', { context: 1, magnitude: { percentage: {}, boxes: {} } } );
-    const output = render( data );
+    const data = formatUnified( 'first\nold\nlast', 'first\nnew\nlast', {
+      context: 1, magnitude: { percentage: {}, boxes: {} }
+    } );
 
-    assert.ok( output.startsWith(
+    assert.ok( render( data ).startsWith(
       '\x1b[1;36m@@ -1,3 +1,3 @@\x1b[0m  \x1b[36m33.3%\x1b[0m \x1b[32m+1\x1b[0m \x1b[31m-1\x1b[0m ' +
       '\x1b[32m■\x1b[0m\x1b[31m■\x1b[0m\x1b[90m■■■\x1b[0m\n'
+    ) );
+  } );
+
+  await t.test( 'renders changes with orange boxes when requested', () => {
+    const data = formatUnified( 'first\nold\nlast', 'first\nnew\nlast', {
+      context: 1, magnitude: { boxes: { change: true } }
+    } );
+
+    assert.ok( render( data ).startsWith(
+      '\x1b[1;36m@@ -1,3 +1,3 @@\x1b[0m  \x1b[32m+1\x1b[0m \x1b[31m-1\x1b[0m ' +
+      '\x1b[38;5;208m■\x1b[0m\x1b[90m■■■■\x1b[0m\n'
     ) );
   } );
 
