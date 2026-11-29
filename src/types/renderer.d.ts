@@ -9,7 +9,7 @@ export type Renderable< O, T = {} > = RenderFn< O > & T;
 export type TokenRender< O > = Renderable< O >;
 
 export type LineRender< O > = Renderable< O, {
-  tokens: RenderGenerator< TokenRender< O > >;
+  tokens?: RenderGenerator< TokenRender< O > >;
 } >;
 
 export type InlineRender< O > = Renderable< O, {
