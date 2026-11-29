@@ -31,4 +31,5 @@ require( './formatters/Unified.test.cjs' );
 
 // --- renderers ---
 
+require( './renderers/ANSI.test.cjs' );
 require( './renderers/ASCII.test.cjs' );
