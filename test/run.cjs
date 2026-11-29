@@ -28,3 +28,7 @@ require( './core/Similarity.test.cjs' );
 require( './formatters/Inline.test.cjs' );
 require( './formatters/SideBySide.test.cjs' );
 require( './formatters/Unified.test.cjs' );
+
+// --- renderers ---
+
+require( './renderers/ASCII.test.cjs' );
