@@ -1,11 +1,10 @@
 import { Magnitude } from '../core/Magnitude';
 import type { Result } from '../types/engine';
 import type { Formatter, InlineLine, UnifiedData, UnifiedOptions } from '../types/formatter';
-import type { TokenMeta } from '../types/tokenizer';
 import { Base } from './Base';
 
 
-export class Unified< T extends TokenMeta = {} > extends Base< T > implements Formatter< UnifiedData< T >, T > {
+export class Unified extends Base implements Formatter< UnifiedData > {
   private readonly magnitudeOptions: UnifiedOptions[ 'magnitude' ];
 
   public constructor ( options: UnifiedOptions = {} ) {
@@ -13,7 +12,7 @@ export class Unified< T extends TokenMeta = {} > extends Base< T > implements Fo
     this.magnitudeOptions = options.magnitude;
   }
 
-  public format ( result: Result< T > ) : UnifiedData< T > {
+  public format ( result: Result ) : UnifiedData {
     const { absolute, relative, percentage, boxes } = this.magnitudeOptions ?? {};
 
     return {
