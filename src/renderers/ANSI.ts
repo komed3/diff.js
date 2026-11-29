@@ -1,0 +1,23 @@
+import type { RenderOptions } from '../types/renderer';
+import { Base } from './Base';
+
+
+export class ANSI extends Base< string > {
+  public constructor ( options: RenderOptions< string > ) {
+    super( options, {
+      token: ( value, type ) => '',
+      lineNumber: ( number, side ) => '',
+      line: ( number, tokens, side ) => '',
+
+      lines: ( lines ) => '',
+
+      row: ( original, modified ) => '',
+      rows: ( rows ) => '',
+
+      header: ( header ) => '',
+      magnitude: ( magnitude ) => '',
+      hunk: ( header, lines, magnitude ) => '',
+      hunks: ( hunks ) => ''
+    } );
+  }
+}
