@@ -57,7 +57,8 @@ export interface UnifiedHunkMagnitude {
   boxes?: MagnitudeBoxes;
 }
 
-export interface UnifiedHunk< T extends TokenMeta = {} > extends HunkData< T > {
+export interface UnifiedHunk< T extends TokenMeta = {} > extends Omit< HunkData< T >, 'lines' > {
+  readonly lines: readonly InlineLine[];
   readonly magnitude: UnifiedHunkMagnitude;
 }
 
