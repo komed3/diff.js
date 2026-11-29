@@ -1,6 +1,6 @@
 import { Hunk } from '../core/Hunk';
 import type { LineScript, Result } from '../types/engine';
-import type { FormatSide, FormatterOptions, Granularity, InlineToken } from '../types/formatter';
+import type { FormatSide, FormatterOptions, Granularity, InlineEnding, InlineToken } from '../types/formatter';
 import type { HunkContext, HunkData } from '../types/hunk';
 import { assertOption } from '../utils/assert';
 
@@ -16,6 +16,10 @@ export class Base {
 
   protected getLines ( result: Result ) : LineScript[] {
     return this.context === 'all' ? result.script : this.getHunks( result ).flatMap( ( { lines } ) => lines );
+  }
+
+  protected getEnding ( { original, modified }: LineScript ) : InlineEnding {
+    return { original: original?.ending ?? null, modified: modified?.ending ?? null };
   }
 
   protected append ( tokens: InlineToken[], type: InlineToken[ 'type' ], value: string ) : void {
@@ -37,18 +41,12 @@ export class Base {
         const { start, length } = source === 'modified' ? m : o;
         this.append( tokens, t, edit[ source ].slice( start, start + length ).map( token => token.value ).join( '' ) );
       }
-
-      if ( original!.ending === modified!.ending ) this.append( tokens, 'equal', original!.ending );
-      else {
-        if ( side !== 'modified' ) this.append( tokens, 'delete', original!.ending );
-        if ( side !== 'original' ) this.append( tokens, 'insert', modified!.ending );
-      }
     } else if ( type === 'change' ) {
-      if ( side !== 'modified' ) this.append( tokens, 'delete', original!.value + original!.ending );
-      if ( side !== 'original' ) this.append( tokens, 'insert', modified!.value + modified!.ending );
+      if ( side !== 'modified' ) this.append( tokens, 'delete', original!.value );
+      if ( side !== 'original' ) this.append( tokens, 'insert', modified!.value );
     } else {
       const source = side === 'original' ? original : side === 'modified' ? modified : original ?? modified;
-      if ( source ) this.append( tokens, type, source.value + source.ending );
+      if ( source ) this.append( tokens, type, source.value );
     }
 
     return tokens;
