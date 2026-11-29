@@ -58,4 +58,13 @@ test( 'ANSI', async t => {
       '\x1b[2m1\x1b[0m \x1b[1;32m+\x1b[0m same \x1b[33m[LF → CRLF]\x1b[0m'
     );
   } );
+
+  await t.test( 'renders unified headers, lines and hunk separators', () => {
+    assert.equal(
+      render( formatUnified( 'first\nold\nmiddle\nremoved\nlast', 'first\nnew\nmiddle\nadded\nlast', { context: 0 } ) ),
+      '\x1b[1;36m@@ -2,1 +2,1 @@\x1b[0m\n\x1b[2m2\x1b[0m \x1b[2m2\x1b[0m   old\n\n\x1b[2m2\x1b[0m ' +
+      '\x1b[2m2\x1b[0m   new\n\n\n\x1b[1;36m@@ -4,1 +4,1 @@\x1b[0m\n\x1b[2m4\x1b[0m \x1b[2m4\x1b[0m   ' +
+      'removed\n\n\x1b[2m4\x1b[0m \x1b[2m4\x1b[0m   added\n'
+    );
+  } );
 } );
