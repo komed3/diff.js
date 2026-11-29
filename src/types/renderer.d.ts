@@ -2,7 +2,6 @@ import type { FormatterData, InlineData, SideBySideData, UnifiedData, UnifiedHun
 import type { HunkHeader } from './hunk';
 
 
-export type RenderOperation = 'equal' | 'insert' | 'delete';
 export type RenderSide = 'inline' | 'original' | 'modified';
 export type RenderFormat = 'inline' | 'sideBySide' | 'unified';
 
@@ -39,9 +38,9 @@ export type UnifiedRender< O > = BaseRender< O, {
 } >;
 
 export interface RenderOptions< O > {
-  token?: ( value: string, type: RenderOperation ) => O;
-  lineNumber?: ( number: number, side: RenderSide, operation?: RenderOperation ) => O;
-  line?: ( number: O, tokens: O[], side: RenderSide, operation?: RenderOperation ) => O;
+  token?: ( value: string, type: 'equal' | 'insert' | 'delete' ) => O;
+  lineNumber?: ( number: number, side: RenderSide ) => O;
+  line?: ( number: O, tokens: O[], side: RenderSide ) => O;
 
   lines?: ( lines: O[] ) => O;
 

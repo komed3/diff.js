@@ -6,8 +6,8 @@ export class ASCII extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
       token: ( value, type ) => ( type === 'insert' ? '+' : type === 'delete' ? '-' : '' ) + value,
-      lineNumber: ( number, side, operation ) => '',
-      line: ( number, tokens, side, operation ) => '',
+      lineNumber: ( number, side ) => '',
+      line: ( number, tokens, side ) => '',
 
       lines: ( lines ) => '',
 
