@@ -37,7 +37,6 @@ export interface MagnitudePercentage extends MagnitudeValue {
 export interface MagnitudeBoxes extends MagnitudeValue {
   readonly insert: number;
   readonly delete: number;
-  readonly change: number;
-  readonly segments: readonly [ number, number, number, number ];
+  readonly segments: readonly [ ins: number, del: number, change: number, empty: number ];
   readonly total: number;
 }
