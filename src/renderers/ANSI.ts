@@ -9,7 +9,7 @@ export class ANSI extends Base< string > implements Renderer< string > {
 
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
-      token: ( value, type ) => '',
+      token: ( v, t ) => t === 'insert' ? this.escape( v, '1;42;97' ) : t === 'delete' ? this.escape( v, '1;41;97' ) : v,
       lineNumber: ( number, width, side ) => '',
       ending: ( ending, side ) => '',
       line: ( number, tokens, ending, width, side ) => '',
