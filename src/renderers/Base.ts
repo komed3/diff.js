@@ -1,11 +1,10 @@
 import type {
-  FormatSide, FormatterData, InlineData, InlineLine, InlineToken,
-  SideBySideData, SideBySideRow, UnifiedData, UnifiedHunk
+  FormatSide, InlineData, InlineLine, InlineToken, SideBySideData,
+  SideBySideRow, UnifiedData, UnifiedHunk
 } from '../types/formatter';
 import type {
-  InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions,
-  RenderOutput, SideBySideRender, SideBySideRowRender, TokenRender,
-  UnifiedHunkRender, UnifiedRender
+  InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, SideBySideRender,
+  SideBySideRowRender, TokenRender, UnifiedHunkRender, UnifiedRender
 } from '../types/renderer';
 
 
@@ -89,10 +88,14 @@ export class Base< O > implements Renderer< O > {
     this.options = { ...defaultOptions, ...options };
   }
 
-  public render < D extends FormatterData > ( data: D ) : RenderOutput< O, D > {
-    if ( 'lines' in data ) return this.renderInline( data as InlineData ) as RenderOutput< O, D >;
-    if ( 'rows' in data ) return this.renderSideBySide( data as SideBySideData ) as RenderOutput< O, D >;
-    if ( 'hunks' in data ) return this.renderUnified( data as UnifiedData ) as RenderOutput< O, D >;
+  public render ( data: InlineData ) : InlineRender< O >;
+  public render ( data: SideBySideData ) : SideBySideRender< O >;
+  public render ( data: UnifiedData ) : UnifiedRender< O >;
+
+  public render ( data: InlineData | SideBySideData | UnifiedData ) {
+    if ( 'lines' in data ) return this.renderInline( data );
+    if ( 'rows' in data ) return this.renderSideBySide( data );
+    if ( 'hunks' in data ) return this.renderUnified( data );
 
     throw new TypeError( 'Unsupported formatter data' );
   }

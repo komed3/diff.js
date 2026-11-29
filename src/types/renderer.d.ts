@@ -1,4 +1,4 @@
-import type { FormatSide, FormatterData, InlineData, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
+import type { FormatSide, InlineData, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
 import type { HunkHeader } from './hunk';
 
 
@@ -51,12 +51,8 @@ export interface RenderOptions< O > {
   hunks?: ( hunks: O[] ) => O;
 }
 
-export type RenderOutput< O, D extends FormatterData > =
-  D extends InlineData ? InlineRender< O >
-    : D extends SideBySideData ? SideBySideRender< O >
-      : D extends UnifiedData ? UnifiedRender< O >
-        : never;
-
 export interface Renderer< O > {
-  render < D extends FormatterData > ( data: D ) : RenderOutput< O, D >;
+  render ( data: InlineData ) : InlineRender< O >;
+  render ( data: SideBySideData ) : SideBySideRender< O >;
+  render ( data: UnifiedData ) : UnifiedRender< O >;
 }
