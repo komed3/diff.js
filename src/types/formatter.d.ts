@@ -4,7 +4,6 @@ import type {
   MagnitudeAbsolute, MagnitudeBoxes, MagnitudeBoxesOptions, MagnitudeOptions,
   MagnitudePercentage, MagnitudePercentageOptions, MagnitudeRelative
 } from './magnitude';
-import type { TokenMeta } from './tokenizer';
 
 
 export type Granularity = 'line' | 'token';
@@ -57,15 +56,15 @@ export interface UnifiedHunkMagnitude {
   boxes?: MagnitudeBoxes;
 }
 
-export interface UnifiedHunk< T extends TokenMeta = {} > extends Omit< HunkData< T >, 'lines' > {
+export interface UnifiedHunk extends Omit< HunkData, 'lines' > {
   readonly lines: readonly InlineLine[];
   readonly magnitude: UnifiedHunkMagnitude;
 }
 
-export interface UnifiedData< T extends TokenMeta = {} > extends FormatterData {
-  readonly hunks: readonly UnifiedHunk< T >[];
+export interface UnifiedData extends FormatterData {
+  readonly hunks: readonly UnifiedHunk[];
 }
 
-export interface Formatter< O extends FormatterData, T extends TokenMeta = {} > {
-  format ( result: Result< T > ) : O;
+export interface Formatter< O extends FormatterData > {
+  format ( result: Result ) : O;
 }
