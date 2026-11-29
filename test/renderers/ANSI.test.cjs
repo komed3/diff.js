@@ -23,4 +23,11 @@ test( 'ANSI', async t => {
 
     assert.equal( output, '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   oldnew' );
   } );
+
+  await t.test( 'renders token edits from the configured tokenizer', () => {
+    assert.equal(
+      render( formatInline( 'hello world', 'hello there', { context: 0, granularity: 'token' }, { tokenizer: new Word() } ) ),
+      '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   hello \x1b[1;41;97mworld\x1b[0m\x1b[1;42;97mthere\x1b[0m'
+    );
+  } );
 } );
