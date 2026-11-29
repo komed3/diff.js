@@ -7,9 +7,11 @@ export class ASCII extends Base< string > implements Renderer< string > {
     super( options, {
       token: ( value, type ) => ( type === 'insert' ? '+' : type === 'delete' ? '-' : '' ) + value,
       lineNumber: ( number, width ) => String( number ).padStart( width ),
-      line: ( number, tokens, width, side ) => `${ side === 'original' ? `${ number } ${ ' '.repeat( width ) }` :
+      ending: ( { original, modified } ) => original === null || modified === null || original === modified ? '' :
+        `[${ this.endingLabel( original ) } -> ${ this.endingLabel( modified ) }]`,
+      line: ( number, tokens, ending, width, side ) => `${ side === 'original' ? `${ number } ${ ' '.repeat( width ) }` :
         side === 'modified' ? `${ ' '.repeat( width ) } ${ number }` : `${ number } ${ number }`
-      } ${ side === 'modified' ? '+' : side === 'original' ? '-' : ' ' } ${ tokens.join( '' ) }`,
+      } ${ side === 'modified' ? '+' : side === 'original' ? '-' : ' ' } ${ tokens.join( '' ) }${ ending ? ` ${ ending }` : '' }`,
 
       lines: lines => lines.join( '\n' ),
 
