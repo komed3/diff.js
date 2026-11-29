@@ -96,4 +96,11 @@ test( 'ANSI', async t => {
       '  \x1b[2m2\x1b[0m \x1b[1;32m+\x1b[0m added\n'
     );
   } );
+
+  await t.test( 'renders deletions with a negative marker', () => {
+    assert.equal(
+      render( formatSideBySide( 'first\nremoved\nlast', 'first\nlast', { context: 0 } ) ),
+      '\x1b[2m2\x1b[0m   \x1b[1;31m-\x1b[0m removed\n'
+    );
+  } );
 } );
