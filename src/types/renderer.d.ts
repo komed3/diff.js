@@ -6,35 +6,36 @@ export type RenderSide = 'inline' | 'original' | 'modified';
 export type RenderFormat = 'inline' | 'sideBySide' | 'unified';
 
 export type RenderFn< O > = () => O;
-export type BaseRender< O, T = {} > = RenderFn< O > & T;
+export type RenderGenerator< R > = () => Generator< R, void, never >;
+export type Renderable< O, T = {} > = RenderFn< O > & T;
 
-export type TokenRender< O > = BaseRender< O >;
+export type TokenRender< O > = Renderable< O >;
 
-export type LineRender< O > = BaseRender< O, {
-  tokens () : Generator< TokenRender< O >, void, never >;
+export type LineRender< O > = Renderable< O, {
+  tokens: RenderGenerator< TokenRender< O > >;
 } >;
 
-export type InlineRender< O > = BaseRender< O, {
-  lines () : Generator< LineRender< O >, void, never >;
+export type InlineRender< O > = Renderable< O, {
+  lines: RenderGenerator< LineRender< O > >;
 } >;
 
-export type SideBySideRowRender< O > = BaseRender< O, {
+export type SideBySideRowRender< O > = Renderable< O, {
   original: LineRender< O > | null;
   modified: LineRender< O > | null;
 } >;
 
-export type SideBySideRender< O > = BaseRender< O, {
-  rows () : Generator< SideBySideRowRender< O >, void, never >;
+export type SideBySideRender< O > = Renderable< O, {
+  rows: RenderGenerator< SideBySideRowRender< O > >;
 } >;
 
-export type UnifiedHunkRender< O > = BaseRender< O, {
+export type UnifiedHunkRender< O > = Renderable< O, {
   header: RenderFn< O >;
   magnitude: RenderFn< O >;
-  lines () : Generator< LineRender< O >, void, never >;
+  lines: RenderGenerator< LineRender< O > >;
 } >;
 
-export type UnifiedRender< O > = BaseRender< O, {
-  hunks () : Generator< UnifiedHunkRender< O >, void, never >;
+export type UnifiedRender< O > = Renderable< O, {
+  hunks: RenderGenerator< UnifiedHunkRender< O > >;
 } >;
 
 export interface RenderOptions< O > {
