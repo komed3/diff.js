@@ -15,4 +15,12 @@ test( 'ANSI', async t => {
       '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   \x1b[1;41;97mold\x1b[0m\x1b[1;42;97mnew\x1b[0m'
     );
   } );
+
+  await t.test( 'passes token values without rendering them at line granularity', () => {
+    const output = render( formatInline( 'old', 'new' ), { token: () => {
+      throw new Error( 'Token renderer should not run' );
+    } } );
+
+    assert.equal( output, '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   oldnew' );
+  } );
 } );
