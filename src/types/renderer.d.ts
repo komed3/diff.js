@@ -38,7 +38,7 @@ export type UnifiedRender< O > = BaseRender< O, {
 } >;
 
 export interface RenderOptions< O > {
-  token?: { [ K in ( 'insert' | 'delete' | 'equal' ) ]?: ( value: string ) => O };
+  token?: ( value: string, type: 'insert' | 'delete' | 'equal' ) => O;
   lineNumber?: ( number: number, side: RenderSide ) => O;
   line?: ( number: O, tokens: O[], side: RenderSide ) => O;
 
