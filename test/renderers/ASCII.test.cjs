@@ -9,6 +9,10 @@ const render = ( data, options = {} ) => new ASCII( options ).render( data )();
 
 
 test( 'ASCII', async t => {
+  await t.test( 'renders token changes at token granularity', () => {
+    assert.equal( render( formatInline( 'old', 'new', { granularity: 'token' } ) ), '1 1   -old+new' );
+  } );
+
   await t.test( 'passes token values without rendering them at line granularity', () => {
     const output = render( formatInline( 'old', 'new' ), { token: () => {
       throw new Error( 'Token renderer should not run' );
