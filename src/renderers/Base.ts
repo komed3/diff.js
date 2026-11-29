@@ -83,6 +83,10 @@ export class Base< O > implements Renderer< O > {
   }
 
   public render < D extends FormatterData > ( data: D ) : RenderOutput< O, D > {
-    return {} as any;
+    if ( 'lines' in data ) return this.renderInline( data as InlineData ) as RenderOutput< O, D >;
+    if ( 'rows' in data ) return this.renderSideBySide( data as SideBySideData ) as RenderOutput< O, D >;
+    if ( 'hunks' in data ) return this.renderUnified( data as UnifiedData ) as RenderOutput< O, D >;
+
+    throw new TypeError( 'Unsupported formatter data' );
   }
 }
