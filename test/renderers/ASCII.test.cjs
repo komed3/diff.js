@@ -25,4 +25,8 @@ test( 'ASCII', async t => {
     const data = formatInline( 'hello world', 'hello there', { context: 0, granularity: 'token' }, { tokenizer: new Word() } );
     assert.equal( render( data ), '1 1   hello -world+there' );
   } );
+
+  await t.test( 'preserves line endings for unchanged lines', () => {
+    assert.equal( render( formatInline( 'same\r\n', 'same\r\n', { context: 'all' } ) ), '1 1   same\r\n' );
+  } );
 } );
