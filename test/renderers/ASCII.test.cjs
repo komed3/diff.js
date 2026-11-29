@@ -33,4 +33,9 @@ test( 'ASCII', async t => {
   await t.test( 'renders side-by-side rows with side markers', () => {
     assert.equal( render( formatSideBySide( 'old', 'new' ) ), '1   - old\n  1 + new' );
   } );
+
+  await t.test( 'renders unified headers, lines and hunk separators', () => {
+    const data = formatUnified( 'first\nold\nmiddle\nremoved\nlast', 'first\nnew\nmiddle\nadded\nlast', { context: 0 } );
+    assert.equal( render( data ), '@@ -2,1 +2,1 @@\n2 2   old\n\n2 2   new\n\n\n@@ -4,1 +4,1 @@\n4 4   removed\n\n4 4   added\n' );
+  } );
 } );
