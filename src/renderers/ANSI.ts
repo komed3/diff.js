@@ -11,7 +11,8 @@ export class ANSI extends Base< string > implements Renderer< string > {
     super( options, {
       token: ( v, t ) => t === 'insert' ? this.escape( v, '1;42;97' ) : t === 'delete' ? this.escape( v, '1;41;97' ) : v,
       lineNumber: ( number, width ) => this.escape( String( number ).padStart( width ), '2' ),
-      ending: ( ending, side ) => '',
+      ending: ( { original, modified } ) => original === null || modified === null || original === modified ? '' :
+        this.escape( `[${ this.endingLabel( original ) } → ${ this.endingLabel( modified ) }]`, '33' ),
       line: ( number, tokens, ending, width, side ) => '',
 
       lines: ( lines ) => '',
