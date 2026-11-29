@@ -67,11 +67,26 @@ export class Magnitude {
     return { value, baseValue, percentage: value === null || ! baseValue ? null : Math.round( value / baseValue * 100 * f ) / f };
   }
 
-  public boxes ( { total = 5, ...options }: MagnitudeBoxesOptions = {} ) : MagnitudeBoxes {
+  public boxes ( { total = 5, change = false, ...options }: MagnitudeBoxesOptions = {} ) : MagnitudeBoxes {
     assertOption( Number.isSafeInteger( total ) && total >= 1, 'magnitude box count' );
 
     const { value, baseValue } = this.value( options );
-    const filled = value === null || ! baseValue ? null : Math.min( total, Math.round( Math.abs( value / baseValue ) * total ) );
-    return { value, baseValue, ...this.operations, filled, empty: filled === null ? null : total - filled, total };
+    const { insert, delete: del, change: c } = this.operations;
+
+    const amounts = [ insert + ( change ? 0 : c ), del + ( change ? 0 : c ), change ? c : 0 ];
+    const sum = amounts.reduce( ( a, b ) => a + b, 0 );
+    const seg = sum > total ? amounts.map( amount => Math.floor( amount / sum * total ) ) : amounts;
+    let remaining = total - seg.reduce( ( a, b ) => a + b, 0 );
+
+    while ( remaining > 0 && sum > total ) {
+      const index = amounts.reduce( ( best, amount, i ) => amount / sum * total - seg[ i ] >
+        amounts[ best ] / sum * total - seg[ best ] ? i : best, 0 );
+
+      seg[ index ]++, amounts[ index ] = 0, remaining--;
+    }
+
+    return { value, baseValue, insert, delete: del, change: c, total, segments: [
+      seg[ 0 ], seg[ 1 ], seg[ 2 ], total - seg.reduce( ( a, b ) => a + b, 0 )
+    ] };
   }
 }
