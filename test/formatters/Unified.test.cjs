@@ -22,7 +22,7 @@ test( 'Unified', async t => {
     assert.deepEqual( hunks[ 0 ].original, { start: 0, length: 3 } );
     assert.deepEqual( hunks[ 0 ].modified, { start: 0, length: 3 } );
     assert.deepEqual( hunks[ 0 ].header, { original: { start: 1, length: 3 }, modified: { start: 1, length: 3 } } );
-    assert.deepEqual( hunks[ 0 ].lines.map( ( { operation: { type } } ) => type ), [ 'equal', 'change', 'equal' ] );
+    assert.deepEqual( hunks[ 0 ].lines.map( ( { tokens } ) => tokens[ 0 ].type ), [ 'equal', 'delete', 'insert', 'equal' ] );
   } );
 
   await t.test( 'uses exact engine positions', () => {
@@ -80,6 +80,10 @@ test( 'Unified', async t => {
     } );
 
     assert.equal( granularity, 'token' );
-    assert.deepEqual( hunks[ 0 ].lines[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert' ] );
+
+    assert.deepEqual(
+      hunks[ 0 ].lines.flatMap( ( { tokens } ) => tokens.map( ( { type } ) => type ) ),
+      [ 'equal', 'delete', 'equal', 'insert' ]
+    );
   } );
 } );
