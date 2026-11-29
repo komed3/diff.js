@@ -34,20 +34,24 @@ import { Character } from './tokenizers/Character';
 import { Custom } from './tokenizers/Custom';
 import { Word } from './tokenizers/Word';
 
+import { ANSI } from './renderers/ANSI';
+import { ASCII } from './renderers/ASCII';
+import { HTML } from './renderers/HTML';
+
 import { Diff } from './Diff';
 
 
 export {
-  Analyzer, Character, COMPARATORS, createComparator, Custom,
-  Diff, Engine, Heatmap, Histogram, Hunk, HuntSzymanski, LCS,
-  LineParser, Magnitude, Myers, Patience, Similarity, Word
+  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
+  Custom, Diff, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
+  LCS, LineParser, Magnitude, Myers, Patience, Similarity, Word
 };
 
 
 export const diffJs = Object.assign( Diff, {
-  Analyzer, Character, COMPARATORS, createComparator, Custom,
-  Engine, Heatmap, Histogram, Hunk, HuntSzymanski, LCS,
-  LineParser, Magnitude, Myers, Patience, Similarity, Word
+  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
+  Custom, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
+  LCS, LineParser, Magnitude, Myers, Patience, Similarity, Word
 } );
 
 export default diffJs;
