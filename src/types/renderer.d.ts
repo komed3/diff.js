@@ -15,11 +15,7 @@ export type InlineRender< O > = BaseRender< O, {
 } >;
 
 export interface InlineOptions< O > {
-  token?: {
-    insert?: ( value: string ) => O;
-    delete?: ( value: string ) => O;
-    eqal?: ( value: string ) => O;
-  };
+  token?: { [ K in ( 'insert' | 'delete' | 'equal' ) ]?: ( value: string ) => O };
   lineNumber?: ( number: number ) => O;
   line?: ( number: O, tokens: O[] ) => O;
   render?: ( lines: O[] ) => O;
