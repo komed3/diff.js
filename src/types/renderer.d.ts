@@ -1,4 +1,4 @@
-import type { FormatSide, InlineData, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
+import type { FormatSide, InlineData, InlineEnding, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
 import type { HunkHeader } from './hunk';
 
 
@@ -38,7 +38,8 @@ export type UnifiedRender< O > = Renderable< O, {
 export interface RenderOptions< O > {
   token?: ( value: string, type: 'equal' | 'insert' | 'delete' ) => O;
   lineNumber?: ( number: number, width: number, side: FormatSide ) => O;
-  line?: ( number: O, tokens: O[] | string[], width: number, side: FormatSide ) => O;
+  ending?: ( ending: InlineEnding, side: FormatSide ) => O;
+  line?: ( number: O, tokens: O[] | string[], ending: O, width: number, side: FormatSide ) => O;
 
   lines?: ( lines: O[] ) => O;
 
