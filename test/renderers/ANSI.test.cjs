@@ -67,4 +67,33 @@ test( 'ANSI', async t => {
       'removed\n\n\x1b[2m4\x1b[0m \x1b[2m4\x1b[0m   added\n'
     );
   } );
+
+  await t.test( 'renders changed line endings in unified output', () => {
+    assert.equal(
+      render( formatUnified( 'same\n', 'same\r\n', { context: 0 } ) ),
+      '\x1b[1;36m@@ -1,1 +1,1 @@\x1b[0m\n\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   same \x1b[33m[LF → CRLF]' +
+      '\x1b[0m\n\n\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   same \x1b[33m[LF → CRLF]\x1b[0m\n'
+    );
+  } );
+
+  await t.test( 'renders requested magnitudes', () => {
+    const data = formatUnified( 'first\nold\nlast', 'first\nnew\nlast', { context: 1, magnitude: { percentage: {}, boxes: {} } } );
+    const output = render( data );
+
+    assert.ok( output.startsWith(
+      '\x1b[1;36m@@ -1,3 +1,3 @@\x1b[0m  \x1b[36m33.3%\x1b[0m \x1b[32m+1\x1b[0m \x1b[31m-1\x1b[0m ' +
+      '\x1b[32m■\x1b[0m\x1b[31m■\x1b[0m\x1b[90m■■■\x1b[0m\n'
+    ) );
+  } );
+
+  await t.test( 'renders no output for identical input', () => {
+    assert.equal( render( formatInline( 'same', 'same' ) ), '' );
+  } );
+
+  await t.test( 'renders insertions with a positive marker', () => {
+    assert.equal(
+      render( formatSideBySide( 'first\nlast', 'first\nadded\nlast', { context: 0 } ) ),
+      '  \x1b[2m2\x1b[0m \x1b[1;32m+\x1b[0m added\n'
+    );
+  } );
 } );
