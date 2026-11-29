@@ -1,11 +1,10 @@
 import type { Result } from '../types/engine';
 import type { Formatter, SideBySideData, SideBySideRow } from '../types/formatter';
-import type { TokenMeta } from '../types/tokenizer';
 import { Base } from './Base';
 
 
-export class SideBySide< T extends TokenMeta = {} > extends Base< T > implements Formatter< SideBySideData, T > {
-  public format ( result: Result< T > ) : SideBySideData {
+export class SideBySide extends Base implements Formatter< SideBySideData > {
+  public format ( result: Result ) : SideBySideData {
     const lines = this.getLines( result ), rows: SideBySideRow[] = [];
 
     for ( const line of lines ) {
