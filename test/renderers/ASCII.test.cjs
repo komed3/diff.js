@@ -20,4 +20,9 @@ test( 'ASCII', async t => {
 
     assert.equal( output, '1 1   oldnew' );
   } );
+
+  await t.test( 'renders token edits from the configured tokenizer', () => {
+    const data = formatInline( 'hello world', 'hello there', { context: 0, granularity: 'token' }, { tokenizer: new Word() } );
+    assert.equal( render( data ), '1 1   hello -world+there' );
+  } );
 } );
