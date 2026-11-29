@@ -1,5 +1,5 @@
-import type { FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideRow } from '../types/formatter';
-import type { InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, SideBySideRowRender, TokenRender } from '../types/renderer';
+import type { FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow } from '../types/formatter';
+import type { InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, SideBySideRender, SideBySideRowRender, TokenRender } from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
@@ -44,6 +44,19 @@ export class Base< O > implements Renderer< O > {
     return Object.assign(
       () => this.options.row( renderOriginal?.() ?? null, renderModified?.() ?? null ),
       { original: renderOriginal, modified: renderModified }
+    );
+  }
+
+  private renderSideBySide ( { rows }: SideBySideData ) : SideBySideRender< O > {
+    const render = this.renderRow.bind( this );
+
+    const renderRows : RenderGenerator< SideBySideRowRender< O > > = function* () {
+      for ( const row of rows ) yield render( row );
+    };
+
+    return Object.assign(
+      () => this.options.rows( Array.from( renderRows(), row => row() ) ),
+      { rows: renderRows }
     );
   }
 
