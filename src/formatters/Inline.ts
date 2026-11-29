@@ -1,11 +1,10 @@
 import type { Result } from '../types/engine';
 import type { Formatter, InlineData, InlineLine } from '../types/formatter';
-import type { TokenMeta } from '../types/tokenizer';
 import { Base } from './Base';
 
 
-export class Inline< T extends TokenMeta = {} > extends Base< T > implements Formatter< InlineData, T > {
-  public format ( result: Result< T > ) : InlineData {
+export class Inline extends Base implements Formatter< InlineData > {
+  public format ( result: Result ) : InlineData {
     const lines = this.getLines( result ), output: InlineLine[] = [];
 
     for ( const line of lines ) output.push( {
