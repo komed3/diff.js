@@ -9,7 +9,7 @@ export class Inline extends Base implements Formatter< InlineData > {
 
     for ( const line of lines ) output.push( {
       number: ( line.operation.type === 'delete' ? line.operation.original.start : line.operation.modified.start ) + 1,
-      tokens: this.formatLine( line )
+      tokens: this.formatLine( line ), ending: this.getEnding( line )
     } );
 
     return { granularity: this.granularity, lines: output };
