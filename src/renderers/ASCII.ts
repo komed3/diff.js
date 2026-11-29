@@ -17,7 +17,11 @@ export class ASCII extends Base< string > implements Renderer< string > {
       rows: rows => rows.join( '\n' ),
 
       header: ( { original: o, modified: m } ) => `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`,
-      magnitude: ( magnitude ) => '',
+      magnitude: ( { absolute, relative, percentage, boxes } ) => [
+        absolute && this.signed( absolute.value ), relative && this.signed( relative.ratio ),
+        typeof percentage?.percentage === 'number' && `${ this.signed( percentage.percentage ) }%`,
+        boxes && `[]`
+      ].filter( Boolean ).join( ' ' ),
       hunk: ( header, lines, magnitude ) => `${ header }${ magnitude.length ? `  ${ magnitude }` : '' }\n${ lines }`,
       hunks: ( hunks ) => hunks.join( '\n\n' )
     } );
