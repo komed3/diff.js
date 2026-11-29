@@ -11,6 +11,14 @@ import type {
 export class Base< O > implements Renderer< O > {
   protected readonly options: Required< RenderOptions< O > >;
 
+  private getWidth ( data: InlineData | SideBySideData | UnifiedData ) : number {
+    const lines = 'lines' in data ? data.lines : 'rows' in data
+      ? data.rows.flatMap( ( { original: o, modified: m } ) => [ o, m ].filter( l => !! l ) )
+      : data.hunks.flatMap( ( { lines } ) => lines );
+
+    return String( Math.max( 0, ...lines.map( ( { number } ) => number ) ) ).length;
+  }
+
   private renderToken ( { value, type }: InlineToken ) : TokenRender< O > {
     return () => this.options.token( value, type );
   }
