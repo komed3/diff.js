@@ -4,7 +4,7 @@ const { formatInline, formatSideBySide, formatUnified } = require( './utils.cjs'
 
 
 const { Word } = require( '../../dist/cjs/tokenizers/Word.js' );
-const { ASCII } = require('../../dist/cjs/renderers/ASCII.js');
+const { ASCII } = require( '../../dist/cjs/renderers/ASCII.js' );
 const render = ( data, options = {} ) => new ASCII( options ).render( data )();
 
 
@@ -26,17 +26,37 @@ test( 'ASCII', async t => {
     assert.equal( render( data ), '1 1   hello -world+there' );
   } );
 
-  await t.test( 'preserves line endings for unchanged lines', () => {
-    assert.equal( render( formatInline( 'same\r\n', 'same\r\n', { context: 'all' } ) ), '1 1   same\r\n' );
+  await t.test( 'does not render unchanged line endings', () => {
+    assert.equal( render( formatInline( 'same\r\n', 'same\r\n', { context: 'all' } ) ), '1 1   same' );
+  } );
+
+  await t.test( 'renders changed line endings', () => {
+    assert.equal( render( formatInline( 'same\n', 'same\r\n', { context: 0 } ) ), '1 1   samesame [LF -> CRLF]' );
+  } );
+
+  await t.test( 'renders missing line endings as EOF', () => {
+    assert.equal( render( formatInline( 'same\n', 'same', { context: 0 } ) ), '1 1   samesame [LF -> EOF]' );
   } );
 
   await t.test( 'renders side-by-side rows with side markers', () => {
     assert.equal( render( formatSideBySide( 'old', 'new' ) ), '1   - old\n  1 + new' );
   } );
 
+  await t.test( 'renders changed line endings in side-by-side output', () => {
+    assert.equal(
+      render( formatSideBySide( 'same\n', 'same\r\n', { context: 0 } ) ),
+      '1   - same [LF -> CRLF]\n  1 + same [LF -> CRLF]'
+    );
+  } );
+
   await t.test( 'renders unified headers, lines and hunk separators', () => {
     const data = formatUnified( 'first\nold\nmiddle\nremoved\nlast', 'first\nnew\nmiddle\nadded\nlast', { context: 0 } );
     assert.equal( render( data ), '@@ -2,1 +2,1 @@\n2 2   old\n\n2 2   new\n\n\n@@ -4,1 +4,1 @@\n4 4   removed\n\n4 4   added\n' );
+  } );
+
+  await t.test( 'renders changed line endings in unified output', () => {
+    const data = formatUnified( 'same\n', 'same\r\n', { context: 0 } );
+    assert.equal( render( data ), '@@ -1,1 +1,1 @@\n1 1   same [LF -> CRLF]\n\n1 1   same [LF -> CRLF]\n' );
   } );
 
   await t.test( 'renders requested magnitudes', () => {
