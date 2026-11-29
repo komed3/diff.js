@@ -50,4 +50,12 @@ test( 'ANSI', async t => {
     const data = formatSideBySide( 'old', 'new' );
     assert.equal( render( data ), '\x1b[2m1\x1b[0m   \x1b[1;31m-\x1b[0m old\n  \x1b[2m1\x1b[0m \x1b[1;32m+\x1b[0m new' );
   } );
+
+  await t.test( 'renders changed line endings in side-by-side output', () => {
+    assert.equal(
+      render( formatSideBySide( 'same\n', 'same\r\n', { context: 0 } ) ),
+      '\x1b[2m1\x1b[0m   \x1b[1;31m-\x1b[0m same \x1b[33m[LF → CRLF]\x1b[0m\n  ' +
+      '\x1b[2m1\x1b[0m \x1b[1;32m+\x1b[0m same \x1b[33m[LF → CRLF]\x1b[0m'
+    );
+  } );
 } );
