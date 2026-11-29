@@ -47,4 +47,20 @@ test( 'ASCII', async t => {
     assert.deepEqual( magnitude.boxes, { value: 1, baseValue: 3, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5 } );
     assert.ok( output.startsWith( '@@ -1,3 +1,3 @@  33.3% +1 -1 [+-   ]\n' ) );
   } );
+
+  await t.test( 'renders no output for identical input', () => {
+    assert.equal( render( formatInline( 'same', 'same' ) ), '' );
+  } );
+
+  await t.test( 'renders insertions with a positive marker', () => {
+    assert.equal( render( formatSideBySide( 'first\nlast', 'first\nadded\nlast', { context: 0 } ) ), '  2 + added\n' );
+  } );
+
+  await t.test( 'renders deletions with a negative marker', () => {
+    assert.equal( render( formatSideBySide( 'first\nremoved\nlast', 'first\nlast', { context: 0 } ) ), '2   - removed\n' );
+  } );
+
+  await t.test( 'preserves empty lines in changes', () => {
+    assert.equal( render( formatSideBySide( 'first\nlast', 'first\n\nlast', { context: 0 } ) ), '  2 + \n' );
+  } );
 } );
