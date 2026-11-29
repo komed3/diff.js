@@ -65,7 +65,7 @@ test( 'Unified', async t => {
       absolute: { value: 1, baseValue: 3, magnitude: 1 },
       relative: { value: 1, baseValue: 3, ratio: 1 / 3 },
       percentage: { value: 1, baseValue: 3, percentage: 33.3 },
-      boxes: { value: 1, baseValue: 3, insert: 0, delete: 0, change: 1, segments: [ 1, 1, 0, 3 ], total: 5 }
+      boxes: { value: 1, baseValue: 3, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5 }
     } );
   } );
 
