@@ -49,10 +49,7 @@ export class Base< O > implements Renderer< O > {
 
   private renderSideBySide ( { rows }: SideBySideData ) : SideBySideRender< O > {
     const render = this.renderRow.bind( this );
-
-    const renderRows : RenderGenerator< SideBySideRowRender< O > > = function* () {
-      for ( const row of rows ) yield render( row );
-    };
+    const renderRows = function* () { for ( const row of rows ) yield render( row ) };
 
     return Object.assign(
       () => this.options.rows( Array.from( renderRows(), row => row() ) ),
