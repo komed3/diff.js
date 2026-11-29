@@ -1,5 +1,5 @@
-import type { FormatSide, FormatterData, InlineData, InlineLine, InlineToken } from '../types/formatter';
-import type { InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, TokenRender } from '../types/renderer';
+import type { FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideRow } from '../types/formatter';
+import type { InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, SideBySideRowRender, TokenRender } from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
@@ -17,9 +17,10 @@ export class Base< O > implements Renderer< O > {
   private renderLine ( { number, tokens }: InlineLine, side: FormatSide = 'inline' ) : LineRender< O > {
     const render = this.renderTokens( tokens );
 
-    return Object.assign( () => this.options.line(
-      this.options.lineNumber( number, side ), Array.from( render(), token => token() ), side
-    ), { tokens: render } );
+    return Object.assign(
+      () => this.options.line( this.options.lineNumber( number, side ), Array.from( render(), token => token() ), side ),
+      { tokens: render }
+    );
   }
 
   private renderLines ( lines: readonly InlineLine[], side: FormatSide = 'inline' ) : RenderGenerator< LineRender< O > > {
@@ -29,7 +30,21 @@ export class Base< O > implements Renderer< O > {
 
   private renderInline ( { lines }: InlineData ) : InlineRender< O > {
     const render = this.renderLines( lines );
-    return Object.assign( () => this.options.lines( Array.from( render(), line => line() ) ), { lines: render } );
+
+    return Object.assign(
+      () => this.options.lines( Array.from( render(), line => line() ) ),
+      { lines: render }
+    );
+  }
+
+  private renderRow ( { original, modified }: SideBySideRow ) : SideBySideRowRender< O > {
+    const renderOriginal = original && this.renderLine( original, 'original' );
+    const renderModified = modified && this.renderLine( modified, 'modified' );
+
+    return Object.assign(
+      () => this.options.row( renderOriginal?.() ?? null, renderModified?.() ?? null ),
+      { original: renderOriginal, modified: renderModified }
+    );
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
