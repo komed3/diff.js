@@ -1,5 +1,12 @@
-import type { FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow, UnifiedData, UnifiedHunk } from '../types/formatter';
-import type { InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput, SideBySideRender, SideBySideRowRender, TokenRender, UnifiedHunkRender, UnifiedRender } from '../types/renderer';
+import type {
+  FormatSide, FormatterData, InlineData, InlineLine, InlineToken,
+  SideBySideData, SideBySideRow, UnifiedData, UnifiedHunk
+} from '../types/formatter';
+import type {
+  InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions,
+  RenderOutput, SideBySideRender, SideBySideRowRender, TokenRender,
+  UnifiedHunkRender, UnifiedRender
+} from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
