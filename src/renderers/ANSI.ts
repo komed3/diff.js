@@ -3,6 +3,10 @@ import { Base } from './Base';
 
 
 export class ANSI extends Base< string > implements Renderer< string > {
+  private escape ( value: string, code: string ) : string {
+    return value ? `\x1b[${ code }m${ value }\x1b[0m` : '';
+  }
+
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
       token: ( value, type ) => '',
