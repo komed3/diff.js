@@ -1,8 +1,9 @@
-import type { FormatterData, InlineData, SideBySideData, UnifiedData } from './formatter';
+import type { FormatterData, InlineData, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
+import type { HunkHeader } from './hunk';
 
 
-type RenderFn< O > = () => O;
-type BaseRender< O, T = {} > = RenderFn< O > & T;
+export type RenderFn< O > = () => O;
+export type BaseRender< O, T = {} > = RenderFn< O > & T;
 
 export type TokenRender< O > = BaseRender< O >;
 
@@ -54,4 +55,11 @@ export interface InlineOptions< O > extends RenderOptions< O > {
 export interface SideBySideOptions< O > extends RenderOptions< O > {
   row?: ( original: O, modified: O ) => O;
   document?: ( rows: O[] ) => O;
+}
+
+export interface UnifiedRenderOptions< O > extends RenderOptions< O > {
+  header?: ( header: HunkHeader ) => O;
+  magnitude?: ( magnitude: UnifiedHunkMagnitude ) => O;
+  hunk?: ( header: O, lines: O[], magnitude: O ) => O;
+  render?: ( hunks: O[] ) => O;
 }
