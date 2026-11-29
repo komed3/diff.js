@@ -17,6 +17,6 @@ const commit = execFileSync( 'git', [ 'rev-parse', '--short', 'HEAD' ], { encodi
 const preamble = `/*!\n * ${ name } v${ version }\n * ${ copyright }\n * Build: ${ commit }\n */\n`;
 
 const bundle = await readFile( 'dist/bundle.js', 'utf8' );
-await writeFile( 'dist/bundle.js', preamble + bundle.replace( /`(\\r)?(\r\n|\r|\n)`/g,
-  ( _, cr, lb ) => JSON.stringify( ( cr ? '\r' : '' ) + lb )
-) );
+const minified = bundle.replace( /(?:\r\n|\r|\n)+$/, '' );
+const escaped = minified.replace( /\r\n|\r|\n/g, e => JSON.stringify( e ).slice( 1, -1 ) );
+await writeFile( 'dist/bundle.js', preamble + escaped );
