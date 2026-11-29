@@ -53,10 +53,12 @@ export interface RenderOptions< O > {
   hunks?: ( hunks: O[] ) => O;
 }
 
-export interface Renderer< O > {
-  render < D extends FormatterData > ( data: D )
-    : D extends InlineData ? InlineRender< O >
+export type RenderOutput< O, D extends FormatterData > =
+  D extends InlineData ? InlineRender< O >
     : D extends SideBySideData ? SideBySideRender< O >
-    : D extends UnifiedData ? UnifiedRender< O >
-    : never;
+      : D extends UnifiedData ? UnifiedRender< O >
+        : never
+
+export interface Renderer< O > {
+  render < D extends FormatterData > ( data: D ) : RenderOutput< O, D >;
 }
