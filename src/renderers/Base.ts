@@ -12,7 +12,7 @@ export class Base< O > implements Renderer< O > {
   protected readonly options: Required< RenderOptions< O > >;
 
   protected signed ( value: number | null ) : string {
-    return value === null ? '' : `${ value > 0 ? '+' : '' }${ value }`;
+    return value === null ? '' : `${ value > 0 ? '+' : value < 0 ? '' : '±' }${ value }`;
   }
 
   private getWidth ( data: InlineData | SideBySideData | UnifiedData ) : number {
