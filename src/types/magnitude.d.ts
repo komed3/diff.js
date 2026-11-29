@@ -14,6 +14,7 @@ export interface MagnitudePercentageOptions extends MagnitudeOptions {
 
 export interface MagnitudeBoxesOptions extends MagnitudeOptions {
   total?: number;
+  change?: boolean;
 }
 
 export interface MagnitudeValue {
@@ -37,7 +38,6 @@ export interface MagnitudeBoxes extends MagnitudeValue {
   readonly insert: number;
   readonly delete: number;
   readonly change: number;
-  readonly filled: number | null;
-  readonly empty: number | null;
+  readonly segments: readonly [ number, number, number, number ];
   readonly total: number;
 }
