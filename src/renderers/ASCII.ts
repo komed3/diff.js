@@ -20,7 +20,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
       magnitude: ( { absolute, relative, percentage, boxes } ) => [
         absolute && this.signed( absolute.value ), relative && this.signed( relative.ratio ),
         typeof percentage?.percentage === 'number' && `${ this.signed( percentage.percentage ) }%`,
-        boxes && `${ this.signed( boxes.insert ) } ${ this.signed( boxes.delete ) } [${ boxes.segments.map(
+        boxes && `${ this.signed( boxes.insert ) } ${ this.signed( boxes.delete * (-1) ) } [${ boxes.segments.map(
           ( n, i ) => '+-~ '[ i ].repeat( n ) ).join( '' )
         }]`
       ].filter( Boolean ).join( ' ' ),
