@@ -28,22 +28,23 @@ export class Base< O > implements Renderer< O > {
     return function* () { for ( const token of tokens ) yield render( token ) };
   }
 
-  private renderLine ( { number, tokens }: InlineLine, side: FormatSide = 'inline' ) : LineRender< O > {
-    const render = this.renderTokens( tokens );
+  private renderLine ( { number, tokens }: InlineLine, token: boolean, width: number, side: FormatSide = 'inline' ) : LineRender< O > {
+    const render = token && this.renderTokens( tokens );
 
     return Object.assign(
-      () => this.options.line( this.options.lineNumber( number, 0, side ), Array.from( render(), token => token() ), side ),
-      { tokens: render }
+      () => this.options.line( this.options.lineNumber( number, width, side ), render ?
+        Array.from( render(), token => token() ) : tokens as O[], side ),
+      render && { tokens: render }
     );
   }
 
-  private renderLines ( lines: readonly InlineLine[], side: FormatSide = 'inline' ) : RenderGenerator< LineRender< O > > {
+  private renderLines ( lines: readonly InlineLine[], token: boolean, width: number, side: FormatSide = 'inline' ) : RenderGenerator< LineRender< O > > {
     const render = this.renderLine.bind( this );
-    return function* () { for ( const line of lines ) yield render( line, side ) };
+    return function* () { for ( const line of lines ) yield render( line, token, width, side ) };
   }
 
-  private renderInline ( { lines }: InlineData ) : InlineRender< O > {
-    const render = this.renderLines( lines );
+  private renderInline ( { lines }: InlineData, token: boolean, width: number ) : InlineRender< O > {
+    const render = this.renderLines( lines, token, width );
 
     return Object.assign(
       () => this.options.lines( Array.from( render(), line => line() ) ),
@@ -51,9 +52,9 @@ export class Base< O > implements Renderer< O > {
     );
   }
 
-  private renderRow ( { original, modified }: SideBySideRow ) : SideBySideRowRender< O > {
-    const renderOriginal = original && this.renderLine( original, 'original' );
-    const renderModified = modified && this.renderLine( modified, 'modified' );
+  private renderRow ( { original, modified }: SideBySideRow, token: boolean, width: number ) : SideBySideRowRender< O > {
+    const renderOriginal = original && this.renderLine( original, token, width, 'original' );
+    const renderModified = modified && this.renderLine( modified, token, width, 'modified' );
 
     return Object.assign(
       () => this.options.row( renderOriginal?.() ?? null, renderModified?.() ?? null ),
@@ -61,9 +62,9 @@ export class Base< O > implements Renderer< O > {
     );
   }
 
-  private renderSideBySide ( { rows }: SideBySideData ) : SideBySideRender< O > {
+  private renderSideBySide ( { rows }: SideBySideData, token: boolean, width: number ) : SideBySideRender< O > {
     const render = this.renderRow.bind( this );
-    const renderRows = function* () { for ( const row of rows ) yield render( row ) };
+    const renderRows = function* () { for ( const row of rows ) yield render( row, token, width ) };
 
     return Object.assign(
       () => this.options.rows( Array.from( renderRows(), row => row() ) ),
@@ -71,10 +72,10 @@ export class Base< O > implements Renderer< O > {
     );
   }
 
-  private renderHunk ( { header, magnitude, lines }: UnifiedHunk ) : UnifiedHunkRender< O > {
+  private renderHunk ( { header, magnitude, lines }: UnifiedHunk, token: boolean, width: number ) : UnifiedHunkRender< O > {
     const renderHeader = () => this.options.header( header );
     const renderMagnitude = () => this.options.magnitude( magnitude );
-    const renderLines = this.renderLines( lines );
+    const renderLines = this.renderLines( lines, token, width );
 
     return Object.assign(
       () => this.options.hunk( renderHeader(), Array.from( renderLines(), line => line() ), renderMagnitude() ),
@@ -82,9 +83,9 @@ export class Base< O > implements Renderer< O > {
     );
   }
 
-  private renderUnified ( { hunks }: UnifiedData ) : UnifiedRender< O > {
+  private renderUnified ( { hunks }: UnifiedData, token: boolean, width: number ) : UnifiedRender< O > {
     const render = this.renderHunk.bind( this );
-    const renderHunks = function* () { for ( const hunk of hunks ) yield render( hunk ) };
+    const renderHunks = function* () { for ( const hunk of hunks ) yield render( hunk, token, width ) };
 
     return Object.assign(
       () => this.options.hunks( Array.from( renderHunks(), hunk => hunk() ) ),
@@ -101,9 +102,11 @@ export class Base< O > implements Renderer< O > {
   public render ( data: UnifiedData ) : UnifiedRender< O >;
 
   public render ( data: InlineData | SideBySideData | UnifiedData ) {
-    if ( 'lines' in data ) return this.renderInline( data );
-    if ( 'rows' in data ) return this.renderSideBySide( data );
-    if ( 'hunks' in data ) return this.renderUnified( data );
+    const width = this.getWidth( data ), token = data.granularity === 'token';
+
+    if ( 'lines' in data ) return this.renderInline( data, token, width );
+    if ( 'rows' in data ) return this.renderSideBySide( data, token, width );
+    if ( 'hunks' in data ) return this.renderUnified( data, token, width );
 
     throw new TypeError( 'Unsupported formatter data' );
   }
