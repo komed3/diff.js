@@ -29,4 +29,8 @@ test( 'ASCII', async t => {
   await t.test( 'preserves line endings for unchanged lines', () => {
     assert.equal( render( formatInline( 'same\r\n', 'same\r\n', { context: 'all' } ) ), '1 1   same\r\n' );
   } );
+
+  await t.test( 'renders side-by-side rows with side markers', () => {
+    assert.equal( render( formatSideBySide( 'old', 'new' ) ), '1   - old\n  1 + new' );
+  } );
 } );
