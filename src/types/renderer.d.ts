@@ -45,7 +45,7 @@ export interface RenderOptions< O > {
 
   lines?: ( lines: O[] ) => O;
 
-  row?: ( original: O, modified: O ) => O;
+  row?: ( original: O | null, modified: O | null ) => O;
   rows?: ( rows: O[] ) => O;
 
   header?: ( header: HunkHeader ) => O;
@@ -58,7 +58,7 @@ export type RenderOutput< O, D extends FormatterData > =
   D extends InlineData ? InlineRender< O >
     : D extends SideBySideData ? SideBySideRender< O >
       : D extends UnifiedData ? UnifiedRender< O >
-        : never
+        : never;
 
 export interface Renderer< O > {
   render < D extends FormatterData > ( data: D ) : RenderOutput< O, D >;
