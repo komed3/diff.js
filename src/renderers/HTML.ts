@@ -1,8 +1,8 @@
-import type { RenderOptions } from '../types/renderer';
+import type { Renderer, RenderOptions } from '../types/renderer';
 import { Base } from './Base';
 
 
-export class HTML extends Base< string > {
+export class HTML extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
       token: ( value, type ) => '',
