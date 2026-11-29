@@ -45,6 +45,6 @@ test( 'ASCII', async t => {
 
     assert.deepEqual( magnitude.percentage, { value: 1, baseValue: 3, percentage: 33.3 } );
     assert.deepEqual( magnitude.boxes, { value: 1, baseValue: 3, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5 } );
-    assert.ok( output.startsWith( '@@ -1,3 +1,3 @@  +33.3% +1 -1 [+-   ]\n' ) );
+    assert.ok( output.startsWith( '@@ -1,3 +1,3 @@  33.3% +1 -1 [+-   ]\n' ) );
   } );
 } );
