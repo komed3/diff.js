@@ -23,12 +23,13 @@ export class ANSI extends Base< string > implements Renderer< string > {
       lines: lines => lines.join( '\n' ),
 
       row: ( o, m ) => [ o, m ].filter( Boolean ).join( '\n' ) + ( ( o && ! m ) || ( ! o && m ) ? '\n' : '' ),
-      rows: ( rows ) => '',
+      rows: rows => rows.join( '\n' ),
 
-      header: ( header ) => '',
+      header: ( { original: o, modified: m } ) =>
+        this.escape( `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`, '1;36' ),
       magnitude: ( magnitude ) => '',
       hunk: ( header, lines, magnitude ) => '',
-      hunks: ( hunks ) => ''
+      hunks: hunks => hunks.join( '\n\n' )
     } );
   }
 }
