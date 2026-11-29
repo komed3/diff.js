@@ -30,4 +30,9 @@ test( 'ANSI', async t => {
       '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   hello \x1b[1;41;97mworld\x1b[0m\x1b[1;42;97mthere\x1b[0m'
     );
   } );
+
+  await t.test( 'does not render unchanged line endings', () => {
+    const data = formatInline( 'same\r\n', 'same\r\n', { context: 'all' } );
+    assert.equal( render( data ), '\x1b[2m1\x1b[0m \x1b[2m1\x1b[0m   same' );
+  } );
 } );
