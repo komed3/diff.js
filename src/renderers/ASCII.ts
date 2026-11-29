@@ -15,7 +15,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
 
       lines: lines => lines.join( '\n' ),
 
-      row: ( original, modified ) => [ original, modified ].filter( Boolean ).join( '\n' ),
+      row: ( o, m ) => [ o, m ].filter( Boolean ).join( '\n' ) + ( o && ! m || ! o && m ? '\n' : '' ),
       rows: rows => rows.join( '\n' ),
 
       header: ( { original: o, modified: m } ) => `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`,
@@ -26,7 +26,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
           ( n, i ) => '+-~ '[ i ].repeat( n ) ).join( '' )
         }]`
       ].filter( Boolean ).join( ' ' ),
-      hunk: ( header, lines, magnitude ) => `${ header }${ magnitude.length ? `  ${ magnitude }` : '' }\n${ lines.join( '\n' ) }`,
+      hunk: ( header, lines, mag ) => `${ header }${ mag.length ? `  ${ mag }` : '' }\n${ lines.join( '\n\n' ) }\n`,
       hunks: ( hunks ) => hunks.join( '\n\n' )
     } );
   }
