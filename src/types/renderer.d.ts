@@ -1,9 +1,6 @@
-import type { FormatterData, InlineData, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
+import type { FormatSide, FormatterData, InlineData, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
 import type { HunkHeader } from './hunk';
 
-
-export type RenderSide = 'inline' | 'original' | 'modified';
-export type RenderFormat = 'inline' | 'sideBySide' | 'unified';
 
 export type RenderFn< O > = () => O;
 export type RenderGenerator< R > = () => Generator< R, void, never >;
@@ -40,8 +37,8 @@ export type UnifiedRender< O > = Renderable< O, {
 
 export interface RenderOptions< O > {
   token?: ( value: string, type: 'equal' | 'insert' | 'delete' ) => O;
-  lineNumber?: ( number: number, side: RenderSide ) => O;
-  line?: ( number: O, tokens: O[], side: RenderSide ) => O;
+  lineNumber?: ( number: number, side: FormatSide ) => O;
+  line?: ( number: O, tokens: O[], side: FormatSide ) => O;
 
   lines?: ( lines: O[] ) => O;
 
