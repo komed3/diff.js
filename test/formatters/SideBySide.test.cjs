@@ -53,18 +53,13 @@ test( 'SideBySide', async t => {
       tokenizer: new Word()
     } );
 
-    assert.deepEqual( rows, [ {
-      original: {
-        number: 1,
-        tokens: [ { type: 'equal', value: 'hello ' }, { type: 'delete', value: 'world' } ],
-        ending: { original: '', modified: '' }
-      },
-      modified: {
-        number: 1,
-        tokens: [ { type: 'equal', value: 'hello ' }, { type: 'insert', value: 'there' } ],
-        ending: { original: '', modified: '' }
-      }
-    } ] );
+    assert.deepEqual( rows, [ { original: {
+      number: 1, tokens: [ { type: 'equal', value: 'hello ' }, { type: 'delete', value: 'world' } ],
+      ending: { original: '', modified: '' }
+    }, modified: {
+      number: 1, tokens: [ { type: 'equal', value: 'hello ' }, { type: 'insert', value: 'there' } ],
+      ending: { original: '', modified: '' }
+    } } ] );
   } );
 
   await t.test( 'carries both endings when they differ', () => {

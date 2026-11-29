@@ -19,8 +19,7 @@ test( 'Inline', async t => {
     const result = format( 'old', 'new', { context: 0 } );
 
     assert.deepEqual( result, { granularity: 'line', lines: [ {
-      number: 1,
-      tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
+      number: 1, tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
       ending: { original: '', modified: '' }
     } ] } );
   } );
@@ -31,8 +30,7 @@ test( 'Inline', async t => {
     assert.deepEqual( lines, [
       { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' } },
       {
-        number: 2,
-        tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
+        number: 2, tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
         ending: { original: '\n', modified: '\n' }
       },
       { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' } }
@@ -92,8 +90,7 @@ test( 'Inline', async t => {
     const { lines } = format( 'text\n', 'text\r\n', { context: 0 } );
 
     assert.deepEqual( lines, [ {
-      number: 1,
-      tokens: [ { type: 'delete', value: 'text' }, { type: 'insert', value: 'text' } ],
+      number: 1, tokens: [ { type: 'delete', value: 'text' }, { type: 'insert', value: 'text' } ],
       ending: { original: '\n', modified: '\r\n' }
     } ] );
   } );
