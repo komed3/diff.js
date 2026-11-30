@@ -7,7 +7,7 @@ import { Output } from './Output';
 
 
 export class Format {
-  public constructor ( private readonly result: Result ) {}
+  public constructor ( public readonly result: Result ) {}
 
   public inline ( options?: FormatterOptions ) : Output< InlineData > {
     return new Output( new Inline( options ).format( this.result ) );
