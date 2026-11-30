@@ -80,4 +80,17 @@ test( 'HTML', async t => {
     assert.ok( output.includes( '<div class="diff-modified">' ) );
     assert.ok( output.includes( '<ins class="diff-insert">added</ins>' ) );
   } );
+
+  await t.test( 'renders unified headers, lines and hunks', () => {
+    const data = formatUnified( 'first\nold\nmiddle\nremoved\nlast', 'first\nnew\nmiddle\nadded\nlast', { context: 0, granularity: 'token' } );
+    const output = render( data );
+
+    assert.ok( output.startsWith( '<div class="diff-unified">' ) );
+    assert.ok( output.includes( '<section class="diff-hunk">' ) );
+    assert.ok( output.includes( '<div class="diff-hunk-header">@@ -2,1 +2,1 @@</div>' ) );
+    assert.ok( output.includes( '<div class="diff-hunk-lines">' ) );
+    assert.ok( output.includes( '<del class="diff-delete">old</del>' ) );
+    assert.ok( output.includes( '<ins class="diff-insert">new</ins>' ) );
+    assert.ok( output.includes( '<div class="diff-hunk-header">@@ -4,1 +4,1 @@</div>' ) );
+  } );
 } );
