@@ -2,8 +2,11 @@ import type { Algorithm, Algorithms } from './algorithm';
 import type { Comparable, Comparator, ComparatorOptions, Comparators } from './comparator';
 import type { EngineOptions } from './engine';
 import type { UnifiedOptions } from './formatter';
+import type { HeatmapOptions } from './heatmap';
 import type { Line } from './line';
+import type { MagnitudeBoxesOptions, MagnitudeOptions, MagnitudePercentageOptions } from './magnitude';
 import type { RenderOptions } from './renderer';
+import type { SimilarityOptions } from './similarity';
 import type { CustomTokenizerOptions, Token, TokenMeta, Tokenizer, TokenizerOptions, Tokenizers } from './tokenizer';
 
 
@@ -19,6 +22,13 @@ export type DiffTokenizer< T extends TokenMeta = {} > =
   | { type: Tokenizers; options?: TokenizerOptions }
   | { type: 'custom'; options: CustomTokenizerOptions< T > };
 
+export interface DiffMagnitudeOptions {
+  absolute?: MagnitudeOptions;
+  relative?: MagnitudeOptions;
+  percentage?: MagnitudePercentageOptions;
+  boxes?: MagnitudeBoxesOptions;
+}
+
 export interface DiffOptions< T extends TokenMeta = {} > {
   compare?: {
     algorithm?: DiffAlgorithm;
@@ -29,10 +39,16 @@ export interface DiffOptions< T extends TokenMeta = {} > {
   };
   format?: UnifiedOptions;
   render?: RenderOptions< string >;
+  magnitude?: DiffMagnitudeOptions;
+  heatmap?: HeatmapOptions;
+  similarity?: SimilarityOptions;
 }
 
 export interface ResolvedDiffOptions< T extends TokenMeta = {} > {
   compare: EngineOptions< T >;
-  format: UnifiedOptions;
-  render: RenderOptions< string >;
+  format?: UnifiedOptions;
+  render?: RenderOptions< string >;
+  magnitude?: DiffMagnitudeOptions;
+  heatmap?: HeatmapOptions;
+  similarity?: SimilarityOptions;
 }
