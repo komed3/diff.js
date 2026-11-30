@@ -6,6 +6,8 @@ import { Patience } from '../algorithms/Patience';
 import { Inline } from '../formatters/Inline';
 import { SideBySide } from '../formatters/SideBySide';
 import { Unified } from '../formatters/Unified';
+import { Character } from '../tokenizers/Character';
+import { Word } from '../tokenizers/Word';
 import type { Algorithm } from '../types/algorithm';
 import type { DiffAlgorithm, DiffOptions, ResolvedDiffOptions } from '../types/diff';
 import type { Result } from '../types/engine';
@@ -21,10 +23,8 @@ import { Output } from './Output';
 import { Similarity } from './Similarity';
 
 
-const algorithms = {
-  myers: Myers, lcs: LCS, huntSzymanski: HuntSzymanski,
-  histogram: Histogram, patience: Patience
-} as const;
+const algorithms = { myers: Myers, lcs: LCS, huntSzymanski: HuntSzymanski, histogram: Histogram, patience: Patience } as const;
+const tokenizers = { word: Word, character: Character } as const;
 
 
 export class Diff< T extends TokenMeta = {} > {
