@@ -93,4 +93,11 @@ test( 'HTML', async t => {
     assert.ok( output.includes( '<ins class="diff-insert">new</ins>' ) );
     assert.ok( output.includes( '<div class="diff-hunk-header">@@ -4,1 +4,1 @@</div>' ) );
   } );
+
+  await t.test( 'renders changed line endings in unified output', () => {
+    const output = render( formatUnified( 'same\n', 'same\r\n', { context: 0 } ) );
+
+    assert.ok( output.includes( 'LF &rarr; CRLF' ) );
+    assert.equal( ( output.match( /diff-ending/g ) || [] ).length, 2 );
+  } );
 } );
