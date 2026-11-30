@@ -10,7 +10,7 @@ export class HTML extends Base< string > implements Renderer< string > {
   }
 
   private tag ( tag: string, content: string, classes: string[] = [] ) : string {
-    return `<${ tag } class="${ classes.map( c => 'diff-' + c ).join( ' ' ) }">${ this.escape( content ) }</${ tag }>`;
+    return `<${ tag } class="${ classes.map( c => 'diff-' + c ).join( ' ' ) }">${ content }</${ tag }>`;
   }
 
   private block ( elements: string[], classes: string[] = [], tag: string = 'div' ) {
@@ -19,9 +19,12 @@ export class HTML extends Base< string > implements Renderer< string > {
 
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
-      token: ( value, type ) => this.tag( type === 'insert' ? 'ins' : type === 'delete' ? 'del' : 'span', value, [ type ] ),
+      token: ( value, type ) =>
+        this.tag( type === 'insert' ? 'ins' : type === 'delete' ? 'del' : 'span', this.escape( value ), [ type ] ),
       lineNumber: ( number, _, side ) => this.tag( 'span', String( number ), [ 'number', `number-${ side }` ] ),
-      ending: ( ending, side ) => '',
+      ending: ( { original, modified } ) =>
+        original === null || modified === null || original === modified ? '' :
+        this.tag( 'span', `${ this.endingLabel( original ) } &rarr; ${ this.endingLabel( modified ) }`, [ 'ending' ] ),
       line: ( number, tokens, ending, width, side ) => '',
 
       lines: lines => this.block( lines, [ 'inline' ] ),
