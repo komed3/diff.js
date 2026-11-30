@@ -26,4 +26,13 @@ test( 'HTML', async t => {
     assert.ok( output.includes( 'new &gt; &#39;value&#39;' ) );
     assert.ok( ! output.includes( '<old' ) );
   } );
+
+  await t.test( 'renders token edits from the configured tokenizer', () => {
+    const data = formatInline( 'hello world', 'hello there', { context: 0, granularity: 'token' }, { tokenizer: new Word() } );
+    const output = render( data );
+
+    assert.ok( output.includes( '<span class="diff-equal">hello </span>' ) );
+    assert.ok( output.includes( '<del class="diff-delete">world</del>' ) );
+    assert.ok( output.includes( '<ins class="diff-insert">there</ins>' ) );
+  } );
 } );
