@@ -1,3 +1,4 @@
+export type Tokenizers = 'word' | 'character';
 export type TokenMeta = object;
 
 export type Token< T extends TokenMeta = {} > = T & {
