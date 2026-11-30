@@ -42,7 +42,7 @@ export class Base< O > implements Renderer< O > {
     return Object.assign(
       () => this.options.line( this.options.lineNumber( number, width, side ),
         render ? Array.from( render(), token => token() ) : tokens.map( ( { value } ) => value ),
-        this.options.ending( ending, side ), width, side ),
+        this.options.ending( ending, side ), token, width, side ),
       render && { tokens: render }
     );
   }
