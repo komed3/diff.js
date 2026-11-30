@@ -11,10 +11,17 @@ class Comparison {
 
 
 export class Diff {
-  private options: ResolvedDiffOptions = {};
+  private options: ResolvedDiffOptions = {
+    compare: { algorithm: 'myers' },
+    format: {}, render: {}
+  };
 
   private resolve ( options: DiffOptions ) : ResolvedDiffOptions {
-    return {};
+    return {
+      compare: { ...this.options.compare, ...options.compare },
+      format: { ...this.options.format, ...options.format },
+      render: { ...this.options.render, ...options.render }
+    };
   }
 
   public constructor ( options: DiffOptions = {} ) {

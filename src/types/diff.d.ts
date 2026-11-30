@@ -1,3 +1,22 @@
-export interface DiffOptions {}
+import type { Algorithm } from './algorithm';
 
-export interface ResolvedDiffOptions {}
+
+export type DiffAlgorithm =
+  | 'myers' | 'lcs' | 'huntSzymanski' | 'histogram' | 'patience'
+  | Algorithm | ( new () => Algorithm );
+
+export interface ResolvedDiffOptions {
+  compare: {
+    algorithm: DiffAlgorithm;
+  };
+  format: {};
+  render: {};
+}
+
+export interface DiffOptions {
+  compare?: {
+    algorithm?: DiffAlgorithm;
+  };
+  format?: {};
+  render?: {};
+}
