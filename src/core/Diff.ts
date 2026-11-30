@@ -9,7 +9,6 @@ import { Unified } from '../formatters/Unified';
 import { Character } from '../tokenizers/Character';
 import { Custom } from '../tokenizers/Custom';
 import { Word } from '../tokenizers/Word';
-import { COMPARATORS } from './Comparator';
 import type { Algorithm } from '../types/algorithm';
 import type { Comparable, Comparator } from '../types/comparator';
 import type { DiffAlgorithm, DiffComparator, DiffOptions, DiffTokenizer, ResolvedDiffOptions } from '../types/diff';
@@ -17,8 +16,9 @@ import type { Result } from '../types/engine';
 import type { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
-import type { Token, TokenMeta, Tokenizer } from '../types/tokenizer';
+import type { TokenMeta, Tokenizer } from '../types/tokenizer';
 import { Analyzer } from './Analyzer';
+import { COMPARATORS } from './Comparator';
 import { Engine } from './Engine';
 import { Heatmap } from './Heatmap';
 import { Hunk } from './Hunk';
@@ -70,8 +70,14 @@ export class Diff< T extends TokenMeta = {} > {
     throw new TypeError( `Invalid tokenizer: ${ JSON.stringify( value ) }` );
   }
 
-  private resolve ( options: DiffOptions< T > = {} ) : ResolvedDiffOptions< T > {
-    return {};
+  private resolve ( { engine, ...options }: DiffOptions< T > = {} ) : ResolvedDiffOptions< T > {
+    return { ...options, engine: engine && {
+      algorithm: engine.algorithm && this.algorithm( engine.algorithm ),
+      comparator: engine.comparator && this.comparator( engine.comparator ),
+      tokenizer: engine.tokenizer && this.tokenizer( engine.tokenizer ),
+      tokenAlgorithm: engine.tokenAlgorithm && this.algorithm( engine.tokenAlgorithm ),
+      tokenComparator: engine.tokenComparator && this.comparator( engine.tokenComparator )
+    } };
   }
 
   public constructor ( original: string, modified: string, options?: DiffOptions< T > ) {
