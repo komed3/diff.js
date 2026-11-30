@@ -9,10 +9,13 @@ import { Hunk } from './Hunk';
 import { Similarity } from './Similarity';
 
 
-class Comparison< T extends TokenMeta > {
+class Comparison< T extends TokenMeta = {} > {
   public readonly result: Result< T >;
 
-  public constructor ( public readonly original: string, public readonly modified: string, options?: EngineOptions< T > ) {
+  public constructor (
+    public readonly original: string, public readonly modified: string,
+    options?: EngineOptions< T >
+  ) {
     this.result = new Engine< T >( options ).process( { original, modified } );
   }
 
@@ -37,12 +40,21 @@ class Comparison< T extends TokenMeta > {
 export class Diff {
   public constructor () {}
 
-  public diff < T extends TokenMeta > ( original: string, modified: string, options?: EngineOptions< T > ) : Comparison< T > {
+  public diff < T extends TokenMeta = {} > (
+    original: string, modified: string, options?: EngineOptions< T >
+  ) : Comparison< T > {
     return new Comparison( original, modified, options );
   }
 }
 
 
-export function create () {}
+export function create () : Diff {
+  return new Diff();
+}
 
-export function diff () {}
+
+export function diff < T extends TokenMeta = {} > (
+  original: string, modified: string, options?: EngineOptions< T >
+) : Comparison< T > {
+  return new Diff().diff( original, modified, options );
+}
