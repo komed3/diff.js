@@ -9,6 +9,10 @@ export class HTML extends Base< string > implements Renderer< string > {
     } )[ char ]! );
   }
 
+  private tag ( tag: string, content: string, classes: string[] ) : string {
+    return `<${ tag } class="${ classes.map( c => 'diff-' + c ).join( ' ' ) }">${ this.escape( content ) }</${ tag }>`;
+  }
+
   public constructor ( options: RenderOptions< string > ) {
     super( options, {
       token: ( value, type ) => '',
