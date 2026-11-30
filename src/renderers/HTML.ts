@@ -9,8 +9,12 @@ export class HTML extends Base< string > implements Renderer< string > {
     } )[ char ]! );
   }
 
-  private tag ( tag: string, content: string, classes: string[] ) : string {
+  private tag ( tag: string, content: string, classes: string[] = [] ) : string {
     return `<${ tag } class="${ classes.map( c => 'diff-' + c ).join( ' ' ) }">${ this.escape( content ) }</${ tag }>`;
+  }
+
+  private block ( elements: string[], classes: string[] = [], tag: string = 'div' ) {
+    return elements.length ? this.tag( tag, elements.join( '' ), classes ) : '';
   }
 
   public constructor ( options: RenderOptions< string > ) {
@@ -20,7 +24,7 @@ export class HTML extends Base< string > implements Renderer< string > {
       ending: ( ending, side ) => '',
       line: ( number, tokens, ending, width, side ) => '',
 
-      lines: ( lines ) => '',
+      lines: lines => this.block( lines, [ 'inline' ] ),
 
       row: ( original, modified ) => '',
       rows: ( rows ) => '',
@@ -28,7 +32,7 @@ export class HTML extends Base< string > implements Renderer< string > {
       header: ( header ) => '',
       magnitude: ( magnitude ) => '',
       hunk: ( header, lines, magnitude ) => '',
-      hunks: ( hunks ) => ''
+      hunks: hunks => this.block( hunks, [ 'unified' ] )
     } );
   }
 }
