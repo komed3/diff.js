@@ -16,4 +16,14 @@ test( 'HTML', async t => {
     assert.match( output, /<ins class="diff-insert">new<\/ins>/ );
     assert.ok( output.includes( '<div class="diff-content">' ) );
   } );
+
+  await t.test( 'passes token values without rendering them at line granularity', () => {
+    const output = render( formatInline( '<old & "text">', "new > 'value'" ), {
+      token: () => { throw new Error( 'Token renderer should not run' ); }
+    } );
+
+    assert.ok( output.includes( '&lt;old &amp; &quot;text&quot;&gt;' ) );
+    assert.ok( output.includes( 'new &gt; &#39;value&#39;' ) );
+    assert.ok( ! output.includes( '<old' ) );
+  } );
 } );
