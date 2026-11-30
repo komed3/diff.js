@@ -11,25 +11,10 @@ class Comparison {
 
 
 export class Diff {
-  private options: ResolvedDiffOptions = {
-    compare: { algorithm: 'myers' },
-    format: {}, render: {}
-  };
-
-  private resolve ( options: DiffOptions ) : ResolvedDiffOptions {
-    return {
-      compare: { ...this.options.compare, ...options.compare },
-      format: { ...this.options.format, ...options.format },
-      render: { ...this.options.render, ...options.render }
-    };
-  }
-
-  public constructor ( options: DiffOptions = {} ) {
-    this.options = this.resolve( options );
-  }
+  public constructor ( options: DiffOptions = {} ) {}
 
   public diff ( original: string, modified: string, options: DiffOptions = {} ) : Comparison {
-    return new Comparison( original, modified, this.resolve( options ) );
+    return new Comparison( original, modified, {} as ResolvedDiffOptions );
   }
 }
 
