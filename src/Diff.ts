@@ -7,4 +7,6 @@ export class Diff {
   public constructor ( options: DiffOptions = {} ) {
     this.options = { ...{}, ...options };
   }
+
+  public diff () {}
 }
