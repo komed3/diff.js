@@ -11,7 +11,7 @@ export class ANSI extends Base< string > implements Renderer< string > {
     return this.escape( this.signed( value ), value === null ? '90' : value > 0 ? '32' : value < 0 ? '31' : '90' );
   }
 
-  public constructor ( options: RenderOptions< string > ) {
+  public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
       token: ( value, type ) => type === 'insert' ? this.escape( value, '1;42;97' ) :
         type === 'delete' ? this.escape( value, '1;41;97' ) : value,
