@@ -39,7 +39,7 @@ export interface RenderOptions< O > {
   token?: ( value: string, type: 'equal' | 'insert' | 'delete' ) => O;
   lineNumber?: ( number: number, width: number, side: FormatSide ) => O;
   ending?: ( ending: InlineEnding, side: FormatSide ) => O;
-  line?: ( number: O, tokens: O[] | string[], ending: O, width: number, side: FormatSide ) => O;
+  line?: ( number: O, tokens: O[] | string[], ending: O, token: boolean, width: number, side: FormatSide ) => O;
 
   lines?: ( lines: O[] ) => O;
 
