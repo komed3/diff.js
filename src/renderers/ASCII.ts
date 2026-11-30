@@ -9,7 +9,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
       lineNumber: ( number, width ) => String( number ).padStart( width ),
       ending: ( { original, modified } ) => original === null || modified === null || original === modified ? '' :
         `[${ this.endingLabel( original ) } -> ${ this.endingLabel( modified ) }]`,
-      line: ( number, tokens, ending, width, side ) => `${ side === 'original' ? `${ number } ${ ' '.repeat( width ) }` :
+      line: ( number, tokens, ending, _, width, side ) => `${ side === 'original' ? `${ number } ${ ' '.repeat( width ) }` :
         side === 'modified' ? `${ ' '.repeat( width ) } ${ number }` : `${ number } ${ number }`
       } ${ side === 'modified' ? '+' : side === 'original' ? '-' : ' ' } ${ tokens.join( '' ) }${ ending ? ` ${ ending }` : '' }`,
 

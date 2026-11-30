@@ -18,7 +18,7 @@ export class ANSI extends Base< string > implements Renderer< string > {
       lineNumber: ( number, width ) => this.escape( String( number ).padStart( width ), '2' ),
       ending: ( { original, modified } ) => original === null || modified === null || original === modified ? '' :
         this.escape( `[${ this.endingLabel( original ) } → ${ this.endingLabel( modified ) }]`, '33' ),
-      line: ( number, tokens, ending, width, side ) =>
+      line: ( number, tokens, ending, _, width, side ) =>
         `${ side === 'original' ? `${ number } ${ ' '.repeat( width ) }` : side === 'modified' ?
         `${ ' '.repeat( width ) } ${ number }` : `${ number } ${ number }` } ${ side === 'modified' ?
         this.escape( '+', '1;32' ) : side === 'original' ? this.escape( '-', '1;31' ) :
