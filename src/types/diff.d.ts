@@ -41,7 +41,6 @@ export interface DiffOptions< T extends TokenMeta = {}, O = string > {
   format?: UnifiedOptions;
   render?: RenderOptions< O >;
   hunk?: HunkOptions;
-  magnitude?: DiffMagnitudeOptions;
   heatmap?: HeatmapOptions;
   similarity?: SimilarityOptions;
 }
@@ -51,7 +50,6 @@ export interface ResolvedDiffOptions< T extends TokenMeta = {}, O = string > {
   format?: UnifiedOptions;
   render?: RenderOptions< O >;
   hunk?: HunkOptions;
-  magnitude?: DiffMagnitudeOptions;
   heatmap?: HeatmapOptions;
   similarity?: SimilarityOptions;
 }
