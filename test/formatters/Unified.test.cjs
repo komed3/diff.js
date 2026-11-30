@@ -10,7 +10,7 @@ const { Word } = require( '../../dist/cjs/tokenizers/Word.js' );
 
 const algorithm = new Myers();
 const engine = ( options ) => new Engine( { algorithm, ...options } );
-const format = ( original, modified, options = {}, engineOptions = {} ) =>
+const format = ( original, modified, options, engineOptions = {} ) =>
   new Unified( options ).format( engine( engineOptions ).process( { original, modified } ) );
 
 

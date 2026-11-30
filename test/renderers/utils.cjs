@@ -10,10 +10,10 @@ const engine = ( options ) => new Engine( { algorithm, ...options } );
 
 
 module.exports = {
-  formatInline: ( original, modified, options = {}, engineOptions = {} ) =>
+  formatInline: ( original, modified, options, engineOptions = {} ) =>
     new Inline( options ).format( engine( engineOptions ).process( { original, modified } ) ),
-  formatSideBySide: ( original, modified, options = {}, engineOptions = {} ) =>
+  formatSideBySide: ( original, modified, options, engineOptions = {} ) =>
     new SideBySide( options ).format( engine( engineOptions ).process( { original, modified } ) ),
-  formatUnified: ( original, modified, options = {}, engineOptions = {} ) =>
+  formatUnified: ( original, modified, options, engineOptions = {} ) =>
     new Unified( options ).format( engine( engineOptions ).process( { original, modified } ) )
 };
