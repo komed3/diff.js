@@ -29,7 +29,7 @@ export interface DiffMagnitudeOptions {
   boxes?: MagnitudeBoxesOptions;
 }
 
-export interface DiffOptions< T extends TokenMeta = {} > {
+export interface DiffOptions< T extends TokenMeta = {}, O = string > {
   compare?: {
     algorithm?: DiffAlgorithm;
     comparator?: DiffComparator< Line >;
@@ -38,16 +38,16 @@ export interface DiffOptions< T extends TokenMeta = {} > {
     tokenComparator?: DiffComparator< Token< T > >;
   };
   format?: UnifiedOptions;
-  render?: RenderOptions< string >;
+  render?: RenderOptions< O >;
   magnitude?: DiffMagnitudeOptions;
   heatmap?: HeatmapOptions;
   similarity?: SimilarityOptions;
 }
 
-export interface ResolvedDiffOptions< T extends TokenMeta = {} > {
+export interface ResolvedDiffOptions< T extends TokenMeta = {}, O = string > {
   compare: EngineOptions< T >;
   format?: UnifiedOptions;
-  render?: RenderOptions< string >;
+  render?: RenderOptions< O >;
   magnitude?: DiffMagnitudeOptions;
   heatmap?: HeatmapOptions;
   similarity?: SimilarityOptions;
