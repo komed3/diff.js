@@ -144,4 +144,14 @@ test( 'HTML', async t => {
     const output = render( formatSideBySide( 'first\nlast', 'first\n\nlast', { context: 0 } ) );
     assert.ok( output.includes( '<div class="diff-modified"><div class="diff-line diff-line-modified">' ) );
   } );
+
+  await t.test( 'does not include newline characters in the output', () => {
+    const outputs = [
+      render( formatInline( 'old', 'new', { granularity: 'token' } ) ),
+      render( formatSideBySide( 'old', 'new', { granularity: 'token' } ) ),
+      render( formatUnified( 'old', 'new', { granularity: 'token' } ) )
+    ];
+
+    for ( const output of outputs ) assert.doesNotMatch( output, /[\r\n]/ );
+  } );
 } );
