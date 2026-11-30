@@ -65,4 +65,19 @@ test( 'HTML', async t => {
     assert.ok( output.includes( '<del class="diff-delete">old</del>' ) );
     assert.ok( output.includes( '<ins class="diff-insert">new</ins>' ) );
   } );
+
+  await t.test( 'renders changed line endings in side-by-side output', () => {
+    const output = render( formatSideBySide( 'same\n', 'same\r\n', { context: 0 } ) );
+
+    assert.equal( ( output.match( /diff-ending/g ) || [] ).length, 2 );
+    assert.ok( output.includes( 'LF &rarr; CRLF' ) );
+  } );
+
+  await t.test( 'renders empty cells for missing sides', () => {
+    const output = render( formatSideBySide( 'first\nlast', 'first\nadded\nlast', { context: 0, granularity: 'token' } ) );
+
+    assert.ok( output.includes( '<div class="diff-original"></div>' ) );
+    assert.ok( output.includes( '<div class="diff-modified">' ) );
+    assert.ok( output.includes( '<ins class="diff-insert">added</ins>' ) );
+  } );
 } );
