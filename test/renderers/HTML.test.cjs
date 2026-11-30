@@ -100,4 +100,18 @@ test( 'HTML', async t => {
     assert.ok( output.includes( 'LF &rarr; CRLF' ) );
     assert.equal( ( output.match( /diff-ending/g ) || [] ).length, 2 );
   } );
+
+  await t.test( 'renders requested magnitudes', () => {
+    const data = formatUnified( 'first\nold\nlast', 'first\nnew\nlast', { context: 1, magnitude: { percentage: {}, boxes: {} } } );
+    const output = render( data );
+
+    assert.ok( output.includes( 'diff-magnitude-percentage' ) );
+    assert.ok( output.includes( '33.3%' ) );
+    assert.ok( output.includes( 'diff-magnitude-insert' ) );
+    assert.ok( output.includes( 'diff-magnitude-delete' ) );
+    assert.ok( output.includes( 'diff-magnitude-boxes' ) );
+    assert.ok( output.includes( 'diff-magnitude-box-insert' ) );
+    assert.ok( output.includes( 'diff-magnitude-box-delete' ) );
+    assert.ok( output.includes( 'diff-magnitude-box-equal' ) );
+  } );
 } );
