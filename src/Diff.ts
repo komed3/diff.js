@@ -1,3 +1,4 @@
+import { Myers } from './algorithms/Myers';
 import type { DiffOptions, ResolvedDiffOptions } from './types/diff';
 
 
@@ -11,6 +12,8 @@ class Comparison {
 
 
 export class Diff {
+  private options: ResolvedDiffOptions = { compare: { algorithm: new Myers() } };
+
   public constructor ( options: DiffOptions = {} ) {}
 
   public diff ( original: string, modified: string, options: DiffOptions = {} ) : Comparison {
