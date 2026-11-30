@@ -28,8 +28,8 @@ export class HTML extends Base< string > implements Renderer< string > {
 
       lines: lines => this.block( lines, [ 'inline' ] ),
 
-      row: ( original, modified ) => '',
-      rows: ( rows ) => '',
+      row: ( o, m ) => this.tag( 'div', this.tag( 'div', o ?? '', [ 'original' ] ) + this.tag( 'div', m ?? '', [ 'modified' ] ), [ 'row' ] ),
+      rows: rows => this.block( rows, [ 'side-by-side' ] ),
 
       header: ( { original: o, modified: m } ) =>
         this.tag( 'div', `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`, [ 'hunk-header' ] ),
