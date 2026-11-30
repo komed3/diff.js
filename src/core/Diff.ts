@@ -10,7 +10,7 @@ import { Hunk } from './Hunk';
 import { Similarity } from './Similarity';
 
 
-export class Diff< T extends TokenMeta > {
+export class Diff< T extends TokenMeta = {} > {
   private readonly options: DiffOptions< T >;
 
   public readonly original: string;
@@ -44,6 +44,6 @@ export class Diff< T extends TokenMeta > {
 }
 
 
-export function diff < T extends TokenMeta > ( original: string, modified: string, options?: DiffOptions< T > ) : Diff< T > {
+export function diff < T extends TokenMeta = {} > ( original: string, modified: string, options?: DiffOptions< T > ) {
   return new Diff( original, modified, options );
 }
