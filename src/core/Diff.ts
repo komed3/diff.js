@@ -1,9 +1,11 @@
 import type { Result } from '../types/engine';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
+import type { HunkData, HunkOptions } from '../types/hunk';
 import type { TokenMeta } from '../types/tokenizer';
 import { Analyzer } from './Analyzer';
 import { Engine } from './Engine';
 import { Heatmap } from './Heatmap';
+import { Hunk } from './Hunk';
 import { Similarity } from './Similarity';
 
 
@@ -14,6 +16,10 @@ class Comparison< T extends TokenMeta > {
     this.result = new Engine< T >().process( { original, modified } );
   }
 
+  public hunks ( options?: HunkOptions ) : HunkData< T >[] {
+    return new Hunk( options ).create( this.result );
+  }
+
   public analyze () : Analyzer {
     return new Analyzer( this.result );
   }
@@ -22,7 +28,7 @@ class Comparison< T extends TokenMeta > {
     return new Similarity( this.result );
   }
 
-  public heatmap ( options: HeatmapOptions = {} ) : HeatmapData {
+  public heatmap ( options?: HeatmapOptions ) : HeatmapData {
     return new Heatmap( options ).create( this.result );
   }
 }

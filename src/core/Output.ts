@@ -12,23 +12,23 @@ export class Output< T extends FormatterData > {
     return JSON.stringify( this.data );
   }
 
-  public ansi ( options: RenderOptions< string > = {} ) : RenderOutput< string, T > {
+  public ansi ( options?: RenderOptions< string > ) : RenderOutput< string, T > {
     return new ANSI( options ).render( this.data );
   }
 
-  public ascii ( options: RenderOptions< string > = {} ) : RenderOutput< string, T > {
+  public ascii ( options?: RenderOptions< string > ) : RenderOutput< string, T > {
     return new ASCII( options ).render( this.data );
   }
 
-  public html ( options: RenderOptions< string > = {} ) : RenderOutput< string, T > {
+  public html ( options?: RenderOptions< string > ) : RenderOutput< string, T > {
     return new HTML( options ).render( this.data );
   }
 
-  public custom < O > ( cls: CustomRender < O >, options: RenderOptions< O > = {} ) : RenderOutput< O, T > {
+  public custom < O > ( cls: CustomRender < O >, options?: RenderOptions< O > ) : RenderOutput< O, T > {
     return new cls( options ).render( this.data );
   }
 
-  public render ( type: RenderType, options: RenderOptions< string > = {} ) : RenderOutput< string, T > {
+  public render ( type: RenderType, options?: RenderOptions< string > ) : RenderOutput< string, T > {
     switch ( type ) {
       case 'ansi': return this.ansi( options );
       case 'ascii': return this.ascii( options );
