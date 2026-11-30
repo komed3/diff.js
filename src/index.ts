@@ -23,6 +23,7 @@ import { Heatmap } from './core/Heatmap';
 import { Hunk } from './core/Hunk';
 import { LineParser } from './core/LineParser';
 import { Magnitude } from './core/Magnitude';
+import { Output } from './core/Output';
 import { Similarity } from './core/Similarity';
 
 import { Histogram } from './algorithms/Histogram';
@@ -45,14 +46,14 @@ import { Diff, create, diff } from './Diff';
 export {
   ANSI, ASCII, Analyzer, COMPARATORS, Character, Custom, Diff, Engine,
   HTML, Heatmap, Histogram, Hunk, HuntSzymanski, LCS, LineParser, Magnitude,
-  Myers, Patience, Similarity, Word, create, createComparator, diff
+  Myers, Output, Patience, Similarity, Word, create, createComparator, diff
 };
 
 
 export const diffJs = Object.assign( Diff, {
   ANSI, ASCII, Analyzer, COMPARATORS, Character, Custom, Engine, HTML,
-  Heatmap, Histogram, Hunk, HuntSzymanski, LCS, LineParser, Magnitude,
-  Myers, Patience, Similarity, Word, create, createComparator, diff
+  Heatmap, Histogram, Hunk, HuntSzymanski, LCS, LineParser, Magnitude, Myers,
+  Output, Patience, Similarity, Word, create, createComparator, diff
 } );
 
 export default diffJs;
