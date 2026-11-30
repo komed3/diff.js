@@ -23,8 +23,9 @@ export class HTML extends Base< string > implements Renderer< string > {
       ending: ( { original, modified } ) =>
         original === null || modified === null || original === modified ? '' :
         this.tag( 'span', `${ this.endingLabel( original ) } &rarr; ${ this.endingLabel( modified ) }`, [ 'ending' ] ),
-      line: ( number, tokens, ending, _, side ) =>
-        this.tag( 'div', `${ number }${ this.block( tokens, [ 'content' ], 'span' ) }${ ending }`, [ 'line', `line-${ side }` ] ),
+      line: ( number, tokens, ending, token, _, side ) => this.tag( 'div', `${ number }${
+        this.block( token ? tokens : tokens.map( t => this.escape( t ) ), [ 'content' ], 'span' )
+      }${ ending }`, [ 'line', `line-${ side }` ] ),
 
       lines: lines => this.block( lines, [ 'inline' ] ),
 
