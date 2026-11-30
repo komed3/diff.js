@@ -38,20 +38,20 @@ import { ANSI } from './renderers/ANSI';
 import { ASCII } from './renderers/ASCII';
 import { HTML } from './renderers/HTML';
 
-import { Diff } from './Diff';
+import { Diff, create, diff } from './Diff';
 
 
 export {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
-  Custom, Diff, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
-  LCS, LineParser, Magnitude, Myers, Patience, Similarity, Word
+  ANSI, ASCII, Analyzer, COMPARATORS, Character, Custom, Diff, Engine,
+  HTML, Heatmap, Histogram, Hunk, HuntSzymanski, LCS, LineParser, Magnitude,
+  Myers, Patience, Similarity, Word, create, createComparator, diff
 };
 
 
 export const diffJs = Object.assign( Diff, {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
-  Custom, Engine, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
-  LCS, LineParser, Magnitude, Myers, Patience, Similarity, Word
+  ANSI, ASCII, Analyzer, COMPARATORS, Character, Custom, Engine, HTML,
+  Heatmap, Histogram, Hunk, HuntSzymanski, LCS, LineParser, Magnitude,
+  Myers, Patience, Similarity, Word, create, createComparator, diff
 } );
 
 export default diffJs;
