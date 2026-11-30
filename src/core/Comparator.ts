@@ -1,4 +1,4 @@
-import type { Comparable, Comparator, ComparatorFactory, ComparatorOptions } from '../types/comparator';
+import type { Comparable, Comparator, ComparatorFactory, ComparatorOptions, Comparators } from '../types/comparator';
 
 
 const ending = ( value: Comparable ) : string | undefined =>
@@ -30,4 +30,4 @@ export const COMPARATORS = {
     createComparator< T >( v => v.toLowerCase(), options ),
   unicode: < T extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
     createComparator< T >( v => v.normalize( 'NFC' ), options )
-} satisfies Record< string, ComparatorFactory >;
+} as const satisfies Record< Comparators, ComparatorFactory >;
