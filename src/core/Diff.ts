@@ -1,4 +1,4 @@
-import type { Result } from '../types/engine';
+import type { EngineOptions, Result } from '../types/engine';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
 import type { TokenMeta } from '../types/tokenizer';
@@ -12,8 +12,8 @@ import { Similarity } from './Similarity';
 class Comparison< T extends TokenMeta > {
   public readonly result: Result< T >;
 
-  public constructor ( public readonly original: string, public readonly modified: string ) {
-    this.result = new Engine< T >().process( { original, modified } );
+  public constructor ( public readonly original: string, public readonly modified: string, options?: EngineOptions< T > ) {
+    this.result = new Engine< T >( options ).process( { original, modified } );
   }
 
   public hunks ( options?: HunkOptions ) : HunkData< T >[] {
@@ -34,7 +34,13 @@ class Comparison< T extends TokenMeta > {
 }
 
 
-export class Diff {}
+export class Diff {
+  public constructor () {}
+
+  public diff < T extends TokenMeta > ( original: string, modified: string, options?: EngineOptions< T > ) : Comparison< T > {
+    return new Comparison( original, modified, options );
+  }
+}
 
 
 export function create () {}
