@@ -6,7 +6,10 @@ import type { CustomRender, RenderOptions, RenderOutput, RenderType } from '../t
 
 
 export class Output< T extends FormatterData > {
-  public constructor ( public readonly data: T, private readonly options?: RenderOptions< string > ) {}
+  public constructor (
+    public readonly data: T,
+    private readonly options?: RenderOptions< string >
+  ) {}
 
   public json () : string {
     return JSON.stringify( this.data );
