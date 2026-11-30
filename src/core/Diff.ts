@@ -1,5 +1,9 @@
+import { Inline } from '../formatters/Inline';
+import { SideBySide } from '../formatters/SideBySide';
+import { Unified } from '../formatters/Unified';
 import type { DiffOptions } from '../types/diff';
 import type { Result } from '../types/engine';
+import { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
 import type { TokenMeta } from '../types/tokenizer';
@@ -7,6 +11,7 @@ import { Analyzer } from './Analyzer';
 import { Engine } from './Engine';
 import { Heatmap } from './Heatmap';
 import { Hunk } from './Hunk';
+import { Output } from './Output';
 import { Similarity } from './Similarity';
 
 
@@ -40,6 +45,28 @@ export class Diff< T extends TokenMeta = {} > {
 
   public heatmap ( options?: HeatmapOptions ) : HeatmapData {
     return new Heatmap( options ).create( this.result );
+  }
+
+  public inline ( options?: FormatterOptions ) : Output< InlineData > {
+    return new Output( new Inline( options ).format( this.result ) );
+  }
+
+  public sideBySide ( options?: FormatterOptions ) : Output< SideBySideData > {
+    return new Output( new SideBySide( options ).format( this.result ) );
+  }
+
+  public unified ( options?: UnifiedOptions ) : Output< UnifiedData > {
+    return new Output( new Unified( options ).format( this.result ) );
+  }
+
+  public format ( type: FormatterType, options?: FormatterOptions | UnifiedOptions ) {
+    switch ( type ) {
+      case 'line': return this.inline( options );
+      case 'sideBySide': return this.sideBySide( options );
+      case 'unified': return this.unified( options );
+
+      default: throw new TypeError( `Invalid formatter type: ${ type }` );
+    }
   }
 }
 
