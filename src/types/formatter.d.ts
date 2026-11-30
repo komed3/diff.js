@@ -6,6 +6,7 @@ import type {
 } from './magnitude';
 
 
+export type FormatterType = 'line' | 'sideBySide' | 'unified';
 export type Granularity = 'line' | 'token';
 export type FormatSide = 'inline' | 'original' | 'modified';
 
