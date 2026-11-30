@@ -3,7 +3,7 @@ import { SideBySide } from '../formatters/SideBySide';
 import { Unified } from '../formatters/Unified';
 import type { DiffOptions } from '../types/diff';
 import type { Result } from '../types/engine';
-import { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
+import type { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
 import type { TokenMeta } from '../types/tokenizer';
@@ -23,7 +23,7 @@ export class Diff< T extends TokenMeta = {} > {
   public readonly result: Result< T >;
 
   private resolve ( options: DiffOptions< T > = {} ) : DiffOptions< T > {
-    return {};
+    return options;
   }
 
   public constructor ( original: string, modified: string, options?: DiffOptions< T > ) {
@@ -58,6 +58,10 @@ export class Diff< T extends TokenMeta = {} > {
   public unified ( options?: UnifiedOptions ) : Output< UnifiedData > {
     return new Output( new Unified( options ).format( this.result ) );
   }
+
+  public format ( type: 'line', options?: FormatterOptions ) : Output< InlineData >;
+  public format ( type: 'sideBySide', options?: FormatterOptions ) : Output< SideBySideData >;
+  public format ( type: 'unified', options?: UnifiedOptions ) : Output< UnifiedData >;
 
   public format ( type: FormatterType, options?: FormatterOptions | UnifiedOptions ) {
     switch ( type ) {
