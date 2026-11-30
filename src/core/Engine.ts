@@ -16,7 +16,7 @@ export class Engine< T extends TokenMeta = {} > {
   private readonly comparator: Comparator< Line >;
   private readonly tokenComparator: Comparator< Token< T > >;
 
-  public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator }: EngineOptions< T > ) {
+  public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator }: EngineOptions< T > = {} ) {
     const diff = algorithm ?? new Myers(), tokens = tokenAlgorithm ?? diff;
     this.diff = diff.diff.bind( diff ), this.tokenDiff = tokens.diff.bind( tokens );
 
