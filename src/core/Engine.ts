@@ -1,3 +1,4 @@
+import { Myers } from '../algorithms/Myers';
 import type { Algorithm } from '../types/algorithm';
 import type { Comparator } from '../types/comparator';
 import type { EngineOptions, Input, LineScript, Result } from '../types/engine';
@@ -16,10 +17,10 @@ export class Engine< T extends TokenMeta = {} > {
   private readonly tokenComparator: Comparator< Token< T > >;
 
   public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator }: EngineOptions< T > ) {
-    const tokens = tokenAlgorithm ?? algorithm;
-    this.diff = algorithm.diff.bind( algorithm );
+    const diff = algorithm ?? new Myers(), tokens = tokenAlgorithm ?? diff;
+    this.diff = diff.diff.bind( diff ), this.tokenDiff = tokens.diff.bind( tokens );
+
     this.tokenize = tokenizer?.tokenize.bind( tokenizer );
-    this.tokenDiff = tokens.diff.bind( tokens );
     this.comparator = comparator ?? COMPARATORS.exact< Line >();
     this.tokenComparator = tokenComparator ?? COMPARATORS.exact< Token< T > >();
   }

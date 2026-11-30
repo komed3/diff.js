@@ -6,7 +6,7 @@ import type { Token, Tokenizer, TokenMeta } from './tokenizer';
 
 
 export interface EngineOptions< T extends TokenMeta = {} > {
-  algorithm: Algorithm;
+  algorithm?: Algorithm;
   comparator?: Comparator< Line >;
 
   tokenizer?: Tokenizer< T >;
