@@ -52,7 +52,7 @@ export class Base {
     return tokens;
   }
 
-  public constructor ( { context = 3, granularity = 'line' }: FormatterOptions ) {
+  public constructor ( { context = 3, granularity = 'line' }: FormatterOptions = {} ) {
     assertOption( granularity === 'line' || granularity === 'token', 'formatter granularity' );
     this.hunk = new Hunk( { context } ), this.context = context, this.granularity = granularity;
   }
