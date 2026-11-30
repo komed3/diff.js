@@ -4,9 +4,7 @@ import { Base } from './Base';
 
 export class HTML extends Base< string > implements Renderer< string > {
   private escape ( value: string ) : string {
-    return value.replace( /[&<>"']/g, char => ( {
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    } )[ char ]! );
+    return value.replace( /[&<>"']/g, c => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } )[ c ]! );
   }
 
   private tag ( tag: string, content: string, classes: string[] = [] ) : string {
