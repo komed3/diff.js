@@ -31,7 +31,8 @@ export class HTML extends Base< string > implements Renderer< string > {
 
       header: ( header ) => '',
       magnitude: ( magnitude ) => '',
-      hunk: ( header, lines, magnitude ) => '',
+      hunk: ( header, lines, mag ) =>
+        this.tag( 'section', `${ header }${ mag ? mag : '' }${ this.block( lines, [ 'hunk-lines' ] ) }`, [ 'hunk' ] ),
       hunks: hunks => this.block( hunks, [ 'unified' ] )
     } );
   }
