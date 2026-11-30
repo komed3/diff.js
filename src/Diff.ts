@@ -1,32 +1,21 @@
-import { Myers } from './algorithms/Myers';
-import type { DiffOptions, ResolvedDiffOptions } from './types/diff';
+import type { DiffOptions } from './types/diff';
 
 
-class Comparison {
-  public constructor (
-    public readonly original: string,
-    public readonly modified: string,
-    private readonly options: ResolvedDiffOptions
-  ) {}
-}
+class Comparison {}
 
 
 export class Diff {
-  private options: ResolvedDiffOptions = { compare: { algorithm: new Myers() } };
-
-  public constructor ( options: DiffOptions = {} ) {}
-
-  public diff ( original: string, modified: string, options: DiffOptions = {} ) : Comparison {
-    return new Comparison( original, modified, {} as ResolvedDiffOptions );
+  public diff () {
+    return new Comparison();
   }
 }
 
 
 export function create ( options: DiffOptions = {} ) : Diff {
-  return new Diff( options );
+  return new Diff();
 }
 
 
 export function diff ( original: string, modified: string, options: DiffOptions = {} ) : Comparison {
-  return create( options ).diff( original, modified );
+  return create( options ).diff();
 }
