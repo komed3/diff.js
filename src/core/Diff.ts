@@ -59,13 +59,13 @@ export class Diff< T extends TokenMeta = {} > {
     return new Output( new Unified( options ).format( this.result ) );
   }
 
-  public format ( type: 'line', options?: FormatterOptions ) : Output< InlineData >;
+  public format ( type: 'inline', options?: FormatterOptions ) : Output< InlineData >;
   public format ( type: 'sideBySide', options?: FormatterOptions ) : Output< SideBySideData >;
   public format ( type: 'unified', options?: UnifiedOptions ) : Output< UnifiedData >;
 
   public format ( type: FormatterType, options?: FormatterOptions | UnifiedOptions ) {
     switch ( type ) {
-      case 'line': return this.inline( options );
+      case 'inline': return this.inline( options );
       case 'sideBySide': return this.sideBySide( options );
       case 'unified': return this.unified( options );
 
@@ -79,4 +79,4 @@ export const diff = < T extends TokenMeta = {} > ( original: string, modified: s
   new Diff( original, modified, options );
 
 export const factory = < T extends TokenMeta = {} > ( options?: DiffOptions< T > ) =>
-  ( original: string, modified: string ) => diff( original, modified, structuredClone( options ) );
+  ( original: string, modified: string ) => diff( original, modified, options );
