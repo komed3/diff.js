@@ -54,4 +54,15 @@ test( 'HTML', async t => {
     const output = render( formatInline( 'same\n', 'same', { context: 0 } ) );
     assert.ok( output.includes( 'LF &rarr; EOF' ) );
   } );
+
+  await t.test( 'renders side-by-side rows in separate containers', () => {
+    const output = render( formatSideBySide( 'old', 'new', { granularity: 'token' } ) );
+
+    assert.ok( output.includes( '<div class="diff-side-by-side">' ) );
+    assert.ok( output.includes( '<div class="diff-row">' ) );
+    assert.ok( output.includes( '<div class="diff-original">' ) );
+    assert.ok( output.includes( '<div class="diff-modified">' ) );
+    assert.ok( output.includes( '<del class="diff-delete">old</del>' ) );
+    assert.ok( output.includes( '<ins class="diff-insert">new</ins>' ) );
+  } );
 } );
