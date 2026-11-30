@@ -1,5 +1,6 @@
 import type { AlgorithmType } from './algorithm';
 import type { Comparable, Comparator, ComparatorOptions, ComparatorType } from './comparator';
+import type { EngineOptions } from './engine';
 import type { UnifiedOptions } from './formatter';
 import type { HeatmapOptions } from './heatmap';
 import type { HunkOptions } from './hunk';
@@ -11,8 +12,8 @@ import type { CustomTokenizerOptions, Token, Tokenizer, TokenizerOptions, Tokeni
 
 export type DiffAlgorithm = AlgorithmType | Algorithm | ( new () => Algorithm );
 
-export type DiffComparator< T extends Comparable > =
-  | ComparatorType | Comparator< T >
+export type DiffComparator< C extends Comparable > =
+  | ComparatorType | Comparator< C >
   | { type: ComparatorType; options?: ComparatorOptions };
 
 export type DiffTokenizer< T extends TokenMeta = {} > =
@@ -21,7 +22,15 @@ export type DiffTokenizer< T extends TokenMeta = {} > =
   | { type: TokenizerType; options?: TokenizerOptions }
   | { type: 'custom'; options: CustomTokenizerOptions< T > };
 
-export interface DiffOptions< T extends TokenMeta > {
+interface BaseOptions {
+  format?: UnifiedOptions;
+  render?: RenderOptions< string >;
+  hunk?: HunkOptions;
+  similarity?: SimilarityOptions;
+  heatmap?: HeatmapOptions;
+}
+
+export interface DiffOptions< T extends TokenMeta = {} > extends BaseOptions {
   engine?: {
     algorithm?: DiffAlgorithm;
     comparator?: DiffComparator< Line >;
@@ -29,9 +38,8 @@ export interface DiffOptions< T extends TokenMeta > {
     tokenAlgorithm?: DiffAlgorithm;
     tokenComparator?: DiffComparator< Token< T > >;
   };
-  format?: UnifiedOptions;
-  render?: RenderOptions< string >;
-  hunk?: HunkOptions;
-  similarity?: SimilarityOptions;
-  heatmap?: HeatmapOptions;
+}
+
+export interface ResolvedDiffOptions< T extends TokenMeta = {} > extends BaseOptions {
+  engine?: EngineOptions< T >;
 }
