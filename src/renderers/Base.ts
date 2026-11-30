@@ -1,10 +1,10 @@
 import type {
-  FormatSide, InlineData, InlineLine, InlineToken, SideBySideData,
+  FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideData,
   SideBySideRow, UnifiedData, UnifiedHunk
 } from '../types/formatter';
 import type {
-  InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, SideBySideRender,
-  SideBySideRowRender, TokenRender, UnifiedHunkRender, UnifiedRender
+  InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput,
+  SideBySideRender, SideBySideRowRender, TokenRender, UnifiedHunkRender, UnifiedRender
 } from '../types/renderer';
 
 
@@ -105,6 +105,8 @@ export class Base< O > implements Renderer< O > {
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
+
+  public render < T extends FormatterData > ( data: T ) : RenderOutput< O, T >;
 
   public render ( data: InlineData ) : InlineRender< O >;
   public render ( data: SideBySideData ) : SideBySideRender< O >;
