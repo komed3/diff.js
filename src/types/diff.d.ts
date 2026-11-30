@@ -3,6 +3,7 @@ import type { Comparable, Comparator, ComparatorOptions, Comparators } from './c
 import type { EngineOptions } from './engine';
 import type { UnifiedOptions } from './formatter';
 import type { HeatmapOptions } from './heatmap';
+import type { HunkOptions } from './hunk';
 import type { Line } from './line';
 import type { MagnitudeBoxesOptions, MagnitudeOptions, MagnitudePercentageOptions } from './magnitude';
 import type { RenderOptions } from './renderer';
@@ -39,6 +40,7 @@ export interface DiffOptions< T extends TokenMeta = {}, O = string > {
   };
   format?: UnifiedOptions;
   render?: RenderOptions< O >;
+  hunk?: HunkOptions;
   magnitude?: DiffMagnitudeOptions;
   heatmap?: HeatmapOptions;
   similarity?: SimilarityOptions;
@@ -48,6 +50,7 @@ export interface ResolvedDiffOptions< T extends TokenMeta = {}, O = string > {
   compare: EngineOptions< T >;
   format?: UnifiedOptions;
   render?: RenderOptions< O >;
+  hunk?: HunkOptions;
   magnitude?: DiffMagnitudeOptions;
   heatmap?: HeatmapOptions;
   similarity?: SimilarityOptions;
