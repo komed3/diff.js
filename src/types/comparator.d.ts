@@ -1,10 +1,10 @@
-export interface Comparable< T = string > {
-  value: T;
+export interface Comparable< C = string > {
+  value: C;
 }
 
-export interface Comparator< T extends Comparable > {
-  equals: ( o: T, m: T ) => boolean;
-  key?: ( value: T ) => unknown;
+export interface Comparator< C extends Comparable > {
+  equals: ( o: C, m: C ) => boolean;
+  key?: ( value: C ) => unknown;
 }
 
 export interface ComparatorOptions {
@@ -12,4 +12,4 @@ export interface ComparatorOptions {
 }
 
 export type ComparatorType = 'exact' | 'whitespace' | 'collapsedWhitespace' | 'trimmed' | 'caseInsensitive' | 'unicode';
-export type ComparatorFactory = < T extends Comparable > ( options?: ComparatorOptions ) => Comparator< T >;
+export type ComparatorFactory = < C extends Comparable > ( options?: ComparatorOptions ) => Comparator< C >;
