@@ -4,6 +4,7 @@ import type { TokenMeta } from '../types/tokenizer';
 import { Analyzer } from './Analyzer';
 import { Engine } from './Engine';
 import { Heatmap } from './Heatmap';
+import { Similarity } from './Similarity';
 
 
 class Comparison< T extends TokenMeta > {
@@ -15,6 +16,10 @@ class Comparison< T extends TokenMeta > {
 
   public analyze () : Analyzer {
     return new Analyzer( this.result );
+  }
+
+  public similarity () : Similarity {
+    return new Similarity( this.result );
   }
 
   public heatmap ( options: HeatmapOptions = {} ) : HeatmapData {
