@@ -1,18 +1,28 @@
-import type { DiffOptions } from './types/diff';
+import type { DiffOptions, ResolvedDiffOptions } from './types/diff';
 
 
-class Comparison {}
+class Comparison {
+  public constructor (
+    public readonly original: string,
+    public readonly modified: string,
+    private readonly options: ResolvedDiffOptions
+  ) {}
+}
 
 
 export class Diff {
-  private readonly options: Required< DiffOptions >;
+  private options: ResolvedDiffOptions = {};
 
-  public constructor ( options: DiffOptions = {} ) {
-    this.options = { ...{}, ...options };
+  private resolve ( options: DiffOptions ) : ResolvedDiffOptions {
+    return {};
   }
 
-  public diff ( original: string, modified: string ) : Comparison {
-    return new Comparison();
+  public constructor ( options: DiffOptions = {} ) {
+    this.options = this.resolve( options );
+  }
+
+  public diff ( original: string, modified: string, options: DiffOptions = {} ) : Comparison {
+    return new Comparison( original, modified, this.resolve( options ) );
   }
 }
 
