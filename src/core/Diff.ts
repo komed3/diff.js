@@ -1,6 +1,9 @@
 import type { Result } from '../types/engine';
+import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { TokenMeta } from '../types/tokenizer';
+import { Analyzer } from './Analyzer';
 import { Engine } from './Engine';
+import { Heatmap } from './Heatmap';
 
 
 class Comparison< T extends TokenMeta > {
@@ -8,6 +11,14 @@ class Comparison< T extends TokenMeta > {
 
   public constructor ( public readonly original: string, public readonly modified: string ) {
     this.result = new Engine< T >().process( { original, modified } );
+  }
+
+  public analyze () : Analyzer {
+    return new Analyzer( this.result );
+  }
+
+  public heatmap ( options: HeatmapOptions = {} ) : HeatmapData {
+    return new Heatmap( options ).create( this.result );
   }
 }
 
