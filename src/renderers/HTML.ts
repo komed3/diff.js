@@ -29,7 +29,8 @@ export class HTML extends Base< string > implements Renderer< string > {
       row: ( original, modified ) => '',
       rows: ( rows ) => '',
 
-      header: ( header ) => '',
+      header: ( { original: o, modified: m } ) =>
+        this.tag( 'div', `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`, [ 'hunk-header' ] ),
       magnitude: ( magnitude ) => '',
       hunk: ( header, lines, mag ) =>
         this.tag( 'section', `${ header }${ mag ? mag : '' }${ this.block( lines, [ 'hunk-lines' ] ) }`, [ 'hunk' ] ),
