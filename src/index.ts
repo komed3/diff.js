@@ -2,7 +2,6 @@ export type * from './types/algorithm';
 export type * from './types/analyze';
 export type * from './types/comparator';
 export type * from './types/context';
-export type * from './types/diff';
 export type * from './types/engine';
 export type * from './types/formatter';
 export type * from './types/group';
@@ -18,6 +17,7 @@ export type * from './types/tokenizer';
 
 import { Analyzer } from './core/Analyzer';
 import { COMPARATORS, createComparator } from './core/Comparator';
+import { Diff, create, diff } from './core/Diff';
 import { Engine } from './core/Engine';
 import { Heatmap } from './core/Heatmap';
 import { Hunk } from './core/Hunk';
@@ -39,8 +39,6 @@ import { Word } from './tokenizers/Word';
 import { ANSI } from './renderers/ANSI';
 import { ASCII } from './renderers/ASCII';
 import { HTML } from './renderers/HTML';
-
-import { Diff, create, diff } from './Diff';
 
 
 export {
