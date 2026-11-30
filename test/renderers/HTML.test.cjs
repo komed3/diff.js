@@ -35,4 +35,23 @@ test( 'HTML', async t => {
     assert.ok( output.includes( '<del class="diff-delete">world</del>' ) );
     assert.ok( output.includes( '<ins class="diff-insert">there</ins>' ) );
   } );
+
+  await t.test( 'does not render unchanged line endings', () => {
+    const output = render( formatInline( 'same\r\n', 'same\r\n', { context: 'all' } ) );
+
+    assert.ok( ! output.includes( 'diff-ending' ) );
+    assert.ok( output.includes( 'same' ) );
+  } );
+
+  await t.test( 'renders changed line endings', () => {
+    const output = render( formatInline( 'same\n', 'same\r\n', { context: 0 } ) );
+
+    assert.ok( output.includes( 'LF &rarr; CRLF' ) );
+    assert.ok( output.includes( 'diff-ending' ) );
+  } );
+
+  await t.test( 'renders missing line endings as EOF', () => {
+    const output = render( formatInline( 'same\n', 'same', { context: 0 } ) );
+    assert.ok( output.includes( 'LF &rarr; EOF' ) );
+  } );
 } );
