@@ -11,4 +11,5 @@ export interface ComparatorOptions {
   lineEndings?: boolean;
 }
 
+export type Comparators = 'exact' | 'whitespace' | 'collapsedWhitespace' | 'trimmed' | 'caseInsensitive' | 'unicode';
 export type ComparatorFactory = < T extends Comparable > ( options?: ComparatorOptions ) => Comparator< T >;
