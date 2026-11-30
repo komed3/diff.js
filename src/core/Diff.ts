@@ -48,15 +48,24 @@ export class Diff< T extends TokenMeta = {} > {
   }
 
   public inline ( options?: FormatterOptions ) : Output< InlineData > {
-    return new Output( new Inline( { ...this.options.format, ...options } ).format( this.result ) );
+    return new Output(
+      new Inline( { ...this.options.format, ...options } ).format( this.result ),
+      this.options.render
+    );
   }
 
   public sideBySide ( options?: FormatterOptions ) : Output< SideBySideData > {
-    return new Output( new SideBySide( { ...this.options.format, ...options } ).format( this.result ) );
+    return new Output(
+      new SideBySide( { ...this.options.format, ...options } ).format( this.result ),
+      this.options.render
+    );
   }
 
   public unified ( options?: UnifiedOptions ) : Output< UnifiedData > {
-    return new Output( new Unified( { ...this.options.format, ...options } ).format( this.result ) );
+    return new Output(
+      new Unified( { ...this.options.format, ...options } ).format( this.result ),
+      this.options.render
+    );
   }
 
   public format ( type: 'inline', options?: FormatterOptions ) : Output< InlineData >;
