@@ -7,14 +7,17 @@ import { Inline } from '../formatters/Inline';
 import { SideBySide } from '../formatters/SideBySide';
 import { Unified } from '../formatters/Unified';
 import { Character } from '../tokenizers/Character';
+import { Custom } from '../tokenizers/Custom';
 import { Word } from '../tokenizers/Word';
+import { COMPARATORS } from './Comparator';
 import type { Algorithm } from '../types/algorithm';
-import type { DiffAlgorithm, DiffOptions, ResolvedDiffOptions } from '../types/diff';
+import type { Comparable, Comparator } from '../types/comparator';
+import type { DiffAlgorithm, DiffComparator, DiffOptions, DiffTokenizer, ResolvedDiffOptions } from '../types/diff';
 import type { Result } from '../types/engine';
 import type { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
-import type { TokenMeta } from '../types/tokenizer';
+import type { Token, TokenMeta, Tokenizer } from '../types/tokenizer';
 import { Analyzer } from './Analyzer';
 import { Engine } from './Engine';
 import { Heatmap } from './Heatmap';
@@ -36,11 +39,35 @@ export class Diff< T extends TokenMeta = {} > {
 
   private algorithm ( value?: DiffAlgorithm ) : Algorithm {
     if ( value === undefined ) return new Myers();
-    if ( typeof value === 'string' && value in algorithms ) return new algorithms[ value ]();
+
     if ( typeof value === 'function' ) return new value();
+    if ( typeof value === 'string' && value in algorithms ) return new algorithms[ value ]();
     if ( typeof value === 'object' && value !== null ) return value;
 
     throw new TypeError( `Invalid diff algorithm: ${ JSON.stringify( value ) }` );
+  }
+
+  private comparator < C extends Comparable > ( value?: DiffComparator< C > ) : Comparator< C > | undefined {
+    if ( value === undefined ) return undefined;
+
+    const config = typeof value === 'string' ? { type: value } : value;
+    if ( 'equals' in config && typeof config.equals === 'function' ) return config;
+    if ( 'type' in config && config.type in COMPARATORS ) return COMPARATORS[ config.type ]< C >( config.options );
+
+    throw new TypeError( `Invalid comparator: ${ JSON.stringify( value ) }` );
+  }
+
+  private tokenizer ( value?: DiffTokenizer< T > ) : Tokenizer< T > | undefined {
+    if ( value === undefined ) return undefined;
+
+    if ( typeof value === 'function' ) return new value();
+    if ( typeof value === 'string' && value in tokenizers ) return new tokenizers[ value ]() as unknown as Tokenizer< T >;
+
+    if ( typeof value === 'object' && value !== null ) return 'tokenize' in value
+      ? value : value.type === 'custom' ? new Custom< T >( value.options )
+      : new tokenizers[ value.type ]( value.options ) as unknown as Tokenizer< T >;
+
+    throw new TypeError( `Invalid tokenizer: ${ JSON.stringify( value ) }` );
   }
 
   private resolve ( options: DiffOptions< T > = {} ) : ResolvedDiffOptions< T > {
