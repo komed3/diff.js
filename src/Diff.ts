@@ -1,21 +1,21 @@
-import type { DiffOptions } from './types/diff';
+import type { FormatterData } from './types/formatter';
 
+
+class Output {
+  public constructor ( private readonly data: FormatterData ) {}
+
+  public json () : string {
+    return JSON.stringify( this.data ) ?? '';
+  }
+}
 
 class Comparison {}
 
 
-export class Diff {
-  public diff () {
-    return new Comparison();
-  }
-}
+export class Diff {}
 
 
-export function create ( options: DiffOptions = {} ) : Diff {
-  return new Diff();
-}
+export function create () {}
 
 
-export function diff ( original: string, modified: string, options: DiffOptions = {} ) : Comparison {
-  return create( options ).diff();
-}
+export function diff () {}
