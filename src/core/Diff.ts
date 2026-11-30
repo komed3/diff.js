@@ -1,7 +1,7 @@
 import { Inline } from '../formatters/Inline';
 import { SideBySide } from '../formatters/SideBySide';
 import { Unified } from '../formatters/Unified';
-import type { DiffOptions } from '../types/diff';
+import type { DiffOptions, ResolvedDiffOptions } from '../types/diff';
 import type { Result } from '../types/engine';
 import type { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
@@ -16,14 +16,14 @@ import { Similarity } from './Similarity';
 
 
 export class Diff< T extends TokenMeta = {} > {
-  private readonly options: DiffOptions< T >;
+  private readonly options: ResolvedDiffOptions< T >;
 
   public readonly original: string;
   public readonly modified: string;
   public readonly result: Result< T >;
 
-  private resolve ( options: DiffOptions< T > = {} ) : DiffOptions< T > {
-    return options;
+  private resolve ( options: DiffOptions< T > = {} ) : ResolvedDiffOptions< T > {
+    return {};
   }
 
   public constructor ( original: string, modified: string, options?: DiffOptions< T > ) {
@@ -32,7 +32,7 @@ export class Diff< T extends TokenMeta = {} > {
   }
 
   public hunks ( options?: HunkOptions ) : HunkData< T >[] {
-    return new Hunk( options ).create( this.result );
+    return new Hunk( { ...this.options.hunk, ...options } ).create( this.result );
   }
 
   public analyze () : Analyzer {
@@ -44,19 +44,19 @@ export class Diff< T extends TokenMeta = {} > {
   }
 
   public heatmap ( options?: HeatmapOptions ) : HeatmapData {
-    return new Heatmap( options ).create( this.result );
+    return new Heatmap( { ...this.options.heatmap, ...options } ).create( this.result );
   }
 
   public inline ( options?: FormatterOptions ) : Output< InlineData > {
-    return new Output( new Inline( options ).format( this.result ) );
+    return new Output( new Inline( { ...this.options.format, ...options } ).format( this.result ) );
   }
 
   public sideBySide ( options?: FormatterOptions ) : Output< SideBySideData > {
-    return new Output( new SideBySide( options ).format( this.result ) );
+    return new Output( new SideBySide( { ...this.options.format, ...options } ).format( this.result ) );
   }
 
   public unified ( options?: UnifiedOptions ) : Output< UnifiedData > {
-    return new Output( new Unified( options ).format( this.result ) );
+    return new Output( new Unified( { ...this.options.format, ...options } ).format( this.result ) );
   }
 
   public format ( type: 'inline', options?: FormatterOptions ) : Output< InlineData >;
