@@ -1,4 +1,4 @@
-import type { AlgorithmType } from './algorithm';
+import type { Algorithm, AlgorithmType } from './algorithm';
 import type { Comparable, Comparator, ComparatorOptions, ComparatorType } from './comparator';
 import type { EngineOptions } from './engine';
 import type { UnifiedOptions } from './formatter';
