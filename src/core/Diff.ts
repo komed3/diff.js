@@ -44,11 +44,8 @@ export class Diff< T extends TokenMeta = {} > {
 }
 
 
-export function diff < T extends TokenMeta = {} > ( original: string, modified: string, options?: DiffOptions< T > ) {
-  return new Diff( original, modified, options );
-}
+export const diff = < T extends TokenMeta = {} > ( original: string, modified: string, options?: DiffOptions< T > ) =>
+  new Diff( original, modified, options );
 
-
-export function factory < T extends TokenMeta = {} > ( options?: DiffOptions< T > ) {
-  return ( original: string, modified: string ) => diff( original, modified, structuredClone( options ) );
-}
+export const factory = < T extends TokenMeta = {} > ( options?: DiffOptions< T > ) =>
+  ( original: string, modified: string ) => diff( original, modified, structuredClone( options ) );
