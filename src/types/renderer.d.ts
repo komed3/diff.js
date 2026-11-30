@@ -2,6 +2,7 @@ import type { FormatSide, InlineData, InlineEnding, SideBySideData, UnifiedData,
 import type { HunkHeader } from './hunk';
 
 
+export type Renderers = 'ansi' | 'ascii' | 'html';
 export type RenderFn< O > = () => O;
 export type RenderGenerator< R > = () => Generator< R, void, never >;
 export type Renderable< O, T = {} > = RenderFn< O > & T;
