@@ -8,10 +8,10 @@ import { addGroup, findGroup } from './internal/group';
 
 
 export class Histogram implements Algorithm {
-  public diff < T extends Comparable > ( seq: Sequence< T > ) : Operation[] {
+  public diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[] {
     return anchoredDiff( seq, ( { original, modified, equals, key }, { oStart, oEnd, mStart, mEnd } ) => {
-      const groups: HistogramGroup< T >[] = [], lookup = new Map< unknown, HistogramGroup< T >[] >();
-      let group: HistogramGroup< T > | undefined, diag: number;
+      const groups: HistogramGroup< C >[] = [], lookup = new Map< unknown, HistogramGroup< C >[] >();
+      let group: HistogramGroup< C > | undefined, diag: number;
 
       for ( let i = oStart; i < oEnd; i++ ) {
         group = findGroup( groups, lookup, original[ i ], equals, key );

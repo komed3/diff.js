@@ -2,8 +2,8 @@ import type { Comparable } from '../../types/comparator';
 import type { Bounds, Sequence } from '../../types/context';
 
 
-export function commonEdges < T extends Comparable > (
-  { original, modified, equals }: Sequence< T >,
+export function commonEdges < C extends Comparable > (
+  { original, modified, equals }: Sequence< C >,
   { oStart, oEnd, mStart, mEnd }: Bounds
 ) {
   let prefix = 0, suffix = 0;

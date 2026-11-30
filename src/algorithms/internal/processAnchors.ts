@@ -4,8 +4,8 @@ import type { Pair } from '../../types/operation';
 import { myersDiffRange } from './myersDiffRange';
 
 
-export function processAnchors < T extends Comparable > (
-  anchors: readonly Pair[], seq: Sequence< T >, bounds: Bounds,
+export function processAnchors < C extends Comparable > (
+  anchors: readonly Pair[], seq: Sequence< C >, bounds: Bounds,
   pushEdit: ( type: 0 | 1 | 2 ) => void, process: ( bounds: Bounds ) => void
 ) : void {
   if ( ! anchors.length ) return myersDiffRange( seq, bounds, pushEdit );

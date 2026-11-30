@@ -8,7 +8,7 @@ import { addGroup, findGroup } from './internal/group';
 
 
 export class HuntSzymanski implements Algorithm {
-  public diff < T extends Comparable > ( seq: Sequence< T > ) : Operation[] {
+  public diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[] {
     const { bounds: { oStart, oEnd, mStart, mEnd }, pushEdit, finish } = createContext( seq );
     const { original, modified, equals, key } = seq;
     const matchO: number[] = [], matchM: number[] = [], matchPrev: number[] = [];
@@ -29,9 +29,9 @@ export class HuntSzymanski implements Algorithm {
     };
 
     if ( key ) {
-      const groups: MatchGroup< T >[] = [], oGroups: MatchGroup< T >[] = [];
-      const lookup = new Map< unknown, MatchGroup< T >[] >();
-      let group: MatchGroup< T > | undefined;
+      const groups: MatchGroup< C >[] = [], oGroups: MatchGroup< C >[] = [];
+      const lookup = new Map< unknown, MatchGroup< C >[] >();
+      let group: MatchGroup< C > | undefined;
 
       for ( let i = oStart; i < oEnd; i++ ) {
         group = findGroup( groups, lookup, original[ i ], equals, key );

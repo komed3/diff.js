@@ -1,4 +1,4 @@
-import type { Comparable, Comparator, ComparatorFactory, ComparatorOptions, Comparators } from '../types/comparator';
+import type { Comparable, Comparator, ComparatorFactory, ComparatorOptions, ComparatorType } from '../types/comparator';
 
 
 const ending = ( value: Comparable ) : string | undefined =>
@@ -6,9 +6,9 @@ const ending = ( value: Comparable ) : string | undefined =>
   typeof value.ending === 'string' ? value.ending : undefined;
 
 
-export const createComparator = < T extends Comparable = Comparable > (
+export const createComparator = < C extends Comparable = Comparable > (
   normalize: ( value: string ) => string, { lineEndings = true }: ComparatorOptions = {}
-) : Comparator< T > => ( {
+) : Comparator< C > => ( {
   equals: ( o, m ) => normalize( o.value ) === normalize( m.value ) && ( ! lineEndings || ending( o ) === ending( m ) ),
   key: v => {
     const value = normalize( v.value );
@@ -18,16 +18,16 @@ export const createComparator = < T extends Comparable = Comparable > (
 
 
 export const COMPARATORS = {
-  exact: < T extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
-    createComparator< T >( v => v, options ),
-  whitespace: < T extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
-    createComparator< T >( v => v.replace( /\s/gu, '' ), options ),
-  collapsedWhitespace: < T extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
-    createComparator< T >( v => v.trim().replace( /\s+/gu, ' ' ), options ),
-  trimmed: < T extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
-    createComparator< T >( v => v.trim(), options ),
-  caseInsensitive: < T extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
-    createComparator< T >( v => v.toLowerCase(), options ),
-  unicode: < T extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
-    createComparator< T >( v => v.normalize( 'NFC' ), options )
-} as const satisfies Record< Comparators, ComparatorFactory >;
+  exact: < C extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
+    createComparator< C >( v => v, options ),
+  whitespace: < C extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
+    createComparator< C >( v => v.replace( /\s/gu, '' ), options ),
+  collapsedWhitespace: < C extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
+    createComparator< C >( v => v.trim().replace( /\s+/gu, ' ' ), options ),
+  trimmed: < C extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
+    createComparator< C >( v => v.trim(), options ),
+  caseInsensitive: < C extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
+    createComparator< C >( v => v.toLowerCase(), options ),
+  unicode: < C extends Comparable = Comparable > ( options: ComparatorOptions = {} ) =>
+    createComparator< C >( v => v.normalize( 'NFC' ), options )
+} as const satisfies Record< ComparatorType, ComparatorFactory >;

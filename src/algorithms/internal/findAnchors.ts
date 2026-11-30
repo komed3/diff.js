@@ -5,11 +5,11 @@ import type { Pair } from '../../types/operation';
 import { addGroup, findGroup } from './group';
 
 
-export function findAnchors < T extends Comparable > (
-  { original, modified, equals, key }: Sequence< T >, { oStart, oEnd, mStart, mEnd }: Bounds
+export function findAnchors < C extends Comparable > (
+  { original, modified, equals, key }: Sequence< C >, { oStart, oEnd, mStart, mEnd }: Bounds
 ) : Pair[] {
-  const groups: AnchorGroup< T >[] = [], lookup = new Map< unknown, AnchorGroup< T >[] >();
-  let group: AnchorGroup< T > | undefined;
+  const groups: AnchorGroup< C >[] = [], lookup = new Map< unknown, AnchorGroup< C >[] >();
+  let group: AnchorGroup< C > | undefined;
 
   for ( let i = oStart; i < oEnd; i++ ) {
     group = findGroup( groups, lookup, original[ i ], equals, key );

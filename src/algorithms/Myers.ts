@@ -7,7 +7,7 @@ import { myersDiffRange } from './internal/myersDiffRange';
 
 
 export class Myers implements Algorithm {
-  public diff < T extends Comparable > ( seq: Sequence< T > ) : Operation[] {
+  public diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[] {
     const { bounds, pushEdit, finish } = createContext( seq );
 
     myersDiffRange( seq, bounds, pushEdit );

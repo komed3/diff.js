@@ -8,7 +8,7 @@ import { longestIncreasingSubsequence } from './internal/longestIncreasingSubseq
 
 
 export class Patience implements Algorithm {
-  public diff < T extends Comparable > ( seq: Sequence< T > ) : Operation[] {
+  public diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[] {
     return anchoredDiff( seq, ( s, bounds ) => longestIncreasingSubsequence( findAnchors( s, bounds ) ) );
   }
 }

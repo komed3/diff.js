@@ -2,8 +2,8 @@ import type { Comparable } from '../../types/comparator';
 import type { Bounds, Sequence } from '../../types/context';
 
 
-export function myersDiffRange < T extends Comparable > (
-  { original, modified, equals }: Sequence< T >, { oStart, oEnd, mStart, mEnd }: Bounds,
+export function myersDiffRange < C extends Comparable > (
+  { original, modified, equals }: Sequence< C >, { oStart, oEnd, mStart, mEnd }: Bounds,
   pushEdit: ( type: 0 | 1 | 2 ) => void
 ) : void {
   const oLen = oEnd - oStart, mLen = mEnd - mStart, maxDist = oLen + mLen;

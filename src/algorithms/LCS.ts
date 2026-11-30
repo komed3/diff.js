@@ -6,7 +6,7 @@ import { createContext } from './internal/createContext';
 
 
 export class LCS implements Algorithm {
-  public diff < T extends Comparable > ( seq: Sequence< T > ) : Operation[] {
+  public diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[] {
     const { seq: { original, modified, equals }, bounds, pushEdit, finish } = createContext( seq );
     const oLen = bounds.oEnd - bounds.oStart, mLen = bounds.mEnd - bounds.mStart;
 

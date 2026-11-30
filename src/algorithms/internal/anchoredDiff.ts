@@ -6,8 +6,8 @@ import { createContext } from './createContext';
 import { processAnchors } from './processAnchors';
 
 
-export function anchoredDiff < T extends Comparable > (
-  seq: Sequence< T >, strategy: ( seq: Sequence< T >, bounds: Bounds ) => readonly Pair[]
+export function anchoredDiff < C extends Comparable > (
+  seq: Sequence< C >, strategy: ( seq: Sequence< C >, bounds: Bounds ) => readonly Pair[]
 ) : Operation[] {
   const { bounds, pushEdit, finish } = createContext( seq );
 
