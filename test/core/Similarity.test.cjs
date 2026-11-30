@@ -11,7 +11,7 @@ const { graphemeSegmenter } = require( '../../dist/cjs/utils/grapheme.js' );
 
 const algorithm = new Myers();
 const engine = ( options ) => new Engine( { algorithm, ...options } );
-const analyze = ( original, modified, options = {} ) => new Similarity(
+const analyze = ( original, modified, options ) => new Similarity(
   engine( options ).process( { original, modified } ), options
 );
 

@@ -11,7 +11,7 @@ const { Word } = require( '../../dist/cjs/tokenizers/Word.js' );
 
 const algorithm = new Myers();
 const engine = ( options ) => new Engine( { algorithm, ...options } );
-const create = ( original, modified, options = {}, engineOptions = {} ) => {
+const create = ( original, modified, options, engineOptions ) => {
   const result = engine( engineOptions ).process( { original, modified } );
   return new Heatmap( options ).create( result );
 };
