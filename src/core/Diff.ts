@@ -42,3 +42,8 @@ export class Diff< T extends TokenMeta > {
     return new Heatmap( options ).create( this.result );
   }
 }
+
+
+export function diff < T extends TokenMeta > ( original: string, modified: string, options?: DiffOptions< T > ) : Diff< T > {
+  return new Diff( original, modified, options );
+}
