@@ -2,6 +2,7 @@ export type * from './types/algorithm';
 export type * from './types/analyze';
 export type * from './types/comparator';
 export type * from './types/context';
+export type * from './types/diff';
 export type * from './types/engine';
 export type * from './types/formatter';
 export type * from './types/group';
