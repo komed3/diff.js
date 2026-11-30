@@ -28,9 +28,9 @@ test( 'HTML', async t => {
   } );
 
   await t.test( 'renders token edits from the configured tokenizer', () => {
-    const output = render( formatInline(
-      'hello world', 'hello there', { context: 0, granularity: 'token' }, { tokenizer: new Word() }
-    ) );
+    const output = render( formatInline( 'hello world', 'hello there', { context: 0, granularity: 'token' }, {
+      tokenizer: new Word()
+    } ) );
 
     assert.ok( output.includes( '<span class="diff-equal">hello </span>' ) );
     assert.ok( output.includes( '<del class="diff-delete">world</del>' ) );
@@ -83,9 +83,9 @@ test( 'HTML', async t => {
   } );
 
   await t.test( 'renders unified headers, lines and hunks', () => {
-    const output = render( formatUnified(
-      'first\nold\nmiddle\nremoved\nlast', 'first\nnew\nmiddle\nadded\nlast', { context: 0, granularity: 'token' }
-    ) );
+    const output = render( formatUnified( 'first\nold\nmiddle\nremoved\nlast', 'first\nnew\nmiddle\nadded\nlast', {
+      context: 0, granularity: 'token'
+    } ) );
 
     assert.ok( output.startsWith( '<div class="diff-unified">' ) );
     assert.ok( output.includes( '<section class="diff-hunk">' ) );
@@ -104,9 +104,9 @@ test( 'HTML', async t => {
   } );
 
   await t.test( 'renders requested magnitudes', () => {
-    const output = render( formatUnified(
-      'first\nold\nlast', 'first\nnew\nlast', { context: 1, magnitude: { percentage: {}, boxes: {} } }
-    ) );
+    const output = render( formatUnified( 'first\nold\nlast', 'first\nnew\nlast', {
+      context: 1, magnitude: { percentage: {}, boxes: {} }
+    } ) );
 
     assert.ok( output.includes( 'diff-magnitude-percentage' ) );
     assert.ok( output.includes( '33.3%' ) );
@@ -116,5 +116,32 @@ test( 'HTML', async t => {
     assert.ok( output.includes( 'diff-magnitude-box-insert' ) );
     assert.ok( output.includes( 'diff-magnitude-box-delete' ) );
     assert.ok( output.includes( 'diff-magnitude-box-equal' ) );
+  } );
+
+  await t.test( 'renders changes with a separate box class when requested', () => {
+    const output = render( formatUnified( 'first\nold\nlast', 'first\nnew\nlast', {
+      context: 1, magnitude: { boxes: { change: true } }
+    } ) );
+
+    assert.ok( output.includes( 'diff-magnitude-box-change' ) );
+  } );
+
+  await t.test( 'renders no output for identical input', () => {
+    assert.equal( render( formatInline( 'same', 'same' ) ), '' );
+  } );
+
+  await t.test( 'renders insertions', () => {
+    const output = render( formatSideBySide( 'first\nlast', 'first\nadded\nlast', { context: 0, granularity: 'token' } ) );
+    assert.ok( output.includes( '<ins class="diff-insert">added</ins>' ) );
+  } );
+
+  await t.test( 'renders deletions', () => {
+    const output = render( formatSideBySide( 'first\nremoved\nlast', 'first\nlast', { context: 0, granularity: 'token' } ) );
+    assert.ok( output.includes( '<del class="diff-delete">removed</del>' ) );
+  } );
+
+  await t.test( 'preserves empty lines in changes', () => {
+    const output = render( formatSideBySide( 'first\nlast', 'first\n\nlast', { context: 0 } ) );
+    assert.ok( output.includes( '<div class="diff-modified"><div class="diff-line diff-line-modified">' ) );
   } );
 } );
