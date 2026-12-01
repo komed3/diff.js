@@ -60,4 +60,23 @@ test( 'Diff', async t => {
 
     for ( const { result } of comparisons ) assert.ok( result.script[ 0 ].edit );
   } );
+
+  await t.test( 'uses custom tokenizers and similarity options', () => {
+    const tokenize = text => Array.from( text, ( value, start ) => ( {
+      type: 'custom', value, start, end: start + value.length
+    } ) );
+
+    const custom = diff( 'a', 'abcd', {
+      engine: { tokenizer: { type: 'custom', options: { callback: tokenize } } },
+      similarity: { mode: 'retention' }
+    } );
+
+    const instance = diff( 'a', 'abcd', {
+      engine: { tokenizer: { tokenize } },
+      similarity: { mode: 'similarity' }
+    } );
+
+    assert.equal( custom.similarity().get(), 1 );
+    assert.equal( instance.similarity().get(), 0.25 );
+  } );
 } );
