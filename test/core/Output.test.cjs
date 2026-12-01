@@ -30,4 +30,13 @@ test( 'Output', async t => {
     assert.equal( output.ascii()(), 'global:oldnew' );
     assert.equal( output.ascii( { line: () => 'local' } )(), 'local' );
   } );
+
+  await t.test( 'supports custom renderers and options', () => {
+    class CustomRenderer {
+      constructor ( options ) { this.options = options }
+      render ( { granularity } ) { return () => `${ this.options.prefix }${ granularity }` }
+    }
+
+    assert.equal( new Output( data ).custom( CustomRenderer, { prefix: 'custom:' } )(), 'custom:line' );
+  } );
 } );
