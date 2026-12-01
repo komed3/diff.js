@@ -37,8 +37,8 @@ export class Diff< T extends TokenMeta = {} > {
   public readonly modified: string;
   public readonly result: Result< T >;
 
-  private algorithm ( value?: DiffAlgorithm ) : Algorithm {
-    if ( value === undefined ) return new Myers();
+  private algorithm ( value?: DiffAlgorithm ) : Algorithm | undefined {
+    if ( value === undefined ) return undefined;
 
     if ( typeof value === 'function' ) return new value();
     if ( typeof value === 'string' && value in algorithms ) return new algorithms[ value ]();
