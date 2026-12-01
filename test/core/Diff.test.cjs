@@ -18,7 +18,7 @@ test( 'Diff', async t => {
     assert.equal( comparison.modified, 'new' );
     assert.equal( comparison.inline().data.lines.length, 1 );
     assert.equal( comparison.format( 'sideBySide' ).data.rows.length, 1 );
-    assert.ok( comparison.unified().html()().includes( 'diff-unified' ) );
+    assert.ok( comparison.unified().html().out().includes( 'diff-unified' ) );
     assert.throws( () => comparison.format( 'invalid' ), TypeError );
   } );
 

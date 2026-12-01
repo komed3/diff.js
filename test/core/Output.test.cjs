@@ -18,17 +18,17 @@ test( 'Output', async t => {
   await t.test( 'dispatches to built-in renderers', () => {
     const output = new Output( data );
 
-    assert.equal( output.render( 'ansi' )(), output.ansi()() );
-    assert.equal( output.render( 'ascii' )(), output.ascii()() );
-    assert.equal( output.render( 'html' )(), output.html()() );
+    assert.equal( output.render( 'ansi' ).out(), output.ansi().out() );
+    assert.equal( output.render( 'ascii' ).out(), output.ascii().out() );
+    assert.equal( output.render( 'html' ).out(), output.html().out() );
     assert.throws( () => output.render( 'invalid' ), TypeError );
   } );
 
   await t.test( 'overrides inherited render options per call', () => {
     const output = new Output( data, { line: ( _, tokens ) => `global:${ tokens.join( '' ) }` } );
 
-    assert.equal( output.ascii()(), 'global:oldnew' );
-    assert.equal( output.ascii( { line: () => 'local' } )(), 'local' );
+    assert.equal( output.ascii().out(), 'global:oldnew' );
+    assert.equal( output.ascii( { line: () => 'local' } ).out(), 'local' );
   } );
 
   await t.test( 'supports custom renderers and options', () => {
