@@ -14,9 +14,9 @@ await writeFile( 'dist/esm/package.json', JSON.stringify( { type: 'module' }, nu
 const { name, version } = JSON.parse( await readFile( 'package.json', 'utf8' ) );
 const copyright = ( await readFile( 'LICENSE', 'utf8' ) ).match( /^Copyright[^\r\n]*/m )?.[ 0 ];
 const commit = execFileSync( 'git', [ 'rev-parse', '--short', 'HEAD' ], { encoding: 'utf8' } ).trim();
-const preamble = `/*!\n * ${ name } v${ version }\n * ${ copyright }\n * Build: ${ commit }\n */\n`;
+const preamble = `/*!\n * ${ name } v${ version }\n * ${ copyright }\n * Build: ${ commit }\n */\n\n`;
 
 const bundle = await readFile( 'dist/bundle.js', 'utf8' );
 const minified = bundle.replace( /(?:\r\n|\r|\n)+$/, '' );
 const escaped = minified.replace( /\r\n|\r|\n/g, e => JSON.stringify( e ).slice( 1, -1 ) );
-await writeFile( 'dist/bundle.js', preamble + escaped );
+await writeFile( 'dist/bundle.js', preamble + escaped + '\n' );
