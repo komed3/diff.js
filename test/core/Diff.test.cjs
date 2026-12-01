@@ -30,4 +30,11 @@ test( 'Diff', async t => {
     assert.equal( comparison.hunks()[ 0 ].lines.length, 1 );
     assert.equal( comparison.hunks( { context: 1 } )[ 0 ].lines.length, 3 );
   } );
+
+  await t.test( 'merges global and call-specific heatmap dimensions', () => {
+    const comparison = diff( 'old', 'new', { heatmap: { x: 1, y: 1 } } );
+
+    assert.equal( comparison.heatmap().width, 1 );
+    assert.equal( comparison.heatmap( { x: 3 } ).width, 3 );
+  } );
 } );
