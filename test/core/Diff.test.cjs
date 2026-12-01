@@ -48,4 +48,16 @@ test( 'Diff', async t => {
     for ( const { result } of [ named, instance, d ] ) assert.equal( result.script[ 0 ].operation.type, 'equal' );
     assert.equal( calls, 1 );
   } );
+
+  await t.test( 'resolves tokenizer names, instances, constructors and descriptors', () => {
+    const options = { format: { granularity: 'token', context: 0 } };
+    const comparisons = [
+      diff( 'hello world', 'hello there', { ...options, engine: { tokenizer: 'word' } } ),
+      diff( 'hello world', 'hello there', { ...options, engine: { tokenizer: new Word() } } ),
+      diff( 'hello world', 'hello there', { ...options, engine: { tokenizer: Character } } ),
+      diff( 'hello world', 'hello there', { ...options, engine: { tokenizer: { type: 'word', options: { locale: 'en' } } } } )
+    ];
+
+    for ( const { result } of comparisons ) assert.ok( result.script[ 0 ].edit );
+  } );
 } );
