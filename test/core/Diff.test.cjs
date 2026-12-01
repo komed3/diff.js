@@ -37,4 +37,15 @@ test( 'Diff', async t => {
     assert.equal( comparison.heatmap().width, 1 );
     assert.equal( comparison.heatmap( { x: 3 } ).width, 3 );
   } );
+
+  await t.test( 'resolves algorithms and comparators', () => {
+    let calls = 0;
+    const algorithm = { diff ( sequence ) { calls++; return new Myers().diff( sequence ) } };
+    const named = diff( 'Hello', 'hello', { engine: { algorithm: 'lcs', comparator: 'caseInsensitive' } } );
+    const instance = diff( 'Hello', 'hello', { engine: { algorithm, comparator: COMPARATORS.caseInsensitive() } } );
+    const d = diff( 'Hello', 'hello', { engine: { algorithm: Myers, comparator: { type: 'caseInsensitive' } } } );
+
+    for ( const { result } of [ named, instance, d ] ) assert.equal( result.script[ 0 ].operation.type, 'equal' );
+    assert.equal( calls, 1 );
+  } );
 } );
