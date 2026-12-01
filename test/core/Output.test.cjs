@@ -10,4 +10,8 @@ const data = { granularity: 'line', lines: [ {
 } ] };
 
 
-test( 'Output', async t => {} );
+test( 'Output', async t => {
+  await t.test( 'serializes formatter data as JSON', () => {
+    assert.equal( new Output( data ).json(), JSON.stringify( data ) );
+  } );
+} );
