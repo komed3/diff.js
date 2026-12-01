@@ -14,4 +14,13 @@ test( 'Output', async t => {
   await t.test( 'serializes formatter data as JSON', () => {
     assert.equal( new Output( data ).json(), JSON.stringify( data ) );
   } );
+
+  await t.test( 'dispatches to built-in renderers', () => {
+    const output = new Output( data );
+
+    assert.equal( output.render( 'ansi' )(), output.ansi()() );
+    assert.equal( output.render( 'ascii' )(), output.ascii()() );
+    assert.equal( output.render( 'html' )(), output.html()() );
+    assert.throws( () => output.render( 'invalid' ), TypeError );
+  } );
 } );
