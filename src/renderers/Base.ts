@@ -54,11 +54,7 @@ export class Base< O > implements Renderer< O > {
 
   private renderInline ( { lines }: InlineData, token: boolean, width: number ) : InlineRender< O > {
     const render = this.renderLines( lines, token, width );
-
-    return Object.assign(
-      () => this.options.lines( Array.from( render(), line => line() ) ),
-      { lines: render }
-    );
+    return { out: () => this.options.lines( Array.from( render(), line => line() ) ), lines: render };
   }
 
   private renderRow ( { original, modified }: SideBySideRow, token: boolean, width: number ) : SideBySideRowRender< O > {
@@ -75,10 +71,7 @@ export class Base< O > implements Renderer< O > {
     const render = this.renderRow.bind( this );
     const renderRows = function* () { for ( const row of rows ) yield render( row, token, width ) };
 
-    return Object.assign(
-      () => this.options.rows( Array.from( renderRows(), row => row() ) ),
-      { rows: renderRows }
-    );
+    return { out: () => this.options.rows( Array.from( renderRows(), row => row() ) ), rows: renderRows };
   }
 
   private renderHunk ( { header, magnitude, lines }: UnifiedHunk, token: boolean, width: number ) : UnifiedHunkRender< O > {
@@ -96,10 +89,7 @@ export class Base< O > implements Renderer< O > {
     const render = this.renderHunk.bind( this );
     const renderHunks = function* () { for ( const hunk of hunks ) yield render( hunk, token, width ) };
 
-    return Object.assign(
-      () => this.options.hunks( Array.from( renderHunks(), hunk => hunk() ) ),
-      { hunks: renderHunks }
-    );
+    return { out: () => this.options.hunks( Array.from( renderHunks(), hunk => hunk() ) ), hunks: renderHunks };
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
