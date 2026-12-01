@@ -23,4 +23,11 @@ test( 'Output', async t => {
     assert.equal( output.render( 'html' )(), output.html()() );
     assert.throws( () => output.render( 'invalid' ), TypeError );
   } );
+
+  await t.test( 'overrides inherited render options per call', () => {
+    const output = new Output( data, { line: ( _, tokens ) => `global:${ tokens.join( '' ) }` } );
+
+    assert.equal( output.ascii()(), 'global:oldnew' );
+    assert.equal( output.ascii( { line: () => 'local' } )(), 'local' );
+  } );
 } );
