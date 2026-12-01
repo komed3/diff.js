@@ -21,4 +21,13 @@ test( 'Diff', async t => {
     assert.ok( comparison.unified().html()().includes( 'diff-unified' ) );
     assert.throws( () => comparison.format( 'invalid' ), TypeError );
   } );
+
+  await t.test( 'merges global and call-specific format and hunk options', () => {
+    const comparison = diff( 'first\nold\nlast', 'first\nnew\nlast', { format: { context: 0 }, hunk: { context: 0 } } );
+
+    assert.equal( comparison.inline().data.lines.length, 1 );
+    assert.equal( comparison.inline( { context: 'all' } ).data.lines.length, 3 );
+    assert.equal( comparison.hunks()[ 0 ].lines.length, 1 );
+    assert.equal( comparison.hunks( { context: 1 } )[ 0 ].lines.length, 3 );
+  } );
 } );
