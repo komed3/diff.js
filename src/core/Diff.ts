@@ -16,6 +16,7 @@ import type { Result } from '../types/engine';
 import type { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
+import type { SimilarityOptions } from '../types/similarity';
 import type { TokenMeta, Tokenizer } from '../types/tokenizer';
 import { Analyzer } from './Analyzer';
 import { COMPARATORS } from './Comparator';
@@ -93,8 +94,8 @@ export class Diff< T extends TokenMeta = {} > {
     return new Analyzer( this.result );
   }
 
-  public similarity () : Similarity {
-    return new Similarity( this.result );
+  public similarity ( options?: SimilarityOptions ) : Similarity {
+    return new Similarity( this.result, { ...this.options.similarity, ...options } );
   }
 
   public heatmap ( options?: HeatmapOptions ) : HeatmapData {
