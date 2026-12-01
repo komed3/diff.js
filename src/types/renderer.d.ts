@@ -14,18 +14,20 @@ export type LineRender< O > = Renderable< O, {
   tokens?: RenderGenerator< TokenRender< O > >;
 } >;
 
-export type InlineRender< O > = Renderable< O, {
+export type InlineRender< O > = {
+  out: RenderFn< O >;
   lines: RenderGenerator< LineRender< O > >;
-} >;
+};
 
 export type SideBySideRowRender< O > = Renderable< O, {
   original: LineRender< O > | null;
   modified: LineRender< O > | null;
 } >;
 
-export type SideBySideRender< O > = Renderable< O, {
+export type SideBySideRender< O > = {
+  out: RenderFn< O >;
   rows: RenderGenerator< SideBySideRowRender< O > >;
-} >;
+};
 
 export type UnifiedHunkRender< O > = Renderable< O, {
   header: RenderFn< O >;
@@ -33,9 +35,10 @@ export type UnifiedHunkRender< O > = Renderable< O, {
   lines: RenderGenerator< LineRender< O > >;
 } >;
 
-export type UnifiedRender< O > = Renderable< O, {
+export type UnifiedRender< O > = {
+  out: RenderFn< O >;
   hunks: RenderGenerator< UnifiedHunkRender< O > >;
-} >;
+};
 
 export interface RenderOptions< O > {
   token?: ( value: string, type: 'equal' | 'insert' | 'delete' ) => O;
