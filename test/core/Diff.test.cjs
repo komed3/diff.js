@@ -79,4 +79,11 @@ test( 'Diff', async t => {
     assert.equal( custom.similarity().get(), 1 );
     assert.equal( instance.similarity().get(), 0.25 );
   } );
+
+  await t.test( 'reuses options through the factory', () => {
+    const d = factory( { engine: { comparator: 'caseInsensitive' }, format: { context: 0 } } );
+
+    assert.equal( d( 'same', 'SAME' ).result.script[ 0 ].operation.type, 'equal' );
+    assert.equal( d( 'old', 'new' ).inline().data.lines.length, 1 );
+  } );
 } );
