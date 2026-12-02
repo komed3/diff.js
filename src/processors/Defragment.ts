@@ -4,7 +4,7 @@ import type { TokenMeta } from '../types/tokenizer';
 import { assertOption } from '../utils/assert';
 
 
-export class Defragmenter< T extends TokenMeta = {} > implements Processor< T > {
+export class Defragment< T extends TokenMeta = {} > implements Processor< T > {
   private readonly maxGap: number;
 
   private defragment ( operations: Operation[] ) : Operation[] {
