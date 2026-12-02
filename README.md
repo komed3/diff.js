@@ -563,3 +563,22 @@ The `engine` option accepts the following configuration:
 - `tokenComparator`: Optional comparator for token comparison.
 
 Algorithms can be specified by built-in identifier, instance or constructor. Comparators accept built-in identifiers, comparator instances or configuration objects containing `type` and optional `options`. Tokenizers accept built-in identifiers, instances, constructors or configuration objects. Custom tokenizers use the `custom` type with `CustomTokenizerOptions`.
+
+### Instance Methods
+
+The `Diff` instance provides access to the analysis and formatting components:
+
+| Method | Return type | Description |
+|---|---|---|
+| `hunks(options?)` | `HunkData[]` | Creates hunks from the edit script. |
+| `analyze()` | `Analyzer` | Creates an analyzer for the comparison result. |
+| `similarity(options?)` | `Similarity` | Creates a configured similarity calculator. |
+| `heatmap(options?)` | `HeatmapData` | Generates heatmap data. |
+| `inline(options?)` | `Output<InlineData>` | Formats inline output. |
+| `sideBySide(options?)` | `Output<SideBySideData>` | Formats side-by-side output. |
+| `unified(options?)` | `Output<UnifiedData>` | Formats unified output. |
+| `format(type, options?)` | `Output` | Selects a formatter by identifier. |
+
+The `format()` method accepts `inline`, `sideBySide` or `unified`. Its return type depends on the selected format.
+
+Per-call options override the corresponding instance defaults. This applies to hunk creation, similarity calculation, heatmap generation and formatting. The renderer defaults supplied through `render` are passed to the resulting `Output` instance and can be overridden by the built-in rendering methods.
