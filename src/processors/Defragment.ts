@@ -50,8 +50,8 @@ export class Defragment< T extends TokenMeta = {} > implements Processor< T > {
     this.maxGap = maxGap;
   }
 
-  public process ( result: Result< T > ) : Result< T > {
-    return { ...result, script: result.script.map( line => line.edit ? {
+  public process ( { script, ...result }: Result< T > ) : Result< T > {
+    return { ...result, script: script.map( line => line.edit ? {
       ...line, edit: { ...line.edit, operations: this.defragment( line.edit.operations ) }
     } : line ) };
   }
