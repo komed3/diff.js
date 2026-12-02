@@ -619,3 +619,18 @@ The package entry point provides named runtime exports for all public components
 - **Renderers:** `ANSI`, `ASCII`, `HTML`.
 
 The TypeScript interfaces and types are also exported from the package entry point. They cover the public APIs for algorithms, analysis, comparators, configuration, engine results, formatters, groups, heatmaps, hunks, lines, magnitude, operations, renderers, similarity and tokenizers.
+
+### Default Export
+
+`diffJs` is available as both a named export and the default export. It is the `Diff` class constructor extended with the other runtime exports as static properties.
+
+```ts
+import diffJs, { Diff, diff } from '@komed3/diff.js';
+
+const comparison = new diffJs( original, modified );
+const result = diff( original, modified );
+
+const engine = new diffJs.Engine();
+```
+
+Named imports provide direct access to individual components. The default export provides access through the `diffJs` namespace and can also be used directly as the `Diff` constructor.
