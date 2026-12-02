@@ -341,3 +341,26 @@ A `Block` represents a contiguous group of operations and contains the original 
 
 `DistributionStats` describes the spatial distribution of changes. It provides affected ranges, density, coverage and gap statistics for both sides, as well as block statistics grouped by type and overall change concentration.
 
+### Similarity
+
+`Similarity` calculates similarity scores from a `Result`:
+
+```ts
+interface SimilarityOptions {
+  mode?: 'retention' | 'similarity' | 'combined';
+  weighting?: 'lines' | 'characters';
+  locale?: string;
+}
+```
+
+The available modes define different scoring methods:
+
+- `retention`: Measures the proportion of original content retained.
+- `similarity`: Measures common content relative to the larger side.
+- `combined`: Combines retention and similarity by averaging both scores.
+
+Weighting defaults to `characters`. The `lines` mode assigns equal weight to each line. Character weighting uses Unicode grapheme lengths and supports an optional locale.
+
+`get()` returns the overall score between `0` and `1`, or `null` when a required token-level comparison is unavailable. `lines()` returns a `SimilarityLine[]` containing the per-line scores, line indices, operation type, original and modified lengths, and common length.
+
+
