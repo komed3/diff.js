@@ -11,7 +11,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
         `[${ this.endingLabel( original ) } -> ${ this.endingLabel( modified ) }]`,
       line: ( number, tokens, ending, _, width, side ) => `${ side === 'original' ? `${ number } ${ ' '.repeat( width ) }` :
         side === 'modified' ? `${ ' '.repeat( width ) } ${ number }` : `${ number } ${ number }`
-      } ${ side === 'modified' ? '+' : side === 'original' ? '-' : ' ' } ${ tokens.join( '' ) }${ ending ? ` ${ ending }` : '' }`,
+      }  ${ side === 'modified' ? '+' : side === 'original' ? '-' : ' ' }  ${ tokens.join( '' ) }${ ending ? ` ${ ending }` : '' }`,
 
       lines: lines => lines.join( '\n' ),
 
