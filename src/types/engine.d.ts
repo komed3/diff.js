@@ -32,12 +32,12 @@ export interface Result< T extends TokenMeta = {} > {
 export type ProcessorType = 'compare' | 'defragment' | 'normalize';
 
 export interface EngineContext< T extends TokenMeta = {} > {
-  algorithm: Algorithm;
-  comparator: Comparator< Line >;
+  readonly algorithm: Algorithm;
+  readonly comparator: Comparator< Line >;
 
-  tokenizer?: Tokenizer< T >;
-  tokenAlgorithm: Algorithm;
-  tokenComparator: Comparator< Token< T > >;
+  readonly tokenizer?: Tokenizer< T >;
+  readonly tokenAlgorithm: Algorithm;
+  readonly tokenComparator: Comparator< Token< T > >;
 }
 
 export interface Processor< T extends TokenMeta = {} > {
