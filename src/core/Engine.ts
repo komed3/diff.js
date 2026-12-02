@@ -1,7 +1,7 @@
 import { Myers } from '../algorithms/Myers';
 import type { Algorithm } from '../types/algorithm';
 import type { Comparator } from '../types/comparator';
-import type { EngineOptions, Input, LineScript, Result } from '../types/engine';
+import type { EngineOptions, Input, LineScript, PostProcessor, Result } from '../types/engine';
 import type { Line } from '../types/line';
 import type { Token, Tokenizer, TokenMeta } from '../types/tokenizer';
 import { COMPARATORS } from './Comparator';
@@ -15,14 +15,16 @@ export class Engine< T extends TokenMeta = {} > {
   private readonly tokenDiff: Algorithm[ 'diff' ];
   private readonly comparator: Comparator< Line >;
   private readonly tokenComparator: Comparator< Token< T > >;
+  private readonly postProcessors: PostProcessor< T >[];
 
-  public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator }: EngineOptions< T > = {} ) {
+  public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator, postProcessors }: EngineOptions< T > = {} ) {
     const diff = algorithm ?? new Myers(), tokens = tokenAlgorithm ?? diff;
     this.diff = diff.diff.bind( diff ), this.tokenDiff = tokens.diff.bind( tokens );
 
     this.tokenize = tokenizer?.tokenize.bind( tokenizer );
     this.comparator = comparator ?? COMPARATORS.exact< Line >();
     this.tokenComparator = tokenComparator ?? COMPARATORS.exact< Token< T > >();
+    this.postProcessors = postProcessors ?? [];
   }
 
   public process ( input: Input ) : Result< T > {
@@ -83,6 +85,9 @@ export class Engine< T extends TokenMeta = {} > {
     }
 
     flush();
-    return { ...input, script };
+
+    let result: Result< T > = { ...input, script };
+    for ( const processor of this.postProcessors ) result = processor.process( result );
+    return result;
   }
 }
