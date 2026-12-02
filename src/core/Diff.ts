@@ -6,13 +6,14 @@ import { Patience } from '../algorithms/Patience';
 import { Inline } from '../formatters/Inline';
 import { SideBySide } from '../formatters/SideBySide';
 import { Unified } from '../formatters/Unified';
+import { Defragmenter } from '../processors/Defragmenter';
 import { Character } from '../tokenizers/Character';
 import { Custom } from '../tokenizers/Custom';
 import { Word } from '../tokenizers/Word';
 import type { Algorithm } from '../types/algorithm';
 import type { Comparable, Comparator } from '../types/comparator';
-import type { DiffAlgorithm, DiffComparator, DiffOptions, DiffTokenizer, ResolvedDiffOptions } from '../types/diff';
-import type { Result } from '../types/engine';
+import type { DiffAlgorithm, DiffComparator, DiffOptions, DiffPostProcessor, DiffTokenizer, ResolvedDiffOptions } from '../types/diff';
+import type { PostProcessor, Result } from '../types/engine';
 import type { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
@@ -29,6 +30,7 @@ import { Similarity } from './Similarity';
 
 const algorithms = { myers: Myers, lcs: LCS, huntSzymanski: HuntSzymanski, histogram: Histogram, patience: Patience } as const;
 const tokenizers = { word: Word, character: Character } as const;
+const processors = { defragment: Defragmenter } as const;
 
 
 export class Diff< T extends TokenMeta = {} > {
@@ -71,13 +73,26 @@ export class Diff< T extends TokenMeta = {} > {
     throw new TypeError( `Invalid tokenizer: ${ JSON.stringify( value ) }` );
   }
 
+  private processors ( values?: DiffPostProcessor< T >[] ) : PostProcessor< T >[] | undefined {
+    if ( values === undefined ) return undefined;
+
+    return values.map( v => {
+      if ( typeof v === 'string' && v in processors ) return new processors[ v ]();
+      if ( typeof v === 'function' ) return new v();
+      if ( typeof v === 'object' && v !== null && 'process' in v && typeof v.process === 'function' ) return v;
+
+      throw new TypeError( `Invalid post-processor: ${ JSON.stringify( v ) }` );
+    } );
+  }
+
   private resolve ( { engine, ...options }: DiffOptions< T > = {} ) : ResolvedDiffOptions< T > {
     return { ...options, engine: engine && {
       algorithm: this.algorithm( engine.algorithm ),
       comparator: this.comparator( engine.comparator ),
       tokenizer: this.tokenizer( engine.tokenizer ),
       tokenAlgorithm: this.algorithm( engine.tokenAlgorithm ),
-      tokenComparator: this.comparator( engine.tokenComparator )
+      tokenComparator: this.comparator( engine.tokenComparator ),
+      postProcessors: this.processors( engine.postProcessors )
     } };
   }
 
