@@ -1,5 +1,5 @@
 import { Myers } from '../algorithms/Myers';
-import type { EngineOptions, Input, LineScript, PostProcessor, PostProcessorContext, Result } from '../types/engine';
+import type { EngineContext, EngineOptions, Input, LineScript, Processor, Result } from '../types/engine';
 import type { Line } from '../types/line';
 import type { Token, TokenMeta } from '../types/tokenizer';
 import { COMPARATORS } from './Comparator';
@@ -8,12 +8,12 @@ import { LineParser } from './LineParser';
 
 export class Engine< T extends TokenMeta = {} > {
   private readonly parser = new LineParser();
-  private readonly context: PostProcessorContext< T >;
-  private readonly postProcessors: PostProcessor< T >[];
+  private readonly context: EngineContext< T >;
+  private readonly processors: Processor< T >[];
 
-  public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator, postProcessors }: EngineOptions< T > = {} ) {
+  public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator, processors }: EngineOptions< T > = {} ) {
     algorithm ??= new Myers();
-    this.postProcessors = postProcessors ?? [];
+    this.processors = processors ?? [];
 
     this.context = {
       algorithm, tokenizer,
@@ -84,7 +84,7 @@ export class Engine< T extends TokenMeta = {} > {
     flush();
 
     let result: Result< T > = { ...input, script };
-    for ( const p of this.postProcessors ) result = p.process( result, this.context );
+    for ( const p of this.processors ) result = p.process( result, this.context );
     return result;
   }
 }
