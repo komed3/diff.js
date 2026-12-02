@@ -1,4 +1,4 @@
-import type { Range } from './operation';
+import type { LineOperationType, Range } from './operation';
 
 
 export interface MetricBaseStats {
@@ -104,7 +104,7 @@ export interface Block extends Readonly< BlockBase > {
   readonly churn: number;
 }
 
-export type PatternType = 'equal' | 'insert' | 'delete' | 'change';
+export type PatternType = LineOperationType;
 
 export interface PatternRun {
   readonly type: PatternType;

@@ -4,6 +4,7 @@ import type {
   MagnitudeAbsolute, MagnitudeBoxes, MagnitudeBoxesOptions, MagnitudeOptions,
   MagnitudePercentage, MagnitudePercentageOptions, MagnitudeRelative
 } from './magnitude';
+import type { OperationType } from './operation';
 
 
 export type FormatterType = 'inline' | 'sideBySide' | 'unified';
@@ -19,7 +20,7 @@ export interface FormatterData {
 }
 
 export interface InlineToken {
-  readonly type: 'equal' | 'insert' | 'delete';
+  readonly type: OperationType;
   readonly value: string;
 }
 

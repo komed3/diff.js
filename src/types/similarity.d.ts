@@ -1,3 +1,6 @@
+import type { LineOperationType } from './operation';
+
+
 export type SimilarityMode = 'retention' | 'similarity' | 'combined';
 export type SimilarityWeight = 'lines' | 'characters';
 
@@ -10,7 +13,7 @@ export interface SimilarityOptions {
 export interface SimilarityLine {
   readonly original: number | null;
   readonly modified: number | null;
-  readonly type: 'equal' | 'insert' | 'delete' | 'change';
+  readonly type: LineOperationType;
   readonly originalLength: number;
   readonly modifiedLength: number;
   readonly commonLength: number | null;

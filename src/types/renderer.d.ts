@@ -1,5 +1,6 @@
 import type { FormatSide, FormatterData, InlineData, InlineEnding, SideBySideData, UnifiedData, UnifiedHunkMagnitude } from './formatter';
 import type { HunkHeader } from './hunk';
+import type { OperationType } from './operation';
 
 
 export type RenderType = 'ansi' | 'ascii' | 'html';
@@ -41,7 +42,7 @@ export type UnifiedRender< O > = {
 };
 
 export interface RenderOptions< O > {
-  token?: ( value: string, type: 'equal' | 'insert' | 'delete' ) => O;
+  token?: ( value: string, type: OperationType ) => O;
   lineNumber?: ( number: number, width: number, side: FormatSide ) => O;
   ending?: ( ending: InlineEnding, side: FormatSide ) => O;
   line?: ( number: O, tokens: O[] | string[], ending: O, token: boolean, width: number, side: FormatSide ) => O;
