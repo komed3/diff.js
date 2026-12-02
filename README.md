@@ -540,3 +540,26 @@ The instance exposes three readonly properties:
 - `original`: Original input string.
 - `modified`: Modified input string.
 - `result`: The generated `Result`, including the line-level edit script.
+
+### Configuration
+
+`DiffOptions<T>` combines the configuration of the individual components:
+
+| Option | Description |
+|---|---|
+| `engine` | Comparison algorithms, comparators and tokenizers. |
+| `format` | Default formatter options, including granularity and unified magnitude settings. |
+| `render` | Default callbacks for built-in renderers. |
+| `hunk` | Default hunk context. |
+| `similarity` | Default similarity settings. |
+| `heatmap` | Default heatmap settings. |
+
+The `engine` option accepts the following configuration:
+
+- `algorithm`: Line comparison algorithm.
+- `comparator`: Line comparator.
+- `tokenizer`: Tokenizer for changed lines.
+- `tokenAlgorithm`: Optional algorithm for token comparison.
+- `tokenComparator`: Optional comparator for token comparison.
+
+Algorithms can be specified by built-in identifier, instance or constructor. Comparators accept built-in identifiers, comparator instances or configuration objects containing `type` and optional `options`. Tokenizers accept built-in identifiers, instances, constructors or configuration objects. Custom tokenizers use the `custom` type with `CustomTokenizerOptions`.
