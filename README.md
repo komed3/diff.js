@@ -605,3 +605,17 @@ const comparison = compare( original, modified );
 ```
 
 The returned function accepts the two input strings and creates a new `Diff` instance for each comparison. The configured options are reused across calls.
+
+
+## Public Exports
+
+The package entry point provides named runtime exports for all public components:
+
+- **Core:** `Diff`, `diff`, `factory`, `Engine`, `Output`, `Analyzer`, `LineParser`.
+- **Analysis:** `Hunk`, `Magnitude`, `Similarity`, `Heatmap`.
+- **Algorithms:** `Myers`, `LCS`, `HuntSzymanski`, `Patience`, `Histogram`.
+- **Comparators:** `COMPARATORS`, `createComparator`.
+- **Tokenizers:** `Word`, `Character`, `Custom`.
+- **Renderers:** `ANSI`, `ASCII`, `HTML`.
+
+The TypeScript interfaces and types are also exported from the package entry point. They cover the public APIs for algorithms, analysis, comparators, configuration, engine results, formatters, groups, heatmaps, hunks, lines, magnitude, operations, renderers, similarity and tokenizers.
