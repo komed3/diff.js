@@ -1,9 +1,7 @@
 import { Myers } from '../algorithms/Myers';
-import type { Algorithm } from '../types/algorithm';
-import type { Comparator } from '../types/comparator';
 import type { EngineOptions, Input, LineScript, PostProcessor, PostProcessorContext, Result } from '../types/engine';
 import type { Line } from '../types/line';
-import type { Token, Tokenizer, TokenMeta } from '../types/tokenizer';
+import type { Token, TokenMeta } from '../types/tokenizer';
 import { COMPARATORS } from './Comparator';
 import { LineParser } from './LineParser';
 
