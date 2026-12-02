@@ -51,6 +51,8 @@ export class Defragmenter< T extends TokenMeta = {} > implements PostProcessor< 
   }
 
   public process ( result: Result< T > ) : Result< T > {
-    return result;
+    return { ...result, script: result.script.map( line => line.edit ? {
+      ...line, edit: { ...line.edit, operations: this.defragment( line.edit.operations ) }
+    } : line ) };
   }
 }
