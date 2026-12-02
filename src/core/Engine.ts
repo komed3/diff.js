@@ -14,7 +14,7 @@ export class Engine< T extends TokenMeta = {} > {
     algorithm = new Myers(), comparator, tokenizer, tokenAlgorithm,
     tokenComparator, processors = [ new Compare() ]
   }: EngineOptions< T > = {} ) {
-    this.processors = processors ?? [];
+    this.processors = [ ...processors ?? [] ];
 
     this.context = {
       algorithm, tokenizer, comparator: comparator ?? COMPARATORS.exact< Line >(),
