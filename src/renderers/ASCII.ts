@@ -5,7 +5,7 @@ import { Base } from './Base';
 export class ASCII extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
-      token: ( value, type ) => ( type === 'insert' ? '+' : type === 'delete' ? '-' : '' ) + value,
+      token: ( value, type ) => `${ type === 'insert' ? '+[' : type === 'delete' ? '-[' : '' }${ value }${ type !== 'equal' ? ']' : '' }`,
       lineNumber: ( number, width ) => String( number ).padStart( width ),
       ending: ( { original, modified } ) => original === null || modified === null || original === modified ? '' :
         `[${ this.endingLabel( original ) } -> ${ this.endingLabel( modified ) }]`,

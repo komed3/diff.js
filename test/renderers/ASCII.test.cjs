@@ -10,7 +10,7 @@ const render = ( data, options ) => new ASCII( options ).render( data ).out();
 
 test( 'ASCII', async t => {
   await t.test( 'renders token changes at token granularity', () => {
-    assert.equal( render( formatInline( 'old', 'new', { granularity: 'token' } ) ), '1 1     -old+new' );
+    assert.equal( render( formatInline( 'old', 'new', { granularity: 'token' } ) ), '1 1     -[old]+[new]' );
   } );
 
   await t.test( 'passes token values without rendering them at line granularity', () => {
@@ -23,7 +23,7 @@ test( 'ASCII', async t => {
 
   await t.test( 'renders token edits from the configured tokenizer', () => {
     const data = formatInline( 'hello world', 'hello there', { context: 0, granularity: 'token' }, { tokenizer: new Word() } );
-    assert.equal( render( data ), '1 1     hello -world+there' );
+    assert.equal( render( data ), '1 1     hello -[world]+[there]' );
   } );
 
   await t.test( 'does not render unchanged line endings', () => {
