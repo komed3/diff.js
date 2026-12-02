@@ -634,3 +634,9 @@ const engine = new diffJs.Engine();
 ```
 
 Named imports provide direct access to individual components. The default export provides access through the `diffJs` namespace and can also be used directly as the `Diff` constructor.
+
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.  
+© Copyright 2026 Paul Köhler (komed3).
