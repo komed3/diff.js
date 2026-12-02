@@ -11,8 +11,8 @@ export class Engine< T extends TokenMeta = {} > {
   private readonly processors: Processor< T >[];
 
   public constructor ( {
-    algorithm = new Myers(), comparator, tokenizer,
-    tokenAlgorithm, tokenComparator, processors = [ new Compare() ]
+    algorithm = new Myers(), comparator, tokenizer, tokenAlgorithm,
+    tokenComparator, processors = [ new Compare() ]
   }: EngineOptions< T > = {} ) {
     this.processors = processors ?? [];
 
