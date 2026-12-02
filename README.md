@@ -46,6 +46,44 @@ console.log( output.ansi().out() );
 
 The comparison is performed when the `Diff` instance is created. Formatting and rendering are performed separately, allowing the same comparison result to be reused in different output formats.
 
+### Module Formats
+
+The package provides separate entry points for ECMAScript Modules (`ESM`) and CommonJS (`CJS`). Package managers and compatible bundlers resolve the appropriate entry point automatically.
+
+**ES Modules**
+
+```ts
+import { Diff, diff } from '@komed3/diff.js';
+
+const comparison = new Diff( original, modified );
+const result = diff( original, modified );
+```
+
+**CommonJS**
+
+```js
+const { Diff, diff } = require( '@komed3/diff.js' );
+
+const comparison = new Diff( original, modified );
+const result = diff( original, modified );
+```
+
+**Browser Bundle**
+
+A standalone browser bundle is available through the `@komed3/diff.js/bundle` package subpath. It can be loaded directly from a CDN without a module bundler:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@komed3/diff.js@1.0.0/bundle"></script>
+<script>
+  const comparison = new diffJs( original, modified );
+  const output = comparison.unified();
+
+  console.log( output.ansi().out() );
+</script>
+```
+
+The bundle exposes `diffJs` as a global variable. It provides the `Diff` constructor and the other runtime exports as properties.
+
 
 ## Core Concepts
 
