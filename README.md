@@ -15,3 +15,33 @@ A modular text diff library for JavaScript and TypeScript, built around intercha
 - **Change visualization:** Heatmaps and per-hunk magnitude metrics.
 - **Similarity scoring:** Retention, similarity and combined scores with configurable weighting.
 - **Extensible architecture:** Custom algorithms, comparators, tokenizers and renderers.
+
+
+## Installation
+
+```bash
+npm install @komed3/diff.js
+```
+
+**Requirements:** Node.js 18 or later.
+
+
+## Getting started
+
+```ts
+import { Diff } from '@komed3/diff.js';
+
+const diff = new Diff(
+  'The quick brown fox\njumps over the dog.',
+  'The quick red fox\njumps over the lazy dog.',
+  {
+    engine: { tokenizer: 'word' },
+    format: { granularity: 'token' }
+  }
+);
+
+const output = diff.unified();
+console.log( output.ansi().out() );
+```
+
+The comparison is performed when the `Diff` instance is created. Formatting and rendering are performed separately, allowing the same comparison result to be reused in different output formats.
