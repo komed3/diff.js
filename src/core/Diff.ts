@@ -13,7 +13,7 @@ import { Word } from '../tokenizers/Word';
 import type { Algorithm } from '../types/algorithm';
 import type { Comparable, Comparator } from '../types/comparator';
 import type { DiffAlgorithm, DiffComparator, DiffOptions, DiffPostProcessor, DiffTokenizer, ResolvedDiffOptions } from '../types/diff';
-import type { PostProcessor, Result } from '../types/engine';
+import type { Processor, Result } from '../types/engine';
 import type { FormatterOptions, FormatterType, InlineData, SideBySideData, UnifiedData, UnifiedOptions } from '../types/formatter';
 import type { HeatmapData, HeatmapOptions } from '../types/heatmap';
 import type { HunkData, HunkOptions } from '../types/hunk';
@@ -73,7 +73,7 @@ export class Diff< T extends TokenMeta = {} > {
     throw new TypeError( `Invalid tokenizer: ${ JSON.stringify( value ) }` );
   }
 
-  private processors ( values?: DiffPostProcessor< T >[] ) : PostProcessor< T >[] | undefined {
+  private processors ( values?: DiffPostProcessor< T >[] ) : Processor< T >[] | undefined {
     if ( values === undefined ) return undefined;
 
     return values.map( v => {
@@ -92,7 +92,7 @@ export class Diff< T extends TokenMeta = {} > {
       tokenizer: this.tokenizer( engine.tokenizer ),
       tokenAlgorithm: this.algorithm( engine.tokenAlgorithm ),
       tokenComparator: this.comparator( engine.tokenComparator ),
-      postProcessors: this.processors( engine.postProcessors )
+      processors: this.processors( engine.postProcessors )
     } };
   }
 
