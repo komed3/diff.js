@@ -480,6 +480,7 @@ Renderers convert formatter data into an output representation. The built-in ren
 - `html(options?)`
 - `render(type, options?)`
 - `custom(RendererClass, options?)`
+- `json()`
 
 The rendering methods return a structured render result rather than a plain string. Each result provides `out()` for the complete output and generators for accessing individual rendered elements.
 
