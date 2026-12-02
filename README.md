@@ -83,7 +83,7 @@ The built-in implementations are:
 
 Algorithms can be specified as instances, constructors or identifiers through `DiffOptions`. The `Engine` constructor accepts an `Algorithm` instance.
 
-### Custom algorithms
+### Custom Algorithms
 
 Custom algorithms implement the `Algorithm` interface and return valid operations with ranges relative to the supplied sequences:
 
@@ -139,7 +139,7 @@ interface ComparatorOptions {
 
 `lineEndings` defaults to `true`. For line comparisons, different line-ending sequences are therefore treated as differences even when the line content matches. Setting the option to `false` excludes line endings from the comparison.
 
-### Custom comparators
+### Custom Comparators
 
 `createComparator()` creates a comparator from a normalization function:
 
