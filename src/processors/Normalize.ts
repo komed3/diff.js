@@ -9,30 +9,27 @@ export class Normalize< T extends TokenMeta = {} > implements Processor< T > {
     const result: Operation[] = [];
 
     for ( let i = 0; i < operations.length; ) {
-      if ( operations[ i ].type === 'equal' ) {
-        result.push( operations[ i++ ] );
-        continue;
-      }
+      if ( operations[ i ].type === 'equal' ) { result.push( operations[ i++ ] ); continue }
 
       let oStart = Infinity, oEnd = -Infinity, mStart = Infinity, mEnd = -Infinity;
 
       while ( i < operations.length && operations[ i ].type !== 'equal' ) {
         const { original: o, modified: m } = operations[ i++ ];
 
-        oStart = Math.min( oStart, o.start );
-        oEnd = Math.max( oEnd, o.start + o.length );
-        mStart = Math.min( mStart, m.start );
-        mEnd = Math.max( mEnd, m.start + m.length );
+        oStart = Math.min( oStart, o.start ), oEnd = Math.max( oEnd, o.start + o.length );
+        mStart = Math.min( mStart, m.start ), mEnd = Math.max( mEnd, m.start + m.length );
       }
 
       const oLength = oEnd - oStart, mLength = mEnd - mStart;
       let prefix = 0, suffix = 0;
 
-      while ( prefix < oLength && prefix < mLength &&
-        comparator.equals( original[ oStart + prefix ], modified[ mStart + prefix ] ) ) prefix++;
+      while ( prefix < oLength && prefix < mLength && comparator.equals(
+        original[ oStart + prefix ], modified[ mStart + prefix ]
+      ) ) prefix++;
 
-      while ( suffix < oLength - prefix && suffix < mLength - prefix &&
-        comparator.equals( original[ oEnd - suffix - 1 ], modified[ mEnd - suffix - 1 ] ) ) suffix++;
+      while ( suffix < oLength - prefix && suffix < mLength - prefix && comparator.equals(
+        original[ oEnd - suffix - 1 ], modified[ mEnd - suffix - 1 ]
+      ) ) suffix++;
 
       if ( prefix + suffix === oLength && prefix + suffix === mLength ) {
         result.push( {
@@ -40,6 +37,7 @@ export class Normalize< T extends TokenMeta = {} > implements Processor< T > {
           original: { start: oStart, length: oLength },
           modified: { start: mStart, length: mLength }
         } );
+
         continue;
       }
 
