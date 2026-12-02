@@ -26,7 +26,7 @@ npm install @komed3/diff.js
 **Requirements:** Node.js 18 or later.
 
 
-## Getting started
+## Getting Started
 
 ```ts
 import { Diff } from '@komed3/diff.js';
@@ -47,7 +47,7 @@ console.log( output.ansi().out() );
 The comparison is performed when the `Diff` instance is created. Formatting and rendering are performed separately, allowing the same comparison result to be reused in different output formats.
 
 
-## Core concepts
+## Core Concepts
 
 The library follows a simple workflow:
 
@@ -57,3 +57,12 @@ The library follows a simple workflow:
 4. **Render:** An output renderer turns the formatted data into a string or another custom representation.
 
 The edit script is the common foundation for formatting and analysis. This keeps comparison logic independent of presentation.
+
+
+## API Reference
+
+### Diff
+
+`Diff` is the main entry point. It stores the original inputs and the comparison result, and provides access to formatting and analysis.
+
+See [Diff API](#diff-api) for constructors, factory functions and method signatures.
