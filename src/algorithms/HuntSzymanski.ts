@@ -40,8 +40,7 @@ export class HuntSzymanski implements Algorithm {
       }
 
       for ( let j = mStart; j < mEnd; j++ )
-        if ( group = findGroup( groups, lookup, modified[ j ], equals, key ) )
-          group.m.push( j );
+        if ( group = findGroup( groups, lookup, modified[ j ], equals, key ) ) group.m.push( j );
 
       for ( let i = oStart; i < oEnd; i++ ) {
         const matches = oGroups[ i - oStart ].m;
@@ -66,7 +65,6 @@ export class HuntSzymanski implements Algorithm {
 
     while ( j > mStart ) pushEdit( 1 ), j--;
     while ( i > oStart ) pushEdit( 2 ), i--;
-
     return finish();
   }
 }

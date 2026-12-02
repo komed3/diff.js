@@ -20,8 +20,7 @@ export class Histogram implements Algorithm {
       }
 
       for ( let j = mStart; j < mEnd; j++ )
-        if ( group = findGroup( groups, lookup, modified[ j ], equals, key ) )
-          group.m.push( j );
+        if ( group = findGroup( groups, lookup, modified[ j ], equals, key ) ) group.m.push( j );
 
       const frequencies = new Uint32Array( oEnd - oStart );
       for ( const { o } of groups ) for ( const i of o ) frequencies[ i - oStart ] = o.length;
@@ -38,12 +37,10 @@ export class Histogram implements Algorithm {
           if ( ( covered.get( diag = oi - mi ) ?? -1 ) > mi ) continue;
 
           let startO = oi, startM = mi;
-          while ( startO > oStart && startM > mStart &&
-            equals( original[ startO - 1 ], modified[ startM - 1 ] ) ) startO--, startM--;
+          while ( startO > oStart && startM > mStart && equals( original[ startO - 1 ], modified[ startM - 1 ] ) ) startO--, startM--;
 
           let endO = oi + 1, endM = mi + 1;
-          while ( endO < oEnd && endM < mEnd &&
-            equals( original[ endO ], modified[ endM ] ) ) endO++, endM++;
+          while ( endO < oEnd && endM < mEnd && equals( original[ endO ], modified[ endM ] ) ) endO++, endM++;
 
           covered.set( diag, endM );
 
