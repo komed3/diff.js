@@ -31,8 +31,17 @@ export interface Result< T extends TokenMeta = {} > {
 
 export type PostProcessorType = 'defragment';
 
+export interface PostProcessorContext< T extends TokenMeta = {} > {
+  algorithm: Algorithm;
+  comparator: Comparator< Line >;
+
+  tokenizer?: Tokenizer< T >;
+  tokenAlgorithm: Algorithm;
+  tokenComparator: Comparator< Token< T > >;
+}
+
 export interface PostProcessor< T extends TokenMeta = {} > {
-  process ( result: Result< T > ) : Result< T >;
+  process ( result: Result< T >, context: PostProcessorContext< T > ) : Result< T >;
 }
 
 export interface EngineOptions< T extends TokenMeta = {} > {
