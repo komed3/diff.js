@@ -525,3 +525,18 @@ interface Renderer< O > {
 `RenderOutput` maps the formatter data type to its corresponding structured render result: `InlineRender`, `SideBySideRender` or `UnifiedRender`. This preserves format-specific element access and return types.
 
 Custom renderer classes can be supplied to `Output.custom()`. The built-in renderers provide implementation references for the callback-based rendering pipeline.
+
+
+## High-level API
+
+`Diff` provides the high-level interface for text comparison. Its constructor performs the comparison immediately and stores the original inputs and resulting edit script.
+
+```ts
+const diff = new Diff( original, modified, options );
+```
+
+The instance exposes three readonly properties:
+
+- `original`: Original input string.
+- `modified`: Modified input string.
+- `result`: The generated `Result`, including the line-level edit script.
