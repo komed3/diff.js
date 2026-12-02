@@ -29,7 +29,7 @@ export interface Result< T extends TokenMeta = {} > {
   script: LineScript< T >[];
 }
 
-export type PostProcessorType = 'defragment';
+export type ProcessorType = 'defragment';
 
 export interface EngineContext< T extends TokenMeta = {} > {
   algorithm: Algorithm;
