@@ -29,6 +29,8 @@ export interface Result< T extends TokenMeta = {} > {
   script: LineScript< T >[];
 }
 
+export type PostProcessorType = 'defragment';
+
 export interface PostProcessor< T extends TokenMeta = {} > {
   process ( result: Result< T > ) : Result< T >;
 }
