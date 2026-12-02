@@ -45,3 +45,15 @@ console.log( output.ansi().out() );
 ```
 
 The comparison is performed when the `Diff` instance is created. Formatting and rendering are performed separately, allowing the same comparison result to be reused in different output formats.
+
+
+## Core concepts
+
+The library follows a simple workflow:
+
+1. **Compare:** `Diff` uses `Engine` to create a structured edit script.
+2. **Analyze:** The edit script can be inspected through analysis, similarity and heatmap functionality.
+3. **Format:** A formatter transforms the comparison result into inline, side-by-side or unified data.
+4. **Render:** An output renderer turns the formatted data into a string or another custom representation.
+
+The edit script is the common foundation for formatting and analysis. This keeps comparison logic independent of presentation.
