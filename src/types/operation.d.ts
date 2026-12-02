@@ -32,5 +32,7 @@ export interface Change {
   readonly modified: Range;
 }
 
+export type OperationType = 'equal' | 'insert' | 'delete';
+export type LineOperationType = OperationType | 'change';
 export type Operation = Equal | Insert | Delete;
 export type LineOperation = Operation | Change;
