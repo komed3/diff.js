@@ -57,3 +57,45 @@ The library separates comparison, analysis, formatting and rendering:
 4. **Rendering:** Turns formatted data into strings or custom output representations.
 
 The edit script is the common foundation for all subsequent operations. Comparison does not depend on formatting or rendering, and the same result can be reused for different purposes.
+
+
+## Algorithms
+
+An algorithm implements the `Algorithm` interface:
+
+```ts
+interface Algorithm {
+  diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[];
+}
+```
+
+`Sequence<C>` provides the original and modified arrays, together with the comparator's `equals` and optional `key` functions. The algorithm returns an array of edit operations.
+
+The built-in implementations are:
+
+| Class | Identifier | Description |
+|---|---|---|
+| `Myers` | `myers` | Myers' shortest edit script algorithm. |
+| `LCS` | `lcs` | Longest Common Subsequence using dynamic programming. |
+| `HuntSzymanski` | `huntSzymanski` | LCS-based algorithm optimized for sparse matches. |
+| `Patience` | `patience` | Patience diff strategy. |
+| `Histogram` | `histogram` | Histogram-based diff strategy. |
+
+Algorithms can be specified as instances, constructors or identifiers through `DiffOptions`. The `Engine` constructor accepts an `Algorithm` instance.
+
+### Custom algorithms
+
+Custom algorithms implement the `Algorithm` interface and return valid operations with ranges relative to the supplied sequences:
+
+```ts
+import type { Algorithm, Comparable, Sequence, Operation } from '@komed3/diff.js';
+
+class MyAlgorithm implements Algorithm {
+  public diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[] {
+    // Return equal, insert and delete operations.
+    return [];
+  }
+}
+```
+
+The engine supplies the configured comparator to the algorithm through `Sequence`. Custom implementations should use `seq.equals` for element comparisons to preserve the configured comparison semantics.
