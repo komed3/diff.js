@@ -57,12 +57,3 @@ The library follows a simple workflow:
 4. **Render:** An output renderer turns the formatted data into a string or another custom representation.
 
 The edit script is the common foundation for formatting and analysis. This keeps comparison logic independent of presentation.
-
-
-## API Reference
-
-### Diff
-
-`Diff` is the main entry point. It stores the original inputs and the comparison result, and provides access to formatting and analysis.
-
-See [Diff API](#diff-api) for constructors, factory functions and method signatures.
