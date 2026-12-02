@@ -11,4 +11,8 @@ export class Defragmenter< T extends TokenMeta = {} > implements PostProcessor< 
     assertOption( Number.isInteger( maxGap ) && maxGap >= 0, 'maxGap' );
     this.maxGap = maxGap;
   }
+
+  public process ( result: Result< T > ) : Result< T > {
+    return result;
+  }
 }
