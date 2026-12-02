@@ -363,4 +363,20 @@ Weighting defaults to `characters`. The `lines` mode assigns equal weight to eac
 
 `get()` returns the overall score between `0` and `1`, or `null` when a required token-level comparison is unavailable. `lines()` returns a `SimilarityLine[]` containing the per-line scores, line indices, operation type, original and modified lengths, and common length.
 
+### Heatmap
 
+`Heatmap` maps changes to a two-dimensional grid. The `create(result)` method generates a `HeatmapData` object using the following options:
+
+```ts
+interface HeatmapOptions {
+  x?: number | 'auto';
+  y?: number | 'auto';
+  filter?: 'all' | 'insert' | 'delete' | 'change';
+}
+```
+
+Both dimensions default to `'auto'`. The filter defaults to `'all'`.
+
+`HeatmapData` contains `width`, `height` and a flat `cells` array. Each `HeatmapCell` provides its grid coordinates, `intensity`, total `activity` and separate insertion, deletion and change weights.
+
+Intensity ranges from `-1` (deletion) to `+1` (insertion). Change activity contributes to total activity but not to signed intensity. The maximum grid size is one million cells.
