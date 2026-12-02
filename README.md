@@ -285,3 +285,59 @@ interface Line {
 The parser recognizes the following line-ending sequences: `LF`, `CRLF`, `CR`, Unicode line separator (`LS`) and paragraph separator (`PS`). A final line without a line ending is retained.
 
 The offsets refer to positions in the original input string. `offset` marks the beginning of the line, `contentEnd` marks the end of its content, and `end` marks the end of the line including its line ending.
+
+
+## Analysis
+
+The analysis components operate on a `Result` and provide statistics, similarity scores, change distributions and visual representations.
+
+### Analyzer
+
+`Analyzer` provides independent methods for inspecting different aspects of a comparison:
+
+| Method | Return type | Description |
+|---|---|---|
+| `lines()` | `MetricStats` | Line counts and change rates. |
+| `characters()` | `CharacterStats` | Character counts in UTF-16 code units, Unicode code points and UTF-8 bytes. |
+| `tokens()` | `TokenStats` | Token counts, changed-line coverage and token change blocks. |
+| `operations()` | `OperationStats` | Operation totals and change-block classifications. |
+| `blocks()` | `Block[]` | Contiguous groups of changed operations. |
+| `patterns()` | `PatternStats` | Operation runs, transitions and recurring sequences. |
+| `distribution()` | `DistributionStats` | Spatial distribution and concentration of changes. |
+
+
+#### MetricStats
+
+`MetricStats` provides `original`, `modified`, `equal`, `inserted`, `deleted` and `changed` counts, together with the following metrics:
+
+- `delta`: Difference between modified and original counts.
+- `changeRate`: Overall proportion of changed content.
+- `insertionRate` and `deletionRate`: Relative insertion and deletion rates.
+- `retentionRate`: Proportion of the original content retained.
+- `growthRate` and `sizeRatio`: Relative size change and size ratio. Both are `null` when the original size is zero.
+
+#### CharacterStats
+
+`CharacterStats` contains a `CharacterMetric` for each counting method. Each metric separates equal, inserted, deleted and changed characters on both sides.
+
+#### TokenStats
+
+`TokenStats` reports token counts, changed token blocks, largest and average block sizes, changed-line coverage and change rates. Token statistics only include lines for which token-level edits were generated.
+
+#### OperationStats
+
+`OperationStats` provides counts for equal, insert, delete and change operations. It also distinguishes insertion-only, deletion-only, replacement, change-only and mixed blocks.
+
+
+#### Block
+
+A `Block` represents a contiguous group of operations and contains the original and modified ranges, insertion, deletion and change counts, its `type`, `size` and `churn`. The supported block types are `insert`, `delete`, `replace`, `change` and `mixed`.
+
+#### PatternStats
+
+`PatternStats` describes consecutive operation runs, transitions between operation types, recurring sequences of two or three operations and per-type run magnitudes.
+
+#### DistributionStats
+
+`DistributionStats` describes the spatial distribution of changes. It provides affected ranges, density, coverage and gap statistics for both sides, as well as block statistics grouped by type and overall change concentration.
+
