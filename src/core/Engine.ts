@@ -11,13 +11,14 @@ export class Engine< T extends TokenMeta = {} > {
   private readonly context: EngineContext< T >;
   private readonly processors: Processor< T >[];
 
-  public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator, processors }: EngineOptions< T > = {} ) {
-    algorithm ??= new Myers();
+  public constructor ( {
+    algorithm = new Myers(), comparator, tokenizer,
+    tokenAlgorithm, tokenComparator, processors
+  }: EngineOptions< T > = {} ) {
     this.processors = processors ?? [];
 
     this.context = {
-      algorithm, tokenizer,
-      comparator: comparator ?? COMPARATORS.exact< Line >(),
+      algorithm, tokenizer, comparator: comparator ?? COMPARATORS.exact< Line >(),
       tokenAlgorithm: tokenAlgorithm ?? algorithm,
       tokenComparator: tokenComparator ?? COMPARATORS.exact< Token< T > >()
     };
