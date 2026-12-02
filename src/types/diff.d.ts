@@ -1,6 +1,6 @@
 import type { Algorithm, AlgorithmType } from './algorithm';
 import type { Comparable, Comparator, ComparatorOptions, ComparatorType } from './comparator';
-import type { EngineOptions } from './engine';
+import type { EngineOptions, PostProcessor, PostProcessorType } from './engine';
 import type { UnifiedOptions } from './formatter';
 import type { HeatmapOptions } from './heatmap';
 import type { HunkOptions } from './hunk';
@@ -22,6 +22,10 @@ export type DiffTokenizer< T extends TokenMeta = {} > =
   | { type: TokenizerType; options?: TokenizerOptions }
   | { type: 'custom'; options: CustomTokenizerOptions< T > };
 
+export type DiffPostProcessor< T extends TokenMeta = {} > =
+  | PostProcessorType | PostProcessor< T >
+  | ( new () => PostProcessor< T > );
+
 interface BaseOptions {
   format?: UnifiedOptions;
   render?: RenderOptions< string >;
@@ -37,6 +41,7 @@ export interface DiffOptions< T extends TokenMeta = {} > extends BaseOptions {
     tokenizer?: DiffTokenizer< T >;
     tokenAlgorithm?: DiffAlgorithm;
     tokenComparator?: DiffComparator< Token< T > >;
+    postProcessors?: DiffPostProcessor< T >[];
   };
 }
 
