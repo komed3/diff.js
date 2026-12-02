@@ -583,7 +583,7 @@ The `format()` method accepts `inline`, `sideBySide` or `unified`. Its return ty
 
 Per-call options override the corresponding instance defaults. This applies to hunk creation, similarity calculation, heatmap generation and formatting. The renderer defaults supplied through `render` are passed to the resulting `Output` instance and can be overridden by the built-in rendering methods.
 
-### Convenience functions
+### Convenience Functions
 
 `diff()` provides a functional alternative to constructing a `Diff` instance directly:
 
