@@ -10,32 +10,25 @@ import { LineParser } from './LineParser';
 
 export class Engine< T extends TokenMeta = {} > {
   private readonly parser = new LineParser();
-  private readonly diff: Algorithm[ 'diff' ];
-  private readonly tokenize?: Tokenizer< T >[ 'tokenize' ];
-  private readonly tokenDiff: Algorithm[ 'diff' ];
-  private readonly comparator: Comparator< Line >;
-  private readonly tokenComparator: Comparator< Token< T > >;
-  private readonly postProcessors: PostProcessor< T >[];
   private readonly context: PostProcessorContext< T >;
+  private readonly postProcessors: PostProcessor< T >[];
 
   public constructor ( { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator, postProcessors }: EngineOptions< T > = {} ) {
-    const diff = algorithm ?? new Myers(), tokens = tokenAlgorithm ?? diff;
-    this.diff = diff.diff.bind( diff ), this.tokenDiff = tokens.diff.bind( tokens );
-
-    this.tokenize = tokenizer?.tokenize.bind( tokenizer );
-    this.comparator = comparator ?? COMPARATORS.exact< Line >();
-    this.tokenComparator = tokenComparator ?? COMPARATORS.exact< Token< T > >();
+    algorithm ??= new Myers();
     this.postProcessors = postProcessors ?? [];
 
     this.context = {
-      algorithm: diff, comparator: this.comparator, tokenizer,
-      tokenAlgorithm: tokens, tokenComparator: this.tokenComparator
+      algorithm, tokenizer,
+      comparator: comparator ?? COMPARATORS.exact< Line >(),
+      tokenAlgorithm: tokenAlgorithm ?? algorithm,
+      tokenComparator: tokenComparator ?? COMPARATORS.exact< Token< T > >()
     };
   }
 
   public process ( input: Input ) : Result< T > {
+    const { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator } = this.context;
     const original = this.parser.parse( input.original ), modified = this.parser.parse( input.modified );
-    const operations = this.diff( { original, modified, ...this.comparator } );
+    const operations = algorithm.diff( { original, modified, ...comparator } );
     const script: LineScript< T >[] = [], ins: [ number, number ][] = [], del: [ number, number ][] = [];
 
     const flush = () => {
@@ -47,10 +40,10 @@ export class Engine< T extends TokenMeta = {} > {
           type: 'change', original: { start: o, length: 1 }, modified: { start: m, length: 1 }
         } };
 
-        if ( this.tokenize ) {
-          const a = this.tokenize( original[ o ].value ), b = this.tokenize( modified[ m ].value );
-          entry.edit = { original: a, modified: b, operations: this.tokenDiff( {
-            original: a, modified: b, ...this.tokenComparator
+        if ( tokenizer ) {
+          const a = tokenizer.tokenize( original[ o ].value ), b = tokenizer.tokenize( modified[ m ].value );
+          entry.edit = { original: a, modified: b, operations: tokenAlgorithm.diff( {
+            original: a, modified: b, ...tokenComparator
           } ) };
         }
 
