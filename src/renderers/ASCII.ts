@@ -26,7 +26,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
           ( n, i ) => '+-~ '[ i ].repeat( n ) ).join( '' )
         }]`
       ].filter( Boolean ).join( ' ' ),
-      hunk: ( header, lines, mag ) => `${ header }${ mag.length ? `  ${ mag }` : '' }\n${ lines.join( '\n\n' ) }\n`,
+      hunk: ( header, lines, mag ) => `${ header }${ mag.length ? `  ${ mag }` : '' }\n${ lines.join( '\n' ) }\n`,
       hunks: ( hunks ) => hunks.join( '\n\n' )
     } );
   }

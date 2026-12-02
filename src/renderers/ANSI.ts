@@ -38,7 +38,7 @@ export class ANSI extends Base< string > implements Renderer< string > {
           ( n, i ) => this.escape( '■'.repeat( n ), [ '32', '31', '38;5;208', '90' ][ i ] ?? '90' )
         ).join( '' ) }`
       ].filter( Boolean ).join( ' ' ),
-      hunk: ( header, lines, mag ) => `${ header }${ mag.length ? `  ${ mag }` : '' }\n${ lines.join( '\n\n' ) }\n`,
+      hunk: ( header, lines, mag ) => `${ header }${ mag.length ? `  ${ mag }` : '' }\n${ lines.join( '\n' ) }\n`,
       hunks: hunks => hunks.join( '\n\n' )
     } );
   }
