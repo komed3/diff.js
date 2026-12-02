@@ -287,6 +287,43 @@ The parser recognizes the following line-ending sequences: `LF`, `CRLF`, `CR`, U
 The offsets refer to positions in the original input string. `offset` marks the beginning of the line, `contentEnd` marks the end of its content, and `end` marks the end of the line including its line ending.
 
 
+## Hunks & Magnitude
+
+`Hunk` groups changes together with their surrounding context:
+
+```ts
+interface HunkOptions {
+  context?: number | 'all';
+}
+```
+
+The default context is three lines. A numeric value specifies the number of unchanged lines surrounding each change. `'all'` includes the complete script. Changes with overlapping or adjacent context are merged into a single hunk.
+
+`Hunk.create(result)` returns an array of `HunkData` objects. Each hunk contains the original and modified ranges, a `HunkHeader` and the corresponding `LineScript` entries.
+
+`Magnitude` calculates metrics for an individual hunk. Its constructor accepts a `HunkData` object or `null` and provides the following methods:
+
+- `absolute(options)` – Returns the absolute value of a metric.
+- `relative(options)` – Returns the metric relative to a specified base.
+- `percentage(options)` – Returns the metric as a percentage.
+- `boxes(options)` – Returns a compact distribution of insertions, deletions and changes.
+
+The shared `MagnitudeOptions` interface defines the metric and reference base:
+
+```ts
+interface MagnitudeOptions {
+  metric?: keyof MetricStats;
+  base?: 'original' | 'modified' | 'combined' | 'maximum' | number;
+}
+```
+
+The default metric is `changed`, and the default base is `original`. A numeric value can be used as a custom base.
+
+`MagnitudePercentageOptions` extends the shared options with `precision` (default `1`). `MagnitudeBoxesOptions` adds `total` (default `5`) and `change` (default `false`).
+
+The box result contains insertion and deletion totals, the total number of boxes and four segments: `insert`, `delete`, `change` and `empty`. When `change` is `false`, replacements contribute to both insertion and deletion segments. When enabled, replacements are represented separately in the `change` segment.
+
+
 ## Analysis
 
 The analysis components operate on a `Result` and provide statistics, similarity scores, change distributions and visual representations.
