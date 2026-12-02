@@ -1,10 +1,10 @@
-import type { PostProcessor, Result } from '../types/engine';
+import type { Processor, Result } from '../types/engine';
 import type { Operation } from '../types/operation';
 import type { TokenMeta } from '../types/tokenizer';
 import { assertOption } from '../utils/assert';
 
 
-export class Defragmenter< T extends TokenMeta = {} > implements PostProcessor< T > {
+export class Defragmenter< T extends TokenMeta = {} > implements Processor< T > {
   private readonly maxGap: number;
 
   private defragment ( operations: Operation[] ) : Operation[] {
