@@ -99,3 +99,54 @@ class MyAlgorithm implements Algorithm {
 ```
 
 The engine supplies the configured comparator to the algorithm through `Sequence`. Custom implementations should use `seq.equals` for element comparisons to preserve the configured comparison semantics.
+
+
+## Comparators
+
+Comparators define the equality of two elements and are used by algorithms to evaluate matches. The comparison interface operates on `Comparable` values:
+
+```ts
+interface Comparable< C = string > {
+  value: C;
+}
+
+interface Comparator< C extends Comparable > {
+  equals: ( o: C, m: C ) => boolean;
+  key?: ( value: C ) => unknown;
+}
+```
+
+`equals` performs the element comparison and returns a boolean. The optional `key` function provides a lookup key for algorithms that support key-based matching.
+
+The `COMPARATORS` collection provides the following built-in comparator factories:
+
+| Comparator | Behavior |
+|---|---|
+| `exact` | Compares values without normalization. |
+| `whitespace` | Removes all whitespace before comparison. |
+| `collapsedWhitespace` | Trims leading and trailing whitespace and replaces consecutive whitespace with a single space. |
+| `trimmed` | Removes leading and trailing whitespace. |
+| `caseInsensitive` | Compares lowercase values. |
+| `unicode` | Normalizes values to NFC before comparison. |
+
+All comparator factories accept `ComparatorOptions`:
+
+```ts
+interface ComparatorOptions {
+  lineEndings?: boolean;
+}
+```
+
+`lineEndings` defaults to `true`. For line comparisons, different line-ending sequences are therefore treated as differences even when the line content matches. Setting the option to `false` excludes line endings from the comparison.
+
+### Custom comparators
+
+`createComparator()` creates a comparator from a normalization function:
+
+```ts
+const comparator = createComparator(
+  value => value.toLowerCase().replace( /[^a-z0-9]/g, '' )
+);
+```
+
+A custom comparator can also implement `Comparator<C>` directly. Both approaches support line and token comparisons.
