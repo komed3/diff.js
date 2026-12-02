@@ -1,10 +1,14 @@
 import type { Comparator } from '../types/comparator';
 import type { EditScript, EngineContext, Processor, Result } from '../types/engine';
-import type { Operation } from '../types/operation';
+import type { Operation, OperationType } from '../types/operation';
 import type { Token, TokenMeta } from '../types/tokenizer';
 
 
 export class Normalize< T extends TokenMeta = {} > implements Processor< T > {
+  private add ( result: Operation[], type: OperationType, os: number, ol: number, ms: number, ml: number ) : void {
+    result.push( { type, original: { start: os, length: ol }, modified: { start: ms, length: ml } } as Operation );
+  }
+
   private normalize ( { original, modified, operations }: EditScript< T >, comparator: Comparator< Token< T > > ) : Operation[] {
     const result: Operation[] = [];
 
@@ -14,8 +18,7 @@ export class Normalize< T extends TokenMeta = {} > implements Processor< T > {
       let oStart = Infinity, oEnd = -Infinity, mStart = Infinity, mEnd = -Infinity;
 
       while ( i < operations.length && operations[ i ].type !== 'equal' ) {
-        const { original: o, modified: m } = operations[ i++ ];
-
+        const { original: o, modified: m } = operations[ i ]; i++;
         oStart = Math.min( oStart, o.start ), oEnd = Math.max( oEnd, o.start + o.length );
         mStart = Math.min( mStart, m.start ), mEnd = Math.max( mEnd, m.start + m.length );
       }
@@ -32,41 +35,16 @@ export class Normalize< T extends TokenMeta = {} > implements Processor< T > {
       ) ) suffix++;
 
       if ( prefix + suffix === oLength && prefix + suffix === mLength ) {
-        result.push( {
-          type: 'equal',
-          original: { start: oStart, length: oLength },
-          modified: { start: mStart, length: mLength }
-        } );
-
+        this.add( result, 'equal', oStart, oLength, mStart, mLength );
         continue;
       }
 
-      if ( prefix ) result.push( {
-        type: 'equal',
-        original: { start: oStart, length: prefix },
-        modified: { start: mStart, length: prefix }
-      } );
+      if ( prefix ) this.add( result, 'equal', oStart, prefix, mStart, prefix );
 
-      const oMiddle = oLength - prefix - suffix;
-      const mMiddle = mLength - prefix - suffix;
-
-      if ( oMiddle ) result.push( {
-        type: 'delete',
-        original: { start: oStart + prefix, length: oMiddle },
-        modified: { start: mStart + prefix, length: 0 }
-      } );
-
-      if ( mMiddle ) result.push( {
-        type: 'insert',
-        original: { start: oStart + prefix, length: 0 },
-        modified: { start: mStart + prefix, length: mMiddle }
-      } );
-
-      if ( suffix ) result.push( {
-        type: 'equal',
-        original: { start: oEnd - suffix, length: suffix },
-        modified: { start: mEnd - suffix, length: suffix }
-      } );
+      const oMiddle = oLength - prefix - suffix, mMiddle = mLength - prefix - suffix;
+      if ( oMiddle ) this.add( result, 'delete', oStart + prefix, oMiddle, mStart + prefix, 0 );
+      if ( mMiddle ) this.add( result, 'insert', oStart + prefix, 0, mStart + prefix, mMiddle );
+      if ( suffix ) this.add( result, 'equal', oEnd - suffix, suffix, mEnd - suffix, suffix );
     }
 
     return result;
