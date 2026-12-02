@@ -150,3 +150,45 @@ const comparator = createComparator(
 ```
 
 A custom comparator can also implement `Comparator<C>` directly. Both approaches support line and token comparisons.
+
+
+## Tokenizers
+
+Tokenizers split text into tokens for fine-grained comparison. Tokenization is optional and is performed only for changed lines.
+
+A tokenizer implements the following interface:
+
+```ts
+interface Tokenizer< T extends TokenMeta = {} > {
+  tokenize ( text: string ) : Token< T >[];
+}
+```
+
+Each `Token` contains the following properties:
+
+- `type`: Token category.
+- `value`: Token content.
+- `start`: Start offset in the input line.
+- `end`: End offset in the input line.
+
+`TokenMeta` serves as the base type for custom token metadata. Additional properties can be defined through the generic type parameter.
+
+The built-in implementations are:
+
+- **`Word`** – Uses `Intl.Segmenter` with word granularity. Tokens are classified as `word`, `whitespace` or `punctuation`.
+- **`Character`** – Splits text into Unicode grapheme clusters.
+- **`Custom`** – Generates tokens through a supplied callback.
+
+`TokenizerOptions` supports an optional `locale` property, which is used by the built-in segmenters.
+
+### Custom tokenizers
+
+Custom tokenizers use `CustomTokenizerOptions` to define the tokenization callback:
+
+```ts
+interface CustomTokenizerOptions< T extends TokenMeta = {} > {
+  callback ( text: string ) : Token< T >[];
+}
+```
+
+The callback receives the input string and returns an array of tokens. Each token must provide a `type`, `value`, `start` and `end` property. The offsets refer to positions in the input string.
