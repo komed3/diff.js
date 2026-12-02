@@ -192,3 +192,96 @@ interface CustomTokenizerOptions< T extends TokenMeta = {} > {
 ```
 
 The callback receives the input string and returns an array of tokens. Each token must provide a `type`, `value`, `start` and `end` property. The offsets refer to positions in the input string.
+
+
+## Engine
+
+`Engine` performs the comparison of two text inputs. It accepts `EngineOptions` and processes an `Input`:
+
+```ts
+interface Input {
+  original: string;
+  modified: string;
+}
+
+interface EngineOptions< T extends TokenMeta = {} > {
+  algorithm?: Algorithm;
+  comparator?: Comparator< Line >;
+  tokenizer?: Tokenizer< T >;
+  tokenAlgorithm?: Algorithm;
+  tokenComparator?: Comparator< Token< T > >;
+}
+```
+
+The default configuration uses the following settings:
+
+- `Myers` for line comparison.
+- Exact comparison for lines and tokens.
+- The configured line algorithm for token comparison, unless `tokenAlgorithm` specifies a separate algorithm.
+- No tokenization unless a tokenizer is provided.
+
+```ts
+const engine = new Engine( {
+  algorithm: new Myers(),
+  tokenizer: new Word()
+} );
+
+const result = engine.process( {
+  original: 'Hello world',
+  modified: 'Hello there'
+} );
+```
+
+`process()` returns a `Result` containing both input strings and the generated line-level edit script:
+
+```ts
+interface Result< T extends TokenMeta = {} > {
+  original: string;
+  modified: string;
+  script: LineScript< T >[];
+}
+```
+
+### Line & Edit Script
+
+Each `LineScript` entry represents an operation between the original and modified text. It contains the corresponding original and modified `Line` objects, an operation and, when tokenization is enabled for a changed line, an optional token-level `EditScript`. A missing line is represented by `null`.
+
+An `EditScript` contains the original and modified token arrays together with the operations describing their differences:
+
+| Type | Meaning |
+|---|---|
+| `equal` | Matching ranges on both sides. |
+| `insert` | A range exists only in the modified text. |
+| `delete` | A range exists only in the original text. |
+| `change` | A line was replaced by another line. |
+
+`Operation` comprises `equal`, `insert` and `delete`. `LineOperation` extends these types with `change`, which is used in the line-level script.
+
+Operation ranges use the following structure:
+
+```ts
+interface Range {
+  readonly start: number;
+  readonly length: number;
+}
+```
+
+The `start` property specifies a zero-based index in the corresponding sequence. `length` specifies the number of elements in the range. Insertions and deletions have a zero-length range on the side without content.
+
+### Lines
+
+`LineParser` splits text into `Line` objects:
+
+```ts
+interface Line {
+  readonly value: string;
+  readonly ending: string;
+  readonly offset: number;
+  readonly contentEnd: number;
+  readonly end: number;
+}
+```
+
+The parser recognizes the following line-ending sequences: `LF`, `CRLF`, `CR`, Unicode line separator (`LS`) and paragraph separator (`PS`). A final line without a line ending is retained.
+
+The offsets refer to positions in the original input string. `offset` marks the beginning of the line, `contentEnd` marks the end of its content, and `end` marks the end of the line including its line ending.
