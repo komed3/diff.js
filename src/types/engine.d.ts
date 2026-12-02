@@ -5,15 +5,6 @@ import type { LineOperation, Operation } from './operation';
 import type { Token, Tokenizer, TokenMeta } from './tokenizer';
 
 
-export interface EngineOptions< T extends TokenMeta = {} > {
-  algorithm?: Algorithm;
-  comparator?: Comparator< Line >;
-
-  tokenizer?: Tokenizer< T >;
-  tokenAlgorithm?: Algorithm;
-  tokenComparator?: Comparator< Token< T > >;
-}
-
 export interface EditScript< T extends TokenMeta = {} > {
   original: Token< T >[];
   modified: Token< T >[];
@@ -36,4 +27,19 @@ export interface Result< T extends TokenMeta = {} > {
   original: string;
   modified: string;
   script: LineScript< T >[];
+}
+
+export interface PostProcessor< T extends TokenMeta = {} > {
+  process ( result: Result< T > ) : Result< T >;
+}
+
+export interface EngineOptions< T extends TokenMeta = {} > {
+  algorithm?: Algorithm;
+  comparator?: Comparator< Line >;
+
+  tokenizer?: Tokenizer< T >;
+  tokenAlgorithm?: Algorithm;
+  tokenComparator?: Comparator< Token< T > >;
+
+  postProcessors?: PostProcessor< T >[];
 }
