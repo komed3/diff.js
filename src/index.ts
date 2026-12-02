@@ -33,6 +33,8 @@ import { LCS } from './algorithms/LCS';
 import { Myers } from './algorithms/Myers';
 import { Patience } from './algorithms/Patience';
 
+import { Defragmenter } from './processors/Defragmenter';
+
 import { Character } from './tokenizers/Character';
 import { Custom } from './tokenizers/Custom';
 import { Word } from './tokenizers/Word';
@@ -43,16 +45,18 @@ import { HTML } from './renderers/HTML';
 
 
 export {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator, Custom,
-  Diff, diff, Engine, factory, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
-  LCS, LineParser, Magnitude, Myers, Output, Patience, Similarity, Word
+  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
+  Custom, Defragmenter, Diff, diff, Engine, factory, Heatmap,
+  Histogram, HTML, Hunk, HuntSzymanski, LCS, LineParser, Magnitude,
+  Myers, Output, Patience, Similarity, Word
 };
 
 
 export const diffJs = Object.assign( Diff, {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator, Custom,
-  diff, Engine, factory, Heatmap, Histogram, HTML, Hunk, HuntSzymanski,
-  LCS, LineParser, Magnitude, Myers, Output, Patience, Similarity, Word
+  Analyzer, ANSI, ASCII, Character, COMPARATORS, createComparator,
+  Custom, Defragmenter, diff, Engine, factory, Heatmap, Histogram,
+  HTML, Hunk, HuntSzymanski, LCS, LineParser, Magnitude, Myers,
+  Output, Patience, Similarity, Word
 } );
 
 export default diffJs;
