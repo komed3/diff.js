@@ -1,10 +1,10 @@
 const { performance } = require( 'node:perf_hooks' );
 
-const { Histogram } = require( '../dist/algorithms/Histogram.js' );
-const { HuntSzymanski } = require( '../dist/algorithms/HuntSzymanski.js' );
-const { LCS } = require( '../dist/algorithms/LCS.js' );
-const { Myers } = require( '../dist/algorithms/Myers.js' );
-const { Patience } = require( '../dist/algorithms/Patience.js' );
+const { Histogram } = require( '../dist/cjs/algorithms/Histogram.js' );
+const { HuntSzymanski } = require( '../dist/cjs/algorithms/HuntSzymanski.js' );
+const { LCS } = require( '../dist/cjs/algorithms/LCS.js' );
+const { Myers } = require( '../dist/cjs/algorithms/Myers.js' );
+const { Patience } = require( '../dist/cjs/algorithms/Patience.js' );
 
 
 const algorithms = [
