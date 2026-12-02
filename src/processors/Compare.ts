@@ -6,9 +6,9 @@ import type { TokenMeta } from '../types/tokenizer';
 export class Compare< T extends TokenMeta = {} > implements Processor< T > {
   private readonly parser = new LineParser();
 
-  public process ( input: Result< T >, context: EngineContext< T > ) : Result< T > {
+  public process ( result: Result< T >, context: EngineContext< T > ) : Result< T > {
     const { algorithm, comparator, tokenizer, tokenAlgorithm, tokenComparator } = context;
-    const original = this.parser.parse( input.original ), modified = this.parser.parse( input.modified );
+    const original = this.parser.parse( result.original ), modified = this.parser.parse( result.modified );
     const operations = algorithm.diff( { original, modified, ...comparator } );
     const script: LineScript< T >[] = [], ins: [ number, number ][] = [], del: [ number, number ][] = [];
 
@@ -65,6 +65,6 @@ export class Compare< T extends TokenMeta = {} > implements Processor< T > {
     }
 
     flush();
-    return { ...input, script };
+    return { ...result, script };
   }
 }
