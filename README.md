@@ -49,11 +49,11 @@ The comparison is performed when the `Diff` instance is created. Formatting and 
 
 ## Core Concepts
 
-The library follows a simple workflow:
+The library separates comparison, analysis, formatting and rendering:
 
-1. **Compare:** `Diff` uses `Engine` to create a structured edit script.
-2. **Analyze:** The edit script can be inspected through analysis, similarity and heatmap functionality.
-3. **Format:** A formatter transforms the comparison result into inline, side-by-side or unified data.
-4. **Render:** An output renderer turns the formatted data into a string or another custom representation.
+1. **Engine:** Compares two texts and produces a structured `Result` containing the edit script.
+2. **Analysis:** Inspects the edit script to calculate statistics, similarity, heatmaps and change blocks.
+3. **Formatting:** Converts the result into inline, side-by-side or unified data.
+4. **Rendering:** Turns formatted data into strings or custom output representations.
 
-The edit script is the common foundation for formatting and analysis. This keeps comparison logic independent of presentation.
+The edit script is the common foundation for all subsequent operations. Comparison does not depend on formatting or rendering, and the same result can be reused for different purposes.
