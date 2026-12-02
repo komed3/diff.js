@@ -582,3 +582,26 @@ The `Diff` instance provides access to the analysis and formatting components:
 The `format()` method accepts `inline`, `sideBySide` or `unified`. Its return type depends on the selected format.
 
 Per-call options override the corresponding instance defaults. This applies to hunk creation, similarity calculation, heatmap generation and formatting. The renderer defaults supplied through `render` are passed to the resulting `Output` instance and can be overridden by the built-in rendering methods.
+
+### Convenience functions
+
+`diff()` provides a functional alternative to constructing a `Diff` instance directly:
+
+```ts
+const comparison = diff( original, modified, options );
+```
+
+It accepts the same inputs and options as the `Diff` constructor and returns a `Diff` instance.
+
+`factory()` creates a reusable comparison function with shared configuration:
+
+```ts
+const compare = factory( {
+  engine: { tokenizer: 'word' },
+  format: { granularity: 'token' }
+} );
+
+const comparison = compare( original, modified );
+```
+
+The returned function accepts the two input strings and creates a new `Diff` instance for each comparison. The configured options are reused across calls.
