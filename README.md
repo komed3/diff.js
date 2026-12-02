@@ -417,3 +417,53 @@ Both dimensions default to `'auto'`. The filter defaults to `'all'`.
 `HeatmapData` contains `width`, `height` and a flat `cells` array. Each `HeatmapCell` provides its grid coordinates, `intensity`, total `activity` and separate insertion, deletion and change weights.
 
 Intensity ranges from `-1` (deletion) to `+1` (insertion). Change activity contributes to total activity but not to signed intensity. The maximum grid size is one million cells.
+
+
+## Formatters
+
+Formatters transform a `Result` into presentation-independent data structures. Three formats are available:
+
+| Class | Identifier | Return Type | Description
+|---|---|---|---|
+| `Inline` | `inline` | `InlineData` | Sequential list of lines with combined changes. |
+| `SideBySide` | `sideBySide` | `SideBySideData` | Rows containing the original and modified lines independently. |
+| `Unified` | `unified` | `UnifiedData` | Change hunks with headers and optional magnitude metrics. |
+
+All formats support `FormatterOptions`:
+
+```ts
+interface FormatterOptions extends HunkOptions {
+  granularity?: 'line' | 'token';
+}
+```
+
+Granularity defaults to `line`. Token granularity uses token-level edit scripts for changed lines. If tokenization is disabled, changed lines remain represented as line-level changes.
+
+`UnifiedOptions` extends `FormatterOptions` with optional magnitude calculations:
+
+```ts
+interface UnifiedOptions extends FormatterOptions {
+  magnitude?: {
+    absolute?: MagnitudeOptions;
+    relative?: MagnitudeOptions;
+    percentage?: MagnitudePercentageOptions;
+    boxes?: MagnitudeBoxesOptions;
+  };
+}
+```
+
+The resulting data structures depend on the selected format:
+
+- `InlineData` contains `granularity` and `lines`.
+- `SideBySideData` contains `granularity` and `rows`. Each row contains an original and modified `InlineLine`, either of which may be `null`.
+- `UnifiedData` contains `granularity` and `hunks`. Each hunk includes its ranges, header, formatted lines and configured magnitude results.
+
+An `InlineLine` contains a line number, an array of tokens and line-ending information. Each `InlineToken` has a `type` (`equal`, `insert` or `delete`) and a `value`. `InlineEnding` preserves the original and modified line endings, including `null` when a side is absent.
+
+The `Formatter<O>` interface defines the common contract for custom formatters:
+
+```ts
+interface Formatter< O > {
+  format ( result: Result ) : O;
+}
+```
