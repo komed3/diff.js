@@ -7,6 +7,7 @@ import type {
 export type RenderType = 'ansi' | 'ascii' | 'html';
 export type RenderGenerator< R > = () => Generator< R, void, never >;
 export type RenderFn< O, T = {} > = () => O & T;
+export type Render< O, T > = { out: RenderFn< O > } & T;
 export type RenderTemplate< C, O > = ( ctx: C ) => O;
 
 export type RenderContext< T extends FormatterData > = T & {
@@ -58,6 +59,37 @@ export interface RenderTemplates< T extends FormatterData, O > {
 
 export type RenderOptions< T extends FormatterData, O, C = {} > = RenderTemplates< T, O > & C;
 export type CustomRender< T extends FormatterData, O, C = {} > = new ( options?: RenderOptions< T, O, C > ) => Renderer< O >;
+
+export type TokenRender< O > = RenderFn< O >;
+
+export type LineRender< O > = RenderFn< O, {
+  tokens?: RenderGenerator< TokenRender< O > >;
+} >;
+
+export type SkipRender< O > = RenderFn< O >;
+
+export type InlineRender< O > = Render< O, {
+  lines: RenderGenerator< LineRender< O > | SkipRender< O > >;
+} >;
+
+export type SideBySideRowRender< O > = RenderFn< O, {
+  original: LineRender< O > | null;
+  modified: LineRender< O > | null;
+} >;
+
+export type SideBySideRender< O > = Render< O, {
+  rows: RenderGenerator< SideBySideRowRender< O > | SkipRender< O > >;
+} >;
+
+export type UnifiedHunkRender< O > = RenderFn< O, {
+  header: RenderFn< O >;
+  magnitude: RenderFn< O >;
+  lines: RenderGenerator< LineRender< O > >;
+} >;
+
+export type UnifiedRender< O > = Render< O, {
+  hunks: RenderGenerator< UnifiedHunkRender< O > >;
+} >;
 
 export type RenderOutput< O, T extends FormatterData > =
   T extends InlineData ? InlineRender< O >
