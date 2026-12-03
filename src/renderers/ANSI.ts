@@ -1,9 +1,9 @@
 import type { FormatterData } from '../types/formatter';
-import type { RenderOptions } from '../types/renderer';
+import type { Renderer, RenderOptions } from '../types/renderer';
 import { Base } from './Base';
 
 
-export class ANSI< T extends FormatterData = FormatterData > extends Base< string, T > {
+export class ANSI extends Base< string > implements Renderer< string > {
   private escape ( value: string, code: string ) : string {
     return value ? `\x1b[${ code }m${ value }\x1b[0m` : '';
   }
@@ -12,7 +12,7 @@ export class ANSI< T extends FormatterData = FormatterData > extends Base< strin
     return this.escape( this.signed( value ), value === null ? '90' : value > 0 ? '32' : value < 0 ? '31' : '90' );
   }
 
-  public constructor ( options: RenderOptions< T, string > = {} ) {
+  public constructor ( options: RenderOptions< FormatterData, string > = {} ) {
     super( options, {
       token: ( {} ) => '',
       lineNumber: ( {} ) => '',
