@@ -39,3 +39,21 @@ export interface RenderHunkContext extends RenderContext {
   readonly hunk: UnifiedHunk;
   readonly hunkIndex: number;
 }
+
+export interface RenderTemplates< O > {
+  token?: RenderTemplate< RenderTokenContext, O >;
+  lineNumber?: RenderTemplate< RenderLineContext, O >;
+  ending?: RenderTemplate< RenderLineContext, O >;
+  line?: RenderTemplate< RenderLineContext, O, { number: O, tokens: O[], ending: O } >;
+  skip?: RenderTemplate< RenderSkipContext, O >;
+
+  lines?: RenderTemplate< RenderContext, O, { lines: O[] } >;
+
+  row?: RenderTemplate< RenderRowContext, O, { original: O | null, modified: O | null } >;
+  rows?: RenderTemplate< RenderContext, O, { rows: O[] } >;
+
+  header?: RenderTemplate< RenderHunkContext, O >;
+  magnitude?: RenderTemplate< RenderHunkContext, O >;
+  hunk?: RenderTemplate< RenderHunkContext, O, { header: O, magnitude: O, lines: O[] } >;
+  hunks?: RenderTemplate< RenderContext, O, { hunks: O[] } >;
+}
