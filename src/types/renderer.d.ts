@@ -41,20 +41,20 @@ export type RenderHunkContext< T extends FormatterData > = RenderContext< T > & 
 };
 
 export interface RenderTemplates< T extends FormatterData, O > {
-  token: RenderTemplate< RenderTokenContext< T >, O >;
-  lineNumber: RenderTemplate< RenderLineContext< T >, O >;
-  ending: RenderTemplate< RenderLineContext< T >, O >;
-  line: RenderTemplate< RenderLineContext< T >, O >;
-  lines: RenderTemplate< RenderContext< T >, O >;
-  skip: RenderTemplate< RenderSkipContext< T >, O >;
+  token?: RenderTemplate< RenderTokenContext< T >, O >;
+  lineNumber?: RenderTemplate< RenderLineContext< T >, O >;
+  ending?: RenderTemplate< RenderLineContext< T >, O >;
+  line?: RenderTemplate< RenderLineContext< T >, O >;
+  lines?: RenderTemplate< RenderContext< T >, O >;
+  skip?: RenderTemplate< RenderSkipContext< T >, O >;
 
-  row: RenderTemplate< RenderRowContext< T >, O >;
-  rows: RenderTemplate< RenderContext< T >, O >;
+  row?: RenderTemplate< RenderRowContext< T >, O >;
+  rows?: RenderTemplate< RenderContext< T >, O >;
 
-  header: RenderTemplate< RenderHunkContext< T >, O >;
-  magnitude: RenderTemplate< RenderHunkContext< T >, O >;
-  hunk: RenderTemplate< RenderHunkContext< T >, O >;
-  hunks: RenderTemplate< RenderContext< T >, O >;
+  header?: RenderTemplate< RenderHunkContext< T >, O >;
+  magnitude?: RenderTemplate< RenderHunkContext< T >, O >;
+  hunk?: RenderTemplate< RenderHunkContext< T >, O >;
+  hunks?: RenderTemplate< RenderContext< T >, O >;
 }
 
 export type RenderOptions< T extends FormatterData, O, C = {} > = RenderTemplates< T, O > & C;
