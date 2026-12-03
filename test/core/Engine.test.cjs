@@ -77,6 +77,21 @@ test( 'Engine', async t => {
     ] );
   } );
 
+  await t.test( 'normalizes common token prefixes and suffixes', () => {
+    const tokenAlgorithm = { diff ( { original, modified } ) { return [
+      { type: 'delete', original: { start: 0, length: original.length }, modified: { start: 0, length: 0 } },
+      { type: 'insert', original: { start: 0, length: 0 }, modified: { start: 0, length: modified.length } }
+    ] } };
+
+    const result = engine( { tokenizer: new Character(), tokenAlgorithm, processors: [ new Compare(), new Normalize() ] } )
+      .process( { original: 'hello!end', modified: 'hello?end' } );
+
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert', 'equal' ] );
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { original, modified } ) => [
+      original.start, original.length, modified.start, modified.length
+    ] ), [ [ 0, 5, 0, 5 ], [ 5, 1, 5, 0 ], [ 5, 0, 5, 1 ], [ 6, 3, 6, 3 ] ] );
+  } );
+
   await t.test( 'uses custom comparators', () => {
     const result = engine( { comparator: COMPARATORS.caseInsensitive() } ).process( { original: 'Hello', modified: 'hello' } );
     assert.equal( result.script[ 0 ].operation.type, 'equal' );
