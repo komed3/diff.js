@@ -11,9 +11,9 @@ export type Render< O, T > = { out: RenderFn< O > } & T;
 export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
 export type RenderContextSource< T extends FormatterData > = T & {
-  readonly lines?: readonly ( InlineLine | SkipRange )[];
-  readonly rows?: readonly ( SkipRange | SideBySideRow )[];
-  readonly hunks?: readonly UnifiedHunk[];
+  readonly lines?: ( InlineLine | SkipRange )[];
+  readonly rows?: ( SkipRange | SideBySideRow )[];
+  readonly hunks?: UnifiedHunk[];
 };
 
 export type RenderContext< T extends FormatterData > = T & {
@@ -21,10 +21,6 @@ export type RenderContext< T extends FormatterData > = T & {
   readonly maxLineNumberWidth: number;
   readonly lineCount: number;
 };
-
-export type RenderInlineContext< T extends FormatterData > = RenderContext< T > & InlineData;
-export type RenderSideBySideContext< T extends FormatterData > = RenderContext< T > & SideBySideData;
-export type RenderUnifiedContext< T extends FormatterData > = RenderContext< T > & UnifiedData;
 
 export type RenderLineContext< T extends FormatterData > = RenderContext< T > & {
   readonly line: InlineLine;
@@ -68,8 +64,8 @@ export interface RenderTemplates< T extends FormatterData, O > {
   hunks?: RenderTemplate< RenderContext< T >, O, { hunks: O[] } >;
 }
 
-export type RenderOptions< T extends FormatterData = FormatterData, O = string, C = {} > = RenderTemplates< T, O > & C;
-export type CustomRender< T extends FormatterData = FormatterData, O = string, C = {} > = new ( options?: RenderOptions< T, O, C > ) => Renderer< O, T >;
+export type RenderOptions< T extends FormatterData, O, C = {} > = RenderTemplates< T, O > & C;
+export type CustomRender< T extends FormatterData, O, C = {} > = new ( options?: RenderOptions< T, O, C > ) => Renderer< O >;
 export type BaseRenderContext = RenderContext< FormatterData >;
 
 export type TokenRender< O > = RenderFn< O >;
@@ -109,8 +105,8 @@ export type RenderOutput< O, T extends FormatterData > =
       : T extends UnifiedData ? UnifiedRender< O >
         : never;
 
-export interface Renderer< O, T extends FormatterData = FormatterData > {
-  render ( data: T ) : RenderOutput< O, T >;
+export interface Renderer< O > {
+  render < T extends FormatterData > ( data: T ) : RenderOutput< O, T >;
 
   render ( data: InlineData ) : InlineRender< O >;
   render ( data: SideBySideData ) : SideBySideRender< O >;
