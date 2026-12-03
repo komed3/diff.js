@@ -1,7 +1,8 @@
 import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
 import type {
-  InlineRender, RenderContext, Renderer, RenderGenerator, RenderLineContext, RenderOptions, RenderOutput,
-  RenderSource, RenderTokenContext, SideBySideRender, TokenRender, UnifiedRender
+  InlineRender, LineRender, RenderContext, Renderer, RenderGenerator,
+  RenderLineContext, RenderOptions, RenderOutput, RenderSource, RenderTokenContext,
+  SideBySideRender, TokenRender, UnifiedRender
 } from '../types/renderer';
 
 
@@ -38,6 +39,18 @@ export class Base< O > implements Renderer< O > {
 
     return function* () { for ( let i = 0; i < tokens.length; i++ )
       yield render( { ...ctx, token: tokens[ i ], tokenIndex: i } ) };
+  }
+
+  private renderLine ( ctx: RenderLineContext ) : LineRender< O > {
+    const number = this.options.lineNumber( ctx ), ending = this.options.ending( ctx );
+    const tokens = ctx.data.granularity === 'token'
+      ? Array.from( this.renderTokens( ctx )(), render => render() )
+      : ctx.line.tokens.map( ( { value } ) => value ) as O[];
+
+    return Object.assign(
+      () => this.options.line( { ...ctx, number, tokens, ending } ),
+      ctx.data.granularity === 'token' ? { tokens: this.renderTokens( ctx ) } : {}
+    );
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
