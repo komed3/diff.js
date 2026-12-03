@@ -4,7 +4,7 @@ import type {
   MagnitudeAbsolute, MagnitudeBoxes, MagnitudeBoxesOptions, MagnitudeOptions,
   MagnitudePercentage, MagnitudePercentageOptions, MagnitudeRelative
 } from './magnitude';
-import type { LineOperationType, OperationType } from './operation';
+import type { LineOperationType, OperationType, Range } from './operation';
 
 
 export type FormatterType = 'inline' | 'sideBySide' | 'unified';
@@ -17,6 +17,11 @@ export interface FormatterOptions extends HunkOptions {
 
 export interface FormatterData {
   readonly granularity: Granularity;
+}
+
+export interface SkipRange {
+  readonly original: Range | null;
+  readonly modified: Range | null;
 }
 
 export interface InlineToken {
@@ -37,7 +42,7 @@ export interface InlineLine {
 }
 
 export interface InlineData extends FormatterData {
-  readonly lines: readonly InlineLine[];
+  readonly lines: readonly ( InlineLine | SkipRange )[];
 }
 
 export interface SideBySideRow {
@@ -46,7 +51,7 @@ export interface SideBySideRow {
 }
 
 export interface SideBySideData extends FormatterData {
-  readonly rows: readonly SideBySideRow[];
+  readonly rows: readonly ( SideBySideRow | SkipRange )[];
 }
 
 export interface UnifiedOptions extends FormatterOptions {
