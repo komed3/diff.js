@@ -1,6 +1,6 @@
 import type {
-  FormatterData, InlineData, InlineLine, InlineToken, SideBySideData,
-  SideBySideRow, SkipRange, UnifiedData, UnifiedHunk
+  InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow,
+  SkipRange, UnifiedData, UnifiedHunk
 } from './formatter';
 
 
@@ -95,14 +95,14 @@ export type UnifiedRender< O > = Render< O, {
 } >;
 
 
-export type RenderOutput< O, T extends FormatterData > =
+export type RenderOutput< O, T extends RenderSource > =
   T extends InlineData ? InlineRender< O >
     : T extends SideBySideData ? SideBySideRender< O >
       : T extends UnifiedData ? UnifiedRender< O >
         : never;
 
 export interface Renderer< O > {
-  render < T extends FormatterData > ( data: T ) : RenderOutput< O, T >;
+  render < T extends RenderSource > ( data: T ) : RenderOutput< O, T >;
 
   render ( data: InlineData ) : InlineRender< O >;
   render ( data: SideBySideData ) : SideBySideRender< O >;
