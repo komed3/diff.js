@@ -1,4 +1,4 @@
-import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
+import type { InlineData, InlineLine, SideBySideData, SkipRange, UnifiedData } from '../types/formatter';
 import type {
   InlineRender, LineRender, RenderContext, Renderer, RenderGenerator,
   RenderLineContext, RenderOptions, RenderOutput, RenderSkipContext, RenderSource, RenderTokenContext,
@@ -57,6 +57,17 @@ export class Base< O > implements Renderer< O > {
   private renderLines ( ctx: RenderContext, lines: readonly InlineLine[] ) : RenderGenerator< LineRender< O > > {
     const render = this.renderLine.bind( this );
     return function* () { for ( let i = 0; i < lines.length; i++ ) yield render( { ...ctx, line: lines[ i ], lineIndex: i } ) };
+  }
+
+  private renderInlineLines (
+    ctx: RenderContext, lines: readonly ( InlineLine | SkipRange )[]
+  ) : RenderGenerator< LineRender< O > | SkipRender< O > > {
+    const renderLine = this.renderLine.bind( this ), renderSkip = this.renderSkip.bind( this );
+
+    return function* () { for ( let i = 0; i < lines.length; i++ ) {
+      const line = lines[ i ];
+      yield 'number' in line ? renderLine( { ...ctx, line, lineIndex: i } ) : renderSkip( { ...ctx, skip: line } );
+    } };
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
