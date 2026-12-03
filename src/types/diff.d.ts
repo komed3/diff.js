@@ -1,7 +1,7 @@
 import type { Algorithm, AlgorithmType } from './algorithm';
 import type { Comparable, Comparator, ComparatorOptions, ComparatorType } from './comparator';
 import type { EngineOptions, Processor, ProcessorType } from './engine';
-import type { UnifiedOptions } from './formatter';
+import type { FormatterData, UnifiedOptions } from './formatter';
 import type { HeatmapOptions } from './heatmap';
 import type { HunkOptions } from './hunk';
 import type { Line } from './line';
@@ -28,7 +28,7 @@ export type DiffProcessor< T extends TokenMeta = {} > =
 
 interface BaseOptions {
   format?: UnifiedOptions;
-  render?: RenderOptions< string >;
+  render?: RenderOptions< FormatterData, string >;
   hunk?: HunkOptions;
   similarity?: SimilarityOptions;
   heatmap?: HeatmapOptions;
