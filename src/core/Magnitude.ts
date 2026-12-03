@@ -4,6 +4,7 @@ import type {
   MagnitudeAbsolute, MagnitudeBoxes, MagnitudeBoxesOptions, MagnitudeOptions,
   MagnitudePercentage, MagnitudePercentageOptions, MagnitudeRelative, MagnitudeValue
 } from '../types/magnitude';
+import type { Token } from '../types/tokenizer';
 import { assertOption } from '../utils/assert';
 
 
