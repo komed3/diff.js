@@ -5,7 +5,6 @@ import type {
 
 
 export type RenderType = 'ansi' | 'ascii' | 'html';
-export type CustomRender< O > = new ( options?: RenderOptions< O > ) => Renderer< O >;
 export type RenderGenerator< R > = () => Generator< R, void, never >;
 export type RenderFn< O, T = {} > = () => O & T;
 export type RenderTemplate< C, O > = ( ctx: C ) => O;
@@ -18,12 +17,12 @@ export type RenderContext< T extends FormatterData > = T & {
 
 export type RenderLineContext< T extends FormatterData > = RenderContext< T > & {
   readonly line: InlineLine;
-  readonly index: number;
+  readonly lineIndex: number;
 };
 
 export type RenderTokenContext< T extends FormatterData > = RenderLineContext< T > & {
   readonly token: InlineToken;
-  readonly index: number;
+  readonly tokenIndex: number;
 };
 
 export type RenderSkipContext< T extends FormatterData > = RenderContext< T > & {
@@ -32,12 +31,12 @@ export type RenderSkipContext< T extends FormatterData > = RenderContext< T > & 
 
 export type RenderRowContext< T extends FormatterData > = RenderContext< T > & {
   readonly row: SideBySideRow;
-  readonly index: number;
+  readonly rowIndex: number;
 };
 
 export type RenderHunkContext< T extends FormatterData > = RenderContext< T > & {
   readonly hunk: UnifiedHunk;
-  readonly index: number;
+  readonly hunkIndex: number;
 };
 
 export interface RenderTemplates< T extends FormatterData, O > {
@@ -56,6 +55,9 @@ export interface RenderTemplates< T extends FormatterData, O > {
   hunk: RenderTemplate< RenderHunkContext< T >, O >;
   hunks: RenderTemplate< RenderContext< T >, O >;
 }
+
+export type RenderOptions< T extends FormatterData, O, C = {} > = RenderTemplates< T, O > & C;
+export type CustomRender< T extends FormatterData, O, C = {} > = new ( options?: RenderOptions< T, O, C > ) => Renderer< O >;
 
 export type RenderOutput< O, T extends FormatterData > =
   T extends InlineData ? InlineRender< O >
