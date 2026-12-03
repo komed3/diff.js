@@ -1,4 +1,4 @@
-import type { InlineData, SideBySideData, UnifiedData } from './formatter';
+import type { InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow, SkipRange, UnifiedData, UnifiedHunk } from './formatter';
 
 
 export type RenderType = 'ansi' | 'ascii' | 'html';
@@ -14,4 +14,28 @@ export interface RenderContext {
   readonly maxLineLength: number;
   readonly maxLineNumberWidth: number;
   readonly lineCount: number;
+}
+
+export interface RenderLineContext extends RenderContext {
+  readonly line: InlineLine;
+  readonly lineIndex: number;
+}
+
+export interface RenderTokenContext extends RenderLineContext {
+  readonly token: InlineToken;
+  readonly tokenIndex: number;
+}
+
+export interface RenderSkipContext extends RenderContext {
+  readonly skip: SkipRange;
+}
+
+export interface RenderRowContext extends RenderContext {
+  readonly row: SideBySideRow;
+  readonly rowIndex: number;
+}
+
+export interface RenderHunkContext extends RenderContext {
+  readonly hunk: UnifiedHunk;
+  readonly hunkIndex: number;
 }
