@@ -1,4 +1,7 @@
-import type { InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow, SkipRange, UnifiedData, UnifiedHunk } from './formatter';
+import type {
+  FormatterData, InlineData, InlineLine, InlineToken, SideBySideData,
+  SideBySideRow, SkipRange, UnifiedData, UnifiedHunk
+} from './formatter';
 
 
 export type RenderType = 'ansi' | 'ascii' | 'html';
@@ -40,6 +43,7 @@ export interface RenderHunkContext extends RenderContext {
   readonly hunkIndex: number;
 }
 
+
 export interface RenderTemplates< O > {
   token?: RenderTemplate< RenderTokenContext, O >;
   lineNumber?: RenderTemplate< RenderLineContext, O >;
@@ -56,6 +60,53 @@ export interface RenderTemplates< O > {
   magnitude?: RenderTemplate< RenderHunkContext, O >;
   hunk?: RenderTemplate< RenderHunkContext, O, { header: O, magnitude: O, lines: O[] } >;
   hunks?: RenderTemplate< RenderContext, O, { hunks: O[] } >;
+}
+
+
+export type TokenRender< O > = RenderFn< O >;
+
+export type LineRender< O > = RenderFn< O, {
+  tokens?: RenderGenerator< TokenRender< O > >;
+} >;
+
+export type SkipRender< O > = RenderFn< O >;
+
+export type InlineRender< O > = Render< O, {
+  lines: RenderGenerator< LineRender< O > | SkipRender< O > >;
+} >;
+
+export type SideBySideRowRender< O > = RenderFn< O, {
+  original: LineRender< O > | null;
+  modified: LineRender< O > | null;
+} >;
+
+export type SideBySideRender< O > = Render< O, {
+  rows: RenderGenerator< SideBySideRowRender< O > | SkipRender< O > >;
+} >;
+
+export type UnifiedHunkRender< O > = RenderFn< O, {
+  header: RenderFn< O >;
+  magnitude: RenderFn< O >;
+  lines: RenderGenerator< LineRender< O > >;
+} >;
+
+export type UnifiedRender< O > = Render< O, {
+  hunks: RenderGenerator< UnifiedHunkRender< O > >;
+} >;
+
+
+export type RenderOutput< O, T extends FormatterData > =
+  T extends InlineData ? InlineRender< O >
+    : T extends SideBySideData ? SideBySideRender< O >
+      : T extends UnifiedData ? UnifiedRender< O >
+        : never;
+
+export interface Renderer< O > {
+  render < T extends FormatterData > ( data: T ) : RenderOutput< O, T >;
+
+  render ( data: InlineData ) : InlineRender< O >;
+  render ( data: SideBySideData ) : SideBySideRender< O >;
+  render ( data: UnifiedData ) : UnifiedRender< O >;
 }
 
 export type RenderOptions< O, C = {} > = RenderTemplates< O > & C;
