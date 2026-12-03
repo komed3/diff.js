@@ -70,6 +70,11 @@ export class Base< O > implements Renderer< O > {
     } };
   }
 
+  private renderInline ( ctx: RenderContext ) : InlineRender< O > {
+    const lines = this.renderInlineLines( ctx, ( ctx.data as InlineData ).lines );
+    return { out: () => this.options.lines( { ...ctx, lines: Array.from( lines(), render => render() ) } ), lines };
+  }
+
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
