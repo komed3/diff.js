@@ -1,6 +1,6 @@
 import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
 import type {
-  InlineRender, RenderContext, Renderer, RenderOptions, RenderOutput,
+  InlineRender, RenderContext, Renderer, RenderGenerator, RenderLineContext, RenderOptions, RenderOutput,
   RenderSource, RenderTokenContext, SideBySideRender, TokenRender, UnifiedRender
 } from '../types/renderer';
 
@@ -31,6 +31,13 @@ export class Base< O > implements Renderer< O > {
 
   private renderToken ( ctx: RenderTokenContext ) : TokenRender< O > {
     return () => this.options.token( ctx );
+  }
+
+  private renderTokens ( ctx: RenderLineContext ) : RenderGenerator< TokenRender< O > > {
+    const render = this.renderToken.bind( this ), tokens = ctx.line.tokens;
+
+    return function* () { for ( let i = 0; i < tokens.length; i++ )
+      yield render( { ...ctx, token: tokens[ i ], tokenIndex: i } ) };
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
