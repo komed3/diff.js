@@ -93,22 +93,19 @@ export class Magnitude {
     assertOption( Number.isSafeInteger( total ) && total >= 1, 'magnitude box count' );
 
     const { value, baseValue } = this.value( options );
-    const { insert, delete: del, change: c } = this.operations;
+    const { original, modified, inserted: ins, deleted: del, changed: c } = this.stats;
+    const amounts = [ ins + ( change ? 0 : c ), del + ( change ? 0 : c ), change ? c : 0 ];
+    const sum = ins + del + ( change ? c : c * 2 );
+    const filled = sum && original + modified ? Math.min( total, Math.ceil( sum / ( original + modified ) * total ) ) : 0;
+    const raw = amounts.map( n => sum ? n / sum * filled : 0 ), seg = raw.map( Math.floor );
 
-    const amounts = [ insert + ( change ? 0 : c ), del + ( change ? 0 : c ), change ? c : 0 ];
-    const sum = amounts.reduce( ( a, b ) => a + b, 0 );
-    const seg = sum > total ? amounts.map( amount => Math.floor( amount / sum * total ) ) : amounts;
-    let remaining = total - seg.reduce( ( a, b ) => a + b, 0 );
-
-    while ( remaining > 0 && sum > total ) {
-      const index = amounts.reduce( ( best, amount, i ) => amount / sum * total - seg[ i ] >
-        amounts[ best ] / sum * total - seg[ best ] ? i : best, 0 );
-
-      seg[ index ]++, amounts[ index ] = 0, remaining--;
+    while ( seg[ 0 ] + seg[ 1 ] + seg[ 2 ] < filled ) {
+      const i = raw.reduce( ( best, n, i ) => n - seg[ i ] > raw[ best ] - seg[ best ] ? i : best, 0 );
+      seg[ i ]++, raw[ i ] = seg[ i ];
     }
 
-    return { value, baseValue, insert: insert + c, delete: del + c, total, segments: [
-      seg[ 0 ], seg[ 1 ], seg[ 2 ], total - seg.reduce( ( a, b ) => a + b, 0 )
+    return { value, baseValue, insert: ins + c, delete: del + c, total, segments: [
+      seg[ 0 ], seg[ 1 ], seg[ 2 ], total - seg[ 0 ] - seg[ 1 ] - seg[ 2 ]
     ] };
   }
 }
