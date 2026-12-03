@@ -10,6 +10,12 @@ export type RenderFn< O, T = {} > = ( () => O ) & T;
 export type Render< O, T > = { out: RenderFn< O > } & T;
 export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
+export type RenderContextSource< T extends FormatterData > = T & {
+  lines?: ( InlineLine | SkipRange )[];
+  rows?: ( SkipRange | SideBySideRow )[];
+  hunks?: UnifiedHunk[];
+};
+
 export type RenderContext< T extends FormatterData > = T & {
   readonly maxLineLength: number;
   readonly maxLineNumberWidth: number;
