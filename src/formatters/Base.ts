@@ -71,6 +71,16 @@ export class Base {
     return tokens;
   }
 
+  protected getLine ( line: LineScript, side: FormatSide = 'inline' ) : InlineLine {
+    const { type, original: { start: os }, modified: { start: ms } } = line.operation;
+
+    return {
+      number: ( side === 'original' || type === 'delete' ? os : ms ) + 1,
+      type: type === 'change' && side !== 'inline' ? side === 'original' ? 'delete' : 'insert' : type,
+      tokens: this.formatLine( line, side ), ending: this.getEnding( line )
+    };
+  }
+
   public constructor ( { context = 3, granularity = 'line' }: FormatterOptions = {} ) {
     assertOption( granularity === 'line' || granularity === 'token', 'formatter granularity' );
     this.hunk = new Hunk( { context } ), this.context = context, this.granularity = granularity;
