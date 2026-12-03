@@ -63,9 +63,9 @@ test( 'ASCII', async t => {
     const data = formatUnified( 'first\nold\nlast', 'first\nnew\nlast', { context: 1, magnitude: { percentage: {}, boxes: {} } } );
     const { magnitude } = data.hunks[ 0 ], output = render( data );
 
-    assert.deepEqual( magnitude.percentage, { value: 1, baseValue: 3, percentage: 33.3 } );
-    assert.deepEqual( magnitude.boxes, { value: 1, baseValue: 3, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5 } );
-    assert.ok( output.startsWith( '@@ -1,3 +1,3 @@  33.3% +1 -1 [+-   ]\n' ) );
+    assert.deepEqual( magnitude.percentage, { value: 3, baseValue: 12, percentage: 25 } );
+    assert.deepEqual( magnitude.boxes, { value: 3, baseValue: 12, insert: 3, delete: 3, segments: [ 1, 1, 0, 3 ], total: 5 } );
+    assert.ok( output.startsWith( '@@ -1,3 +1,3 @@  25% +3 -3 [+-   ]\n' ) );
   } );
 
   await t.test( 'renders no output for identical input', () => {
