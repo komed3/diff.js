@@ -1,4 +1,7 @@
-import type { FormatterData, InlineData, SideBySideData, UnifiedData } from './formatter';
+import type {
+  FormatterData, InlineData, InlineLine, InlineToken, SideBySideData,
+  SideBySideRow, SkipRange, UnifiedData, UnifiedHunk
+} from './formatter';
 
 
 export type RenderType = 'ansi' | 'ascii' | 'html';
@@ -6,20 +9,35 @@ export type CustomRender< O > = new ( options?: RenderOptions< O > ) => Renderer
 export type RenderGenerator< R > = () => Generator< R, void, never >;
 export type RenderFn< O, T = {} > = () => O & T;
 
-export interface RenderSideContext {
-  readonly lineCount: number;
+export type RenderContext< T extends FormatterData > = T & {
   readonly maxLineLength: number;
   readonly maxLineNumberWidth: number;
-}
+  readonly lineCount: number;
+};
 
-export interface RenderContext< T extends FormatterData > {
-  readonly data: T;
-  readonly lineCount: number;
-  readonly maxLineLength: number;
-  readonly maxLineNumberWidth: number;
-  readonly original: RenderSideContext;
-  readonly modified: RenderSideContext;
-}
+export type RenderLineContext< T extends FormatterData > = RenderContext< T > & {
+  readonly line: InlineLine;
+  readonly index: number;
+};
+
+export type RenderTokenContext< T extends FormatterData > = RenderLineContext< T > & {
+  readonly token: InlineToken;
+  readonly index: number;
+};
+
+export type RenderSkipContext< T extends FormatterData > = RenderContext< T > & {
+  readonly skip: SkipRange;
+};
+
+export type RenderRowContext< T extends FormatterData > = RenderContext< T > & {
+  readonly row: SideBySideRow;
+  readonly index: number;
+};
+
+export type RenderHunkContext< T extends FormatterData > = RenderContext< T > & {
+  readonly hunk: UnifiedHunk;
+  readonly index: number;
+};
 
 export interface RenderOptions< O > {}
 
