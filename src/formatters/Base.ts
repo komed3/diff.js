@@ -20,7 +20,7 @@ export class Base {
     const hunks = this.getHunks( result ), lines: ( LineScript | SkipRange )[] = [];
     let prev: HunkData;
 
-    for ( const [ i, { original, modified, lines: l } ] of hunks.entries() ) {
+    for ( const [ i, { original, modified, lines: hunkLines } ] of hunks.entries() ) {
       if ( prev = hunks[ i - 1 ] ) {
         const o = original.start - prev.original.start - prev.original.length;
         const m = modified.start - prev.modified.start - prev.modified.length;
@@ -31,7 +31,7 @@ export class Base {
         } );
       }
 
-      lines.push( ...l );
+      lines.push( ...hunkLines );
     }
 
     return lines;
