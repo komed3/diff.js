@@ -1,6 +1,6 @@
 import { Hunk } from '../core/Hunk';
 import type { LineScript, Result } from '../types/engine';
-import type { FormatSide, FormatterOptions, Granularity, InlineEnding, InlineToken } from '../types/formatter';
+import type { FormatSide, FormatterOptions, Granularity, InlineEnding, InlineLine, InlineToken, SkipRange } from '../types/formatter';
 import type { HunkContext, HunkData } from '../types/hunk';
 import { assertOption } from '../utils/assert';
 
