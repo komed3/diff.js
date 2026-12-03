@@ -13,7 +13,7 @@ export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
 
 export interface RenderContext {
-  readonly data: RenderContext;
+  readonly data: RenderSource;
   readonly maxLineLength: number;
   readonly maxLineNumberWidth: number;
   readonly lineCount: number;
