@@ -62,16 +62,16 @@ test( 'Unified', async t => {
     } );
 
     assert.deepEqual( hunks[ 0 ].magnitude, {
-      absolute: { value: 1, baseValue: 3, magnitude: 1 },
-      relative: { value: 1, baseValue: 3, ratio: 1 / 3 },
-      percentage: { value: 1, baseValue: 3, percentage: 33.3 },
-      boxes: { value: 1, baseValue: 3, insert: 1, delete: 1, segments: [ 1, 1, 0, 3 ], total: 5 }
+      absolute: { value: 3, baseValue: 12, magnitude: 3 },
+      relative: { value: 3, baseValue: 12, ratio: 0.25 },
+      percentage: { value: 3, baseValue: 12, percentage: 25 },
+      boxes: { value: 3, baseValue: 12, insert: 3, delete: 3, segments: [ 1, 1, 0, 3 ], total: 5 }
     } );
   } );
 
   await t.test( 'omits unrequested magnitude values', () => {
     const { hunks } = format( 'old', 'new', { context: 0, magnitude: { absolute: { metric: 'delta' } } } );
-    assert.deepEqual( hunks[ 0 ].magnitude, { absolute: { value: 0, baseValue: 1, magnitude: 0 } } );
+    assert.deepEqual( hunks[ 0 ].magnitude, { absolute: { value: 0, baseValue: 3, magnitude: 0 } } );
   } );
 
   await t.test( 'uses token edits when token granularity is selected', () => {
