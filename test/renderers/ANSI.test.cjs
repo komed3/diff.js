@@ -83,7 +83,7 @@ test( 'ANSI', async t => {
     } );
 
     assert.ok( render( data ).startsWith(
-      '\x1b[1;36m@@ -1,3 +1,3 @@\x1b[0m  \x1b[36m33.3%\x1b[0m \x1b[32m+1\x1b[0m \x1b[31m-1\x1b[0m ' +
+      '\x1b[1;36m@@ -1,3 +1,3 @@\x1b[0m  \x1b[36m25%\x1b[0m \x1b[32m+3\x1b[0m \x1b[31m-3\x1b[0m ' +
       '\x1b[32m■\x1b[0m\x1b[31m■\x1b[0m\x1b[90m■■■\x1b[0m\n'
     ) );
   } );
@@ -94,7 +94,7 @@ test( 'ANSI', async t => {
     } );
 
     assert.ok( render( data ).startsWith(
-      '\x1b[1;36m@@ -1,3 +1,3 @@\x1b[0m  \x1b[32m+1\x1b[0m \x1b[31m-1\x1b[0m ' +
+      '\x1b[1;36m@@ -1,3 +1,3 @@\x1b[0m  \x1b[32m+3\x1b[0m \x1b[31m-3\x1b[0m ' +
       '\x1b[38;5;208m■\x1b[0m\x1b[90m■■■■\x1b[0m\n'
     ) );
   } );
