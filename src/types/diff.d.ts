@@ -28,7 +28,7 @@ export type DiffProcessor< T extends TokenMeta = {} > =
 
 interface BaseOptions {
   format?: UnifiedOptions;
-  render?: RenderOptions< FormatterData, string >;
+  render?: RenderOptions< string >;
   hunk?: HunkOptions;
   similarity?: SimilarityOptions;
   heatmap?: HeatmapOptions;
