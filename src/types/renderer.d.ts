@@ -57,3 +57,6 @@ export interface RenderTemplates< O > {
   hunk?: RenderTemplate< RenderHunkContext, O, { header: O, magnitude: O, lines: O[] } >;
   hunks?: RenderTemplate< RenderContext, O, { hunks: O[] } >;
 }
+
+export type RenderOptions< O, C = {} > = RenderTemplates< O > & C;
+export type CustomRender< O, C = {} > = new ( options?: RenderOptions< O, C > ) => Renderer< O >;
