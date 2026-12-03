@@ -36,7 +36,7 @@ export class Output< T extends RenderSource > {
     }
   }
 
-  public custom < O > ( cls: CustomRender< O >, options?: RenderOptions< O > ) : RenderOutput< O, T > {
+  public custom < O, C = {} > ( cls: CustomRender< O, C >, options?: RenderOptions< O, C > ) : RenderOutput< O, T > {
     return new cls( options ).render( this.data );
   }
 }
