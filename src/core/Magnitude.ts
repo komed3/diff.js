@@ -38,8 +38,7 @@ export class Magnitude {
       if ( type === 'equal' ) stats.equal += Math.min( ol, ml );
       else if ( type === 'insert' ) stats.inserted += ml;
       else if ( type === 'delete' ) stats.deleted += ol;
-      else if ( edit ) {
-        const { original: oe, modified: me, operations } = edit;
+      else {
         let old = 0, neu = 0;
 
         const finish = () => {
@@ -48,14 +47,15 @@ export class Magnitude {
           old = neu = 0;
         };
 
-        for ( const { type: t, original: o, modified: m } of operations ) if ( t === 'equal' ) {
-          finish(), stats.equal += Math.min( this.length( oe, o.start, o.length ), this.length( me, m.start, m.length ) );
-        } else old += this.length( oe, o.start, o.length), neu += this.length( me, m.start, m.length );
+        if ( edit ) {
+          const { original: oe, modified: me, operations } = edit;
+
+          for ( const { type: t, original: o, modified: m } of operations ) if ( t === 'equal' ) {
+            finish(), stats.equal += Math.min( this.length( oe, o.start, o.length ), this.length( me, m.start, m.length ) );
+          } else old += this.length( oe, o.start, o.length ), neu += this.length( me, m.start, m.length );
+        } else old = ol, neu = ml;
 
         finish();
-      } else {
-        const n = Math.min( ol, ml );
-        stats.changed += n, stats.deleted += ol - n, stats.inserted += ml - n;
       }
     }
 
