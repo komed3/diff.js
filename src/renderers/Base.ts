@@ -1,12 +1,20 @@
 import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
 import type {
   InlineRender, RenderContext, Renderer, RenderOptions, RenderOutput,
-  RenderSource, SideBySideRender, UnifiedRender
+  RenderSource, RenderTokenContext, SideBySideRender, TokenRender, UnifiedRender
 } from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
   protected readonly options: Required< RenderOptions< O > >;
+
+  protected signed ( value: number | null ) : string {
+    return value === null ? '' : `${ value > 0 ? '+' : value < 0 ? '' : '±' }${ value }`;
+  }
+
+  protected endingLabel ( ending: string ) : string {
+    return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
+  }
 
   private context ( data: RenderSource ) : RenderContext {
     const lines = 'lines' in data ? data.lines.filter( ( line ): line is InlineLine => 'number' in line )
@@ -21,12 +29,8 @@ export class Base< O > implements Renderer< O > {
     };
   }
 
-  protected signed ( value: number | null ) : string {
-    return value === null ? '' : `${ value > 0 ? '+' : value < 0 ? '' : '±' }${ value }`;
-  }
-
-  protected endingLabel ( ending: string ) : string {
-    return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
+  private renderToken ( ctx: RenderTokenContext ) : TokenRender< O > {
+    return () => this.options.token( ctx );
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
