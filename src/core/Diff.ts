@@ -87,14 +87,11 @@ export class Diff< T extends TokenMeta = {} > {
     } );
   }
 
-  private resolve ( { engine, ...options }: DiffOptions< T > = {} ) : ResolvedDiffOptions< T > {
-    return { ...options, engine: engine && {
-      algorithm: this.algorithm( engine.algorithm ),
-      comparator: this.comparator( engine.comparator ),
-      tokenizer: this.tokenizer( engine.tokenizer ),
-      tokenAlgorithm: this.algorithm( engine.tokenAlgorithm ),
-      tokenComparator: this.comparator( engine.tokenComparator ),
-      processors: this.processors( engine.processors )
+  private resolve ( { engine, format, ...options }: DiffOptions< T > = {} ) : ResolvedDiffOptions< T > {
+    return { ...options, format: { granularity: 'token', magnitude: { boxes: {} }, ...format }, engine: engine && {
+      algorithm: this.algorithm( engine.algorithm ), comparator: this.comparator( engine.comparator ),
+      tokenizer: this.tokenizer( engine.tokenizer ), tokenAlgorithm: this.algorithm( engine.tokenAlgorithm ),
+      tokenComparator: this.comparator( engine.tokenComparator ), processors: this.processors( engine.processors )
     } };
   }
 
