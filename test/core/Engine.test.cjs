@@ -58,6 +58,16 @@ test( 'Engine', async t => {
     assert.equal( calls, 1 );
   } );
 
+  await t.test( 'defragments token changes across short equal gaps', () => {
+    const result = engine( { tokenizer: new Character(), processors: [ new Compare(), new Defragment( { maxGap: 1 } ) ] } )
+      .process( { original: 'axby', modified: 'azbw' } );
+
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert' ] );
+    assert.deepEqual( result.script[ 0 ].edit.operations.slice( 1 ).map( ( { original, modified } ) => [
+      original.start, original.length, modified.start, modified.length
+    ] ), [ [ 1, 3, 1, 0 ], [ 4, 0, 1, 3 ] ] );
+  } );
+
   await t.test( 'uses custom comparators', () => {
     const result = engine( { comparator: COMPARATORS.caseInsensitive() } ).process( { original: 'Hello', modified: 'hello' } );
     assert.equal( result.script[ 0 ].operation.type, 'equal' );
