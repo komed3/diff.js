@@ -1,6 +1,6 @@
 import { Magnitude } from '../core/Magnitude';
 import type { Result } from '../types/engine';
-import type { Formatter, InlineLine, UnifiedData, UnifiedOptions } from '../types/formatter';
+import type { Formatter, UnifiedData, UnifiedOptions } from '../types/formatter';
 import { Base } from './Base';
 
 
@@ -18,21 +18,11 @@ export class Unified extends Base implements Formatter< UnifiedData > {
     return {
       granularity: this.granularity,
       hunks: this.getHunks( result ).map( hunk => {
-        const magnitude = new Magnitude( hunk ), lines: InlineLine[] = [];
-
-        for ( const line of hunk.lines ) {
-          const { type, original, modified } = line.operation, ending = this.getEnding( line );
-
-          if ( type === 'change' ) lines.push(
-            { number: original.start + 1, type: 'delete', tokens: this.formatLine( line, 'original' ), ending },
-            { number: modified.start + 1, type: 'insert', tokens: this.formatLine( line, 'modified' ), ending }
-          );
-
-          else lines.push( {
-            number: ( type === 'delete' ? original.start : modified.start ) + 1,
-            type, tokens: this.formatLine( line ), ending
-          } );
-        }
+        const magnitude = new Magnitude( hunk ), lines = hunk.lines.flatMap( line =>
+          line.operation.type === 'change'
+            ? [ this.getLine( line, 'original' ), this.getLine( line, 'modified' ) ]
+            : [ this.getLine( line ) ]
+        );
 
         return { ...hunk, lines, magnitude: {
           ...( absolute ? { absolute: magnitude.absolute( absolute ) } : {} ),
