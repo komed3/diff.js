@@ -5,6 +5,14 @@ import type { InlineRender, Renderer, RenderOptions, RenderOutput, RenderSource,
 export class Base< O > implements Renderer< O > {
   protected readonly options: Required< RenderOptions< O > >;
 
+  protected signed ( value: number | null ) : string {
+    return value === null ? '' : `${ value > 0 ? '+' : value < 0 ? '' : '±' }${ value }`;
+  }
+
+  protected endingLabel ( ending: string ) : string {
+    return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
+  }
+
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
