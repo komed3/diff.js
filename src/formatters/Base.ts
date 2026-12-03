@@ -14,8 +14,27 @@ export class Base {
     return this.hunk.create( result );
   }
 
-  protected getLines ( result: Result ) : LineScript[] {
-    return this.context === 'all' ? result.script : this.getHunks( result ).flatMap( ( { lines } ) => lines );
+  protected getLines ( result: Result ) : ( LineScript | SkipRange )[] {
+    if ( this.context === 'all' ) return result.script;
+
+    const hunks = this.getHunks( result ), lines: ( LineScript | SkipRange )[] = [];
+    let prev: HunkData;
+
+    for ( const [ i, { original, modified, lines: l } ] of hunks.entries() ) {
+      if ( prev = hunks[ i - 1 ] ) {
+        const o = original.start - prev.original.start - prev.original.length;
+        const m = modified.start - prev.modified.start - prev.modified.length;
+
+        if ( o || m ) lines.push( {
+          original: o ? { start: prev.original.start + prev.original.length, length: o } : null,
+          modified: m ? { start: prev.modified.start + prev.modified.length, length: m } : null
+        } );
+      }
+
+      lines.push( ...l );
+    }
+
+    return lines;
   }
 
   protected getEnding ( { original, modified }: LineScript ) : InlineEnding {
