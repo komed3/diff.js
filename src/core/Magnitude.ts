@@ -31,14 +31,32 @@ export class Magnitude {
   public constructor ( hunk: HunkData | null ) {
     const stats = { original: 0, modified: 0, equal: 0, inserted: 0, deleted: 0, changed: 0 };
 
-    for ( const { operation: { type, original: { length: ol }, modified: { length: ml } } } of hunk?.lines ?? [] ) {
-      if ( type !== 'insert' ) stats.original += ol;
-      if ( type !== 'delete' ) stats.modified += ml;
+    for ( const { original, modified, operation: { type }, edit } of hunk?.lines ?? [] ) {
+      const ol = original?.value.length ?? 0, ml = modified?.value.length ?? 0;
+      stats.original += ol, stats.modified += ml;
 
-      if ( type === 'equal' ) stats.equal += ol;
-      else if ( type === 'insert' ) stats.inserted += ml, this.operations.insert++;
-      else if ( type === 'delete' ) stats.deleted += ol, this.operations.delete++;
-      else stats.changed += Math.max( ol, ml ), this.operations.change++;
+      if ( type === 'equal' ) stats.equal += Math.min( ol, ml );
+      else if ( type === 'insert' ) stats.inserted += ml;
+      else if ( type === 'delete' ) stats.deleted += ol;
+      else if ( edit ) {
+        const { original: oe, modified: me, operations } = edit;
+        let old = 0, neu = 0;
+
+        const finish = () => {
+          const n = Math.min( old, neu );
+          stats.changed += n, stats.deleted += old - n, stats.inserted += neu - n;
+          old = neu = 0;
+        };
+
+        for ( const { type: t, original: o, modified: m } of operations ) if ( t === 'equal' ) {
+          finish(), stats.equal += Math.min( this.length( oe, o.start, o.length ), this.length( me, m.start, m.length ) );
+        } else old += this.length( oe, o.start, o.length), neu += this.length( me, m.start, m.length );
+
+        finish();
+      } else {
+        const n = Math.min( ol, ml );
+        stats.changed += n, stats.deleted += ol - n, stats.inserted += ml - n;
+      }
     }
 
     const { original, modified, equal, inserted, deleted, changed } = stats;
