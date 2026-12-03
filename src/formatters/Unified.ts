@@ -24,13 +24,13 @@ export class Unified extends Base implements Formatter< UnifiedData > {
           const { type, original, modified } = line.operation, ending = this.getEnding( line );
 
           if ( type === 'change' ) lines.push(
-            { number: original.start + 1, tokens: this.formatLine( line, 'original' ), ending },
-            { number: modified.start + 1, tokens: this.formatLine( line, 'modified' ), ending }
+            { number: original.start + 1, type: 'delete', tokens: this.formatLine( line, 'original' ), ending },
+            { number: modified.start + 1, type: 'insert', tokens: this.formatLine( line, 'modified' ), ending }
           );
 
           else lines.push( {
             number: ( type === 'delete' ? original.start : modified.start ) + 1,
-            tokens: this.formatLine( line ), ending
+            type, tokens: this.formatLine( line ), ending
           } );
         }
 
