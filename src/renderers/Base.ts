@@ -1,8 +1,8 @@
 import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
 import type {
   InlineRender, LineRender, RenderContext, Renderer, RenderGenerator,
-  RenderLineContext, RenderOptions, RenderOutput, RenderSource, RenderTokenContext,
-  SideBySideRender, TokenRender, UnifiedRender
+  RenderLineContext, RenderOptions, RenderOutput, RenderSkipContext, RenderSource, RenderTokenContext,
+  SideBySideRender, SkipRender, TokenRender, UnifiedRender
 } from '../types/renderer';
 
 
@@ -36,21 +36,27 @@ export class Base< O > implements Renderer< O > {
 
   private renderTokens ( ctx: RenderLineContext ) : RenderGenerator< TokenRender< O > > {
     const render = this.renderToken.bind( this ), tokens = ctx.line.tokens;
-
-    return function* () { for ( let i = 0; i < tokens.length; i++ )
-      yield render( { ...ctx, token: tokens[ i ], tokenIndex: i } ) };
+    return function* () { for ( let i = 0; i < tokens.length; i++ ) yield render( { ...ctx, token: tokens[ i ], tokenIndex: i } ) };
   }
 
   private renderLine ( ctx: RenderLineContext ) : LineRender< O > {
     const number = this.options.lineNumber( ctx ), ending = this.options.ending( ctx );
-    const tokens = ctx.data.granularity === 'token'
-      ? Array.from( this.renderTokens( ctx )(), render => render() )
+    const tokens = ctx.data.granularity === 'token' ? Array.from( this.renderTokens( ctx )(), render => render() )
       : ctx.line.tokens.map( ( { value } ) => value ) as O[];
 
     return Object.assign(
       () => this.options.line( { ...ctx, number, tokens, ending } ),
       ctx.data.granularity === 'token' ? { tokens: this.renderTokens( ctx ) } : {}
     );
+  }
+
+  private renderSkip ( ctx: RenderSkipContext ) : SkipRender< O > {
+    return () => this.options.skip( ctx );
+  }
+
+  private renderLines ( ctx: RenderContext, lines: readonly InlineLine[] ) : RenderGenerator< LineRender< O > > {
+    const render = this.renderLine.bind( this );
+    return function* () { for ( let i = 0; i < lines.length; i++ ) yield render( { ...ctx, line: lines[ i ], lineIndex: i } ) };
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
