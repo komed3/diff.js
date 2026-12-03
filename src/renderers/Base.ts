@@ -1,9 +1,25 @@
-import type { InlineData, SideBySideData, UnifiedData } from '../types/formatter';
-import type { InlineRender, Renderer, RenderOptions, RenderOutput, RenderSource, SideBySideRender, UnifiedRender } from '../types/renderer';
+import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
+import type {
+  InlineRender, RenderContext, Renderer, RenderOptions, RenderOutput,
+  RenderSource, SideBySideRender, UnifiedRender
+} from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
   protected readonly options: Required< RenderOptions< O > >;
+
+  private context ( data: RenderSource ) : RenderContext {
+    const lines = 'lines' in data ? data.lines.filter( ( line ): line is InlineLine => 'number' in line )
+      : 'rows' in data ? data.rows.flatMap( ( { original, modified } ) => [ original, modified ]
+        .filter( ( line ): line is InlineLine => !! line && 'number' in line ) )
+      : data.hunks.flatMap( ( { lines } ) => lines );
+
+    return { data,
+      maxLineLength: Math.max( 0, ...lines.map( ( { tokens } ) => tokens.reduce( ( n, { value } ) => n + value.length, 0 ) ) ),
+      maxLineNumberWidth: String( Math.max( 0, ...lines.map( ( { number } ) => number ) ) ).length,
+      lineCount: lines.length
+    };
+  }
 
   protected signed ( value: number | null ) : string {
     return value === null ? '' : `${ value > 0 ? '+' : value < 0 ? '' : '±' }${ value }`;
