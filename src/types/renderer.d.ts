@@ -8,7 +8,7 @@ export type RenderType = 'ansi' | 'ascii' | 'html';
 export type RenderGenerator< R > = () => Generator< R, void, never >;
 export type RenderFn< O, T = {} > = () => O & T;
 export type Render< O, T > = { out: RenderFn< O > } & T;
-export type RenderTemplate< C, O > = ( ctx: C ) => O;
+export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
 export type RenderContext< T extends FormatterData > = T & {
   readonly maxLineLength: number;
@@ -44,17 +44,18 @@ export interface RenderTemplates< T extends FormatterData, O > {
   token?: RenderTemplate< RenderTokenContext< T >, O >;
   lineNumber?: RenderTemplate< RenderLineContext< T >, O >;
   ending?: RenderTemplate< RenderLineContext< T >, O >;
-  line?: RenderTemplate< RenderLineContext< T >, O >;
-  lines?: RenderTemplate< RenderContext< T >, O >;
+  line?: RenderTemplate< RenderLineContext< T >, O, { number: O, tokens: O[], ending: O } >;
   skip?: RenderTemplate< RenderSkipContext< T >, O >;
 
-  row?: RenderTemplate< RenderRowContext< T >, O >;
-  rows?: RenderTemplate< RenderContext< T >, O >;
+  lines?: RenderTemplate< RenderContext< T >, O, { lines: O[] } >;
+
+  row?: RenderTemplate< RenderRowContext< T >, O, { original: O | null, modified: O | null } >;
+  rows?: RenderTemplate< RenderContext< T >, O, { rows: O[] } >;
 
   header?: RenderTemplate< RenderHunkContext< T >, O >;
   magnitude?: RenderTemplate< RenderHunkContext< T >, O >;
-  hunk?: RenderTemplate< RenderHunkContext< T >, O >;
-  hunks?: RenderTemplate< RenderContext< T >, O >;
+  hunk?: RenderTemplate< RenderHunkContext< T >, O, { header: O, magnitude: O, lines: O[] } >;
+  hunks?: RenderTemplate< RenderContext< T >, O, { hunks: O[] } >;
 }
 
 export type RenderOptions< T extends FormatterData, O, C = {} > = RenderTemplates< T, O > & C;
