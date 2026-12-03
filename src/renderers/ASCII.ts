@@ -1,4 +1,4 @@
-import { FormatterData } from '../types/formatter';
+import type { FormatterData } from '../types/formatter';
 import type { Renderer, RenderOptions } from '../types/renderer';
 import { Base } from './Base';
 
