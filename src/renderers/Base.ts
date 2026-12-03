@@ -1,15 +1,16 @@
 import type {
-  FormatSide, FormatterData, InlineData, InlineLine, InlineToken, SideBySideData,
-  SideBySideRow, UnifiedData, UnifiedHunk
+  FormatterData, InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow,
+  SkipRange, UnifiedData, UnifiedHunk
 } from '../types/formatter';
 import type {
-  InlineRender, LineRender, Renderer, RenderGenerator, RenderOptions, RenderOutput,
-  SideBySideRender, SideBySideRowRender, TokenRender, UnifiedHunkRender, UnifiedRender
+  BaseRenderContext, InlineRender, LineRender, RenderContext, RenderContextSource, Renderer, RenderGenerator,
+  RenderOptions, RenderOutput, SideBySideRender, SideBySideRowRender, SkipRender,
+  TokenRender, UnifiedHunkRender, UnifiedRender
 } from '../types/renderer';
 
 
 export class Base< O > implements Renderer< O > {
-  protected readonly options: Required< RenderOptions< O > >;
+  protected readonly options: Required< RenderOptions< FormatterData, O > >;
 
   protected signed ( value: number | null ) : string {
     return value === null ? '' : `${ value > 0 ? '+' : value < 0 ? '' : '±' }${ value }`;
@@ -19,80 +20,121 @@ export class Base< O > implements Renderer< O > {
     return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
   }
 
-  private getWidth ( data: InlineData | SideBySideData | UnifiedData ) : number {
-    const lines = 'lines' in data ? data.lines : 'rows' in data
-      ? data.rows.flatMap( ( { original: o, modified: m } ) => [ o, m ].filter( l => !! l ) )
-      : data.hunks.flatMap( ( { lines } ) => lines );
+  private context < T extends FormatterData > ( data: T ) : RenderContext< T > {
+    const { lines, rows, hunks } = data as RenderContextSource< T >;
 
-    return String( Math.max( 0, ...lines.map( ( { number } ) => number ) ) ).length;
+    const ctxLines = Array.isArray( lines ) ? lines.filter( ( line ): line is InlineLine => 'number' in line )
+      : rows ? rows.flatMap( ( { original, modified } ) => [ original, modified ]
+        .filter( ( line ): line is InlineLine => !! line && 'number' in line ) )
+      : hunks ? hunks.flatMap( ( { lines } ) => lines ) : [];
+
+    return { ...data,
+      maxLineLength: Math.max( 0, ...ctxLines.map( ( { tokens } ) => tokens.reduce( ( l, { value } ) => l + value.length, 0 ) ) ),
+      maxLineNumberWidth: String( Math.max( 0, ...ctxLines.map( ( { number } ) => number ) ) ).length,
+      lineCount: ctxLines.length
+    };
   }
 
-  private renderToken ( { value, type }: InlineToken ) : TokenRender< O > {
-    return () => this.options.token( value, type );
+  private renderToken (
+    ctx: BaseRenderContext, line: InlineLine, token: InlineToken, lineIndex: number, tokenIndex: number
+  ) : TokenRender< O > {
+    return () => this.options.token( { ...ctx, line, lineIndex, token, tokenIndex } );
   }
 
-  private renderTokens ( tokens: readonly InlineToken[] ) : RenderGenerator< TokenRender< O > > {
-    const render = this.renderToken.bind( this );
-    return function* () { for ( const token of tokens ) yield render( token ) };
+  private renderTokens ( ctx: BaseRenderContext, line: InlineLine, lineIndex: number ) : RenderGenerator< TokenRender< O > > {
+    const render = this.renderToken.bind( this ), tokens = line.tokens;
+    return function* () { for ( let i = 0; i < tokens.length; i++ ) yield render( ctx, line, tokens[ i ], lineIndex, i ) };
   }
 
-  private renderLine ( { number, tokens, ending }: InlineLine, token: boolean, width: number, side: FormatSide = 'inline' ) : LineRender< O > {
-    const render = token && this.renderTokens( tokens );
+  private renderLine ( ctx: BaseRenderContext, line: InlineLine, lineIndex: number ) : LineRender< O > {
+    const lineContext = { ...ctx, line, lineIndex }, number = this.options.lineNumber( lineContext );
+    const ending = this.options.ending( lineContext ), tokens = ctx.granularity === 'token'
+      ? Array.from( this.renderTokens( ctx, line, lineIndex )(), render => render() )
+      : line.tokens.map( ( { value } ) => value ) as O[];
 
     return Object.assign(
-      () => this.options.line( this.options.lineNumber( number, width, side ),
-        render ? Array.from( render(), token => token() ) : tokens.map( ( { value } ) => value ),
-        this.options.ending( ending, side ), token, width, side ),
-      render && { tokens: render }
+      () => this.options.line( { ...lineContext, number, tokens, ending } ),
+      ctx.granularity === 'token' ? { tokens: this.renderTokens( ctx, line, lineIndex ) } : {}
     );
   }
 
-  private renderLines ( lines: readonly InlineLine[], token: boolean, width: number, side: FormatSide = 'inline' ) : RenderGenerator< LineRender< O > > {
+  private renderSkip ( ctx: BaseRenderContext, skip: SkipRange ) : SkipRender< O > {
+    return () => this.options.skip( { ...ctx, skip } );
+  }
+
+  private renderLines ( ctx: BaseRenderContext, lines: readonly InlineLine[] ) : RenderGenerator< LineRender< O > > {
     const render = this.renderLine.bind( this );
-    return function* () { for ( const line of lines ) yield render( line, token, width, side ) };
+    return function* () { for ( let i = 0; i < lines.length; i++ ) yield render( ctx, lines[ i ], i ) };
   }
 
-  private renderInline ( { lines }: InlineData, token: boolean, width: number ) : InlineRender< O > {
-    const render = this.renderLines( lines, token, width );
-    return { out: () => this.options.lines( Array.from( render(), line => line() ) ), lines: render };
+  private renderInlineLines (
+    ctx: BaseRenderContext, lines: readonly ( InlineLine | SkipRange )[]
+  ) : RenderGenerator< LineRender< O > | SkipRender< O > > {
+    const renderLine = this.renderLine.bind( this ), renderSkip = this.renderSkip.bind( this );
+
+    return function* () { for ( let i = 0; i < lines.length; i++ ) {
+      const line = lines[ i ];
+      yield 'number' in line ? renderLine( ctx, line, i ) : renderSkip( ctx, line );
+    } };
   }
 
-  private renderRow ( { original, modified }: SideBySideRow, token: boolean, width: number ) : SideBySideRowRender< O > {
-    const renderOriginal = original && this.renderLine( original, token, width, 'original' );
-    const renderModified = modified && this.renderLine( modified, token, width, 'modified' );
-
-    return Object.assign(
-      () => this.options.row( renderOriginal?.() ?? null, renderModified?.() ?? null ),
-      { original: renderOriginal, modified: renderModified }
-    );
+  private renderInline ( data: InlineData, ctx: BaseRenderContext ) : InlineRender< O > {
+    const lines = this.renderInlineLines( ctx, data.lines );
+    return { out: () => this.options.lines( { ...ctx, lines: Array.from( lines(), render => render() ) } ), lines };
   }
 
-  private renderSideBySide ( { rows }: SideBySideData, token: boolean, width: number ) : SideBySideRender< O > {
-    const render = this.renderRow.bind( this );
-    const renderRows = function* () { for ( const row of rows ) yield render( row, token, width ) };
+  private renderRow ( ctx: BaseRenderContext, row: SideBySideRow, rowIndex: number ) : SideBySideRowRender< O > {
+    const original = row.original && this.renderLine( ctx, row.original, rowIndex );
+    const modified = row.modified && this.renderLine( ctx, row.modified, rowIndex );
 
-    return { out: () => this.options.rows( Array.from( renderRows(), row => row() ) ), rows: renderRows };
+    return Object.assign( () => this.options.row( {
+      ...ctx, row, rowIndex, original: original?.() ?? null, modified: modified?.() ?? null
+    } ), { original, modified } );
   }
 
-  private renderHunk ( { header, magnitude, lines }: UnifiedHunk, token: boolean, width: number ) : UnifiedHunkRender< O > {
-    const renderHeader = () => this.options.header( header );
-    const renderMagnitude = () => this.options.magnitude( magnitude );
-    const renderLines = this.renderLines( lines, token, width );
-
-    return Object.assign(
-      () => this.options.hunk( renderHeader(), Array.from( renderLines(), line => line() ), renderMagnitude() ),
-      { header: renderHeader, magnitude: renderMagnitude, lines: renderLines }
-    );
+  private isRow ( row: SkipRange | SideBySideRow ) : row is SideBySideRow {
+    return ( ! row.original || 'number' in row.original ) && ( ! row.modified || 'number' in row.modified );
   }
 
-  private renderUnified ( { hunks }: UnifiedData, token: boolean, width: number ) : UnifiedRender< O > {
+  private renderRows (
+    ctx: BaseRenderContext, rows: readonly ( SkipRange | SideBySideRow )[]
+  ) : RenderGenerator< SideBySideRowRender< O > | SkipRender< O > > {
+    const renderRow = this.renderRow.bind( this ), renderSkip = this.renderSkip.bind( this );
+    const isRow = this.isRow.bind( this );
+
+    return function* () { for ( let i = 0; i < rows.length; i++ ) {
+      const row = rows[ i ];
+      yield isRow( row ) ? renderRow( ctx, row, i ) : renderSkip( ctx, row );
+    } };
+  }
+
+  private renderSideBySide ( data: SideBySideData, ctx: BaseRenderContext ) : SideBySideRender< O > {
+    const rows = this.renderRows( ctx, data.rows );
+    return { out: () => this.options.rows( { ...ctx, rows: Array.from( rows(), render => render() ) } ), rows };
+  }
+
+  private renderHunk ( ctx: BaseRenderContext, hunk: UnifiedHunk, hunkIndex: number ) : UnifiedHunkRender< O > {
+    const hunkContext = { ...ctx, hunk, hunkIndex };
+    const header = () => this.options.header( hunkContext );
+    const magnitude = () => this.options.magnitude( hunkContext );
+    const lines = this.renderLines( ctx, hunk.lines );
+
+    return Object.assign( () => this.options.hunk( {
+      ...hunkContext, header: header(), magnitude: magnitude(), lines: Array.from( lines(), render => render() )
+    } ), { header, magnitude, lines } );
+  }
+
+  private renderHunks ( ctx: BaseRenderContext, hunks: readonly UnifiedHunk[] ) : RenderGenerator< UnifiedHunkRender< O > > {
     const render = this.renderHunk.bind( this );
-    const renderHunks = function* () { for ( const hunk of hunks ) yield render( hunk, token, width ) };
-
-    return { out: () => this.options.hunks( Array.from( renderHunks(), hunk => hunk() ) ), hunks: renderHunks };
+    return function* () { for ( let i = 0; i < hunks.length; i++ ) yield render( ctx, hunks[ i ], i ) };
   }
 
-  public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
+  private renderUnified ( data: UnifiedData, ctx: BaseRenderContext ) : UnifiedRender< O > {
+    const hunks = this.renderHunks( ctx, data.hunks );
+    return { out: () => this.options.hunks( { ...ctx, hunks: Array.from( hunks(), render => render() ) } ), hunks };
+  }
+
+  public constructor ( options: RenderOptions< FormatterData, O >, defaultOptions: Required< RenderOptions< FormatterData, O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
 
@@ -102,13 +144,11 @@ export class Base< O > implements Renderer< O > {
   public render ( data: SideBySideData ) : SideBySideRender< O >;
   public render ( data: UnifiedData ) : UnifiedRender< O >;
 
-  public render ( data: InlineData | SideBySideData | UnifiedData ) {
-    const width = this.getWidth( data ), token = data.granularity === 'token';
+  public render ( data: FormatterData ) {
+    const ctx = this.context( data );
 
-    if ( 'lines' in data ) return this.renderInline( data, token, width );
-    if ( 'rows' in data ) return this.renderSideBySide( data, token, width );
-    if ( 'hunks' in data ) return this.renderUnified( data, token, width );
-
-    throw new TypeError( 'Unsupported formatter data' );
+    if ( 'lines' in data ) return this.renderInline( data as InlineData, ctx );
+    if ( 'rows' in data ) return this.renderSideBySide( data as SideBySideData, ctx );
+    return this.renderUnified( data as UnifiedData, ctx );
   }
 }
