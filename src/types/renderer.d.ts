@@ -5,13 +5,12 @@ import type { OperationType } from './operation';
 
 export type RenderType = 'ansi' | 'ascii' | 'html';
 export type CustomRender< O > = new ( options?: RenderOptions< O > ) => Renderer< O >;
-export type RenderFn< O > = () => O;
 export type RenderGenerator< R > = () => Generator< R, void, never >;
-export type Renderable< O, T = {} > = RenderFn< O > & T;
+export type RenderFn< O, T = {} > = () => O & T;
 
-export type TokenRender< O > = Renderable< O >;
+export type TokenRender< O > = RenderFn< O >;
 
-export type LineRender< O > = Renderable< O, {
+export type LineRender< O > = RenderFn< O, {
   tokens?: RenderGenerator< TokenRender< O > >;
 } >;
 
@@ -20,7 +19,7 @@ export type InlineRender< O > = {
   lines: RenderGenerator< LineRender< O > >;
 };
 
-export type SideBySideRowRender< O > = Renderable< O, {
+export type SideBySideRowRender< O > = RenderFn< O, {
   original: LineRender< O > | null;
   modified: LineRender< O > | null;
 } >;
@@ -30,7 +29,7 @@ export type SideBySideRender< O > = {
   rows: RenderGenerator< SideBySideRowRender< O > >;
 };
 
-export type UnifiedHunkRender< O > = Renderable< O, {
+export type UnifiedHunkRender< O > = RenderFn< O, {
   header: RenderFn< O >;
   magnitude: RenderFn< O >;
   lines: RenderGenerator< LineRender< O > >;
@@ -40,6 +39,23 @@ export type UnifiedRender< O > = {
   out: RenderFn< O >;
   hunks: RenderGenerator< UnifiedHunkRender< O > >;
 };
+
+export interface RenderContext< T extends FormatterData > {
+  readonly data: T;
+  readonly lineCount: number;
+  readonly maxLineLength: number;
+  readonly maxLineNumberWidth: number;
+  readonly original: {
+    lineCount: number;
+    maxLineLength: number;
+    maxLineNumberWidth: number;
+  };
+  readonly modified: {
+    lineCount: number;
+    maxLineLength: number;
+    maxLineNumberWidth: number;
+  };
+}
 
 export interface RenderOptions< O > {
   token?: ( value: string, type: OperationType ) => O;
