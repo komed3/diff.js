@@ -11,7 +11,6 @@ export type RenderFn< O, T = {} > = ( () => O ) & T;
 export type Render< O, T > = { out: RenderFn< O > } & T;
 export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
-
 export interface RenderContext {
   readonly data: RenderSource;
   readonly maxLineLength: number;
@@ -43,7 +42,6 @@ export interface RenderHunkContext extends RenderContext {
   readonly hunkIndex: number;
 }
 
-
 export interface RenderTemplates< O > {
   token?: RenderTemplate< RenderTokenContext, O >;
   lineNumber?: RenderTemplate< RenderLineContext, O >;
@@ -61,7 +59,6 @@ export interface RenderTemplates< O > {
   hunk?: RenderTemplate< RenderHunkContext, O, { header: O, magnitude: O, lines: O[] } >;
   hunks?: RenderTemplate< RenderContext, O, { hunks: O[] } >;
 }
-
 
 export type TokenRender< O > = RenderFn< O >;
 
@@ -93,7 +90,6 @@ export type UnifiedHunkRender< O > = RenderFn< O, {
 export type UnifiedRender< O > = Render< O, {
   hunks: RenderGenerator< UnifiedHunkRender< O > >;
 } >;
-
 
 export type RenderOutput< O, T extends RenderSource > =
   T extends InlineData ? InlineRender< O >
