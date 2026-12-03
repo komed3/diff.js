@@ -13,7 +13,6 @@ const bases = [ 'original', 'modified', 'combined', 'maximum' ];
 
 export class Magnitude {
   private readonly stats: MetricStats;
-  private readonly operations = { insert: 0, delete: 0, change: 0 };
 
   private value ( { metric = 'changed', base = 'original' }: MagnitudeOptions = {} ) : MagnitudeValue {
     assertOption( Object.hasOwn( this.stats, metric ), 'magnitude metric' );
