@@ -8,6 +8,7 @@ export type RenderType = 'ansi' | 'ascii' | 'html';
 export type CustomRender< O > = new ( options?: RenderOptions< O > ) => Renderer< O >;
 export type RenderGenerator< R > = () => Generator< R, void, never >;
 export type RenderFn< O, T = {} > = () => O & T;
+export type RenderTemplate< C, O > = ( ctx: C ) => O;
 
 export type RenderContext< T extends FormatterData > = T & {
   readonly maxLineLength: number;
@@ -39,7 +40,22 @@ export type RenderHunkContext< T extends FormatterData > = RenderContext< T > & 
   readonly index: number;
 };
 
-export interface RenderOptions< O > {}
+export interface RenderTemplates< T extends FormatterData, O > {
+  token: RenderTemplate< RenderTokenContext< T >, O >;
+  lineNumber: RenderTemplate< RenderLineContext< T >, O >;
+  ending: RenderTemplate< RenderLineContext< T >, O >;
+  line: RenderTemplate< RenderLineContext< T >, O >;
+  lines: RenderTemplate< RenderContext< T >, O >;
+  skip: RenderTemplate< RenderSkipContext< T >, O >;
+
+  row: RenderTemplate< RenderRowContext< T >, O >;
+  rows: RenderTemplate< RenderContext< T >, O >;
+
+  header: RenderTemplate< RenderHunkContext< T >, O >;
+  magnitude: RenderTemplate< RenderHunkContext< T >, O >;
+  hunk: RenderTemplate< RenderHunkContext< T >, O >;
+  hunks: RenderTemplate< RenderContext< T >, O >;
+}
 
 export type RenderOutput< O, T extends FormatterData > =
   T extends InlineData ? InlineRender< O >
