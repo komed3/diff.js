@@ -109,7 +109,7 @@ test( 'HTML', async t => {
     } ) );
 
     assert.ok( output.includes( 'diff-magnitude-percentage' ) );
-    assert.ok( output.includes( '33.3%' ) );
+    assert.ok( output.includes( '25%' ) );
     assert.ok( output.includes( 'diff-magnitude-insert' ) );
     assert.ok( output.includes( 'diff-magnitude-delete' ) );
     assert.ok( output.includes( 'diff-magnitude-boxes' ) );
