@@ -68,6 +68,15 @@ test( 'Engine', async t => {
     ] ), [ [ 1, 3, 1, 0 ], [ 4, 0, 1, 3 ] ] );
   } );
 
+  await t.test( 'keeps token changes separate when the equal gap is too large', () => {
+    const result = engine( { tokenizer: new Character(), processors: [ new Compare(), new Defragment( { maxGap: 0 } ) ] } )
+      .process( { original: 'axby', modified: 'azbw' } );
+
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [
+      'equal', 'delete', 'insert', 'equal', 'delete', 'insert'
+    ] );
+  } );
+
   await t.test( 'uses custom comparators', () => {
     const result = engine( { comparator: COMPARATORS.caseInsensitive() } ).process( { original: 'Hello', modified: 'hello' } );
     assert.equal( result.script[ 0 ].operation.type, 'equal' );
