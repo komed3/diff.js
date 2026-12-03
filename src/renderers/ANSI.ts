@@ -1,4 +1,3 @@
-import type { FormatterData } from '../types/formatter';
 import type { Renderer, RenderOptions } from '../types/renderer';
 import { Base } from './Base';
 
@@ -12,7 +11,7 @@ export class ANSI extends Base< string > implements Renderer< string > {
     return this.escape( this.signed( value ), value === null ? '90' : value > 0 ? '32' : value < 0 ? '31' : '90' );
   }
 
-  public constructor ( options: RenderOptions< FormatterData, string > = {} ) {
+  public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
       token: ( {} ) => '',
       lineNumber: ( {} ) => '',
