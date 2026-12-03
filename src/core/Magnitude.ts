@@ -24,6 +24,10 @@ export class Magnitude {
     };
   }
 
+  private length ( tokens: Token[], start: number, count: number ) : number {
+    return tokens.slice( start, start + count ).reduce( ( sum, { value: { length } } ) => sum + length, 0 );
+  }
+
   public constructor ( hunk: HunkData | null ) {
     const stats = { original: 0, modified: 0, equal: 0, inserted: 0, deleted: 0, changed: 0 };
 
