@@ -6,7 +6,7 @@ import type {
 
 export type RenderType = 'ansi' | 'ascii' | 'html';
 export type RenderGenerator< R > = () => Generator< R, void, never >;
-export type RenderFn< O, T = {} > = () => O & T;
+export type RenderFn< O, T = {} > = ( () => O ) & T;
 export type Render< O, T > = { out: RenderFn< O > } & T;
 export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
@@ -60,6 +60,7 @@ export interface RenderTemplates< T extends FormatterData, O > {
 
 export type RenderOptions< T extends FormatterData, O, C = {} > = RenderTemplates< T, O > & C;
 export type CustomRender< T extends FormatterData, O, C = {} > = new ( options?: RenderOptions< T, O, C > ) => Renderer< O >;
+export type BaseRenderContext = RenderContext< FormatterData >;
 
 export type TokenRender< O > = RenderFn< O >;
 
