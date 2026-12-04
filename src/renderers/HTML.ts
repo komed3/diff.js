@@ -28,8 +28,8 @@ export class HTML extends Base< string > implements Renderer< string > {
         this.block( granularity === 'token' ? tokens : tokens.map( v => this.escape( v ) ), [ 'context' ] ) }${
         ending }`, [ 'line', `line-${ side }`, `line-${ lt }` ] ),
       skip: ctx => ctx.type === 'sideBySide'
-        ? this.tag( 'tr', this.tag( 'td', this.skip( ctx, '' ), [], ' colspan="2"' ), [ 'line', 'row', 'skip' ] )
-        : this.tag( 'div', this.skip( ctx, '' ), [ 'row', 'skip' ] ),
+        ? this.tag( 'tr', this.tag( 'td', this.skip( ctx, '' ), [], ' colspan="2"' ), [ 'skip' ] )
+        : this.tag( 'div', this.skip( ctx, '' ), [ 'skip' ] ),
 
       lines: ( { lines } ) => this.block( lines, [ 'inline' ] ),
 
