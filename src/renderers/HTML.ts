@@ -7,8 +7,8 @@ export class HTML extends Base< string > implements Renderer< string > {
     return value.replace( /[&<>"']/g, c => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } )[ c ]! );
   }
 
-  private tag ( tag: string, content: string, classes: string[] = [] ) : string {
-    return `<${ tag } class="${ classes.map( c => 'diff-' + c ).join( ' ' ) }">${ content }</${ tag }>`;
+  private tag ( tag: string, content: string, classes: string[] = [], props = '' ) : string {
+    return `<${ tag }${props} class="${ classes.map( c => 'diff-' + c ).join( ' ' ) }">${ content }</${ tag }>`;
   }
 
   private block ( elements: string[], classes: string[] = [], tag: string = 'div' ) {
@@ -26,15 +26,15 @@ export class HTML extends Base< string > implements Renderer< string > {
       line: ( { side, line: { type: lt }, number, tokens, ending } ) => this.tag( 'div', `${ number }${
         this.tag( 'span', lt === 'insert' ? '+' : lt === 'delete' ? '-' : '', [ 'line-indicator', `line-indicator-${ lt }` ] )
       }${ this.block( tokens, [ 'context' ] ) }${ ending }`, [ 'line', `line-${ side }`, `line-${ lt }` ] ),
-      skip: ( { skip: { original: o, modified: m } } ) => this.tag( 'div', o || m ? `… ${ [
-        o && `O${ o.start }:${ o.start + o.length }`, m && `M${ m.start }:${ m.start + m.length }`
-      ].filter( Boolean ).join( ' / ' ) } …` : '…', [ 'line', 'row', 'skip' ] ),
+      skip: ( ctx ) => ctx.type === 'sideBySide'
+        ? this.tag( 'tr', this.tag( 'td', this.skip( ctx, '' ), [], ' colspan="2"' ), [ 'line', 'row', 'skip' ] )
+        : this.tag( 'div', this.skip( ctx, '' ), [ 'line', 'row', 'skip' ] ),
 
       lines: ( { lines } ) => this.block( lines, [ 'inline' ] ),
 
       row: ( { original: o, modified: m } ) =>
-        this.tag( 'div', this.tag( 'div', o ?? '', [ 'original' ] ) + this.tag( 'div', m ?? '', [ 'modified' ] ), [ 'row' ] ),
-      rows: ( { rows } ) => this.block( rows, [ 'side-by-side' ] ),
+        this.tag( 'tr', this.tag( 'td', o ?? '', [ 'original' ] ) + this.tag( 'td', m ?? '', [ 'modified' ] ), [ 'row' ] ),
+      rows: ( { rows } ) => this.tag( 'table', this.block( rows, [], 'tbody' ), [ 'side-by-side' ] ),
 
       header: ( { hunk: { header: { original: o, modified: m } } } ) =>
         this.tag( 'div', `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`, [ 'hunk-header' ] ),
