@@ -7,27 +7,24 @@ export class ANSI extends Base< string > implements Renderer< string > {
     return value ? `\x1b[${ code }m${ value }\x1b[0m` : '';
   }
 
-  private metric ( value: number | null ) : string {
-    return this.escape( this.signed( value ), value === null ? '90' : value > 0 ? '32' : value < 0 ? '31' : '90' );
-  }
-
   public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
-      token: ( {} ) => '',
+      token: ( { token: { type, value } } ) =>
+        type === 'insert' ? this.escape( value, '1;42;97' ) : type === 'delete' ? this.escape( value, '1;41;97' ) : value,
       lineNumber: ( {} ) => '',
       ending: ( {} ) => '',
       line: ( {} ) => '',
       skip: ( {} ) => '',
 
-      lines: ( {} ) => '',
+      lines: ( { lines } ) => lines.join( '\n' ),
 
       row: ( {} ) => '',
-      rows: ( {} ) => '',
+      rows: ( { rows } ) => rows.join( '\n' ),
 
       header: ( {} ) => '',
       magnitude: ( {} ) => '',
       hunk: ( {} ) => '',
-      hunks: ( {} ) => ''
+      hunks: ( { hunks } ) => hunks.join( '\n\n' )
     } );
   }
 }
