@@ -55,10 +55,10 @@ test( 'SideBySide', async t => {
 
     assert.deepEqual( rows, [ { original: {
       number: 1, tokens: [ { type: 'equal', value: 'hello ' }, { type: 'delete', value: 'world' } ],
-      ending: { original: '', modified: '' }
+      ending: { original: '', modified: '' }, type: 'delete'
     }, modified: {
       number: 1, tokens: [ { type: 'equal', value: 'hello ' }, { type: 'insert', value: 'there' } ],
-      ending: { original: '', modified: '' }
+      ending: { original: '', modified: '' }, type: 'insert'
     } } ] );
   } );
 
