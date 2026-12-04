@@ -69,7 +69,8 @@ test( 'Inline', async t => {
     const { lines } = format( 'first\nlast', 'first\nadded\nlast', { context: 0 } );
 
     assert.deepEqual( lines, [ {
-      number: 2, tokens: [ { type: 'insert', value: 'added' } ], ending: { original: null, modified: '\n' }
+      number: 2, tokens: [ { type: 'insert', value: 'added' } ],
+      ending: { original: null, modified: '\n' }, type: 'insert'
     } ] );
   } );
 
@@ -77,7 +78,8 @@ test( 'Inline', async t => {
     const { lines } = format( 'first\nremoved\nlast', 'first\nlast', { context: 0 } );
 
     assert.deepEqual( lines, [ {
-      number: 2, tokens: [ { type: 'delete', value: 'removed' } ], ending: { original: '\n', modified: null }
+      number: 2, tokens: [ { type: 'delete', value: 'removed' } ],
+      ending: { original: '\n', modified: null }, type: 'delete'
     } ] );
   } );
 
