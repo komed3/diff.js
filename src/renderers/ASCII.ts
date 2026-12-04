@@ -5,11 +5,13 @@ import { Base } from './Base';
 export class ASCII extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
-      token: ( { token: { type, value } } ) => type === 'equal' ? value : `${ type === 'insert' ? '+' : '-' }[${ value }]`,
+      token: ( { token: { type, value } } ) =>
+        type === 'equal' ? value : `${ type === 'insert' ? '+' : '-' }[${ value }]`,
       lineNumber: ( {} ) => '',
       ending: ( {} ) => '',
       line: ( {} ) => '',
-      skip: () => '…',
+      skip: ( { skip: { original: o, modified: m } } ) =>
+        o ? `L${ o.start }…${ o.start + o.length }` : m ? `L${ m.start }…${ m.start + m.length }` : '…',
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
@@ -19,7 +21,8 @@ export class ASCII extends Base< string > implements Renderer< string > {
       header: ( { hunk: { header: { original, modified } } } ) =>
         `@@ -${ original.start },${ original.length } +${ modified.start },${ modified.length } @@`,
       magnitude: ( {} ) => '',
-      hunk: ( {} ) => '',
+      hunk: ( { header, magnitude, lines } ) =>
+        `${ header }${ magnitude.length ? `   ${ magnitude }` : '' }\n\n${ lines.join( '\n' ) }\n`,
       hunks: ( { hunks } ) => hunks.join( '\n\n' )
     } );
   }
