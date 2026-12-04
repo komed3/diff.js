@@ -23,10 +23,12 @@ export class HTML extends Base< string > implements Renderer< string > {
         this.tag( 'span', String( number ), [ 'number', `number-${ side }` ] ),
       ending: ( { line: { ending: { original: o, modified: m } } } ) => o === null || m === null || o === m ? '' :
         this.tag( 'span', `${ this.endingLabel( o ) } &rarr; ${ this.endingLabel( m ) }`, [ 'ending' ] ),
-      line: ( {} ) => '',
+      line: ( { side, line: { type: lt }, number, tokens, ending } ) => this.tag( 'div', `${ number }${
+        this.tag( 'span', lt === 'insert' ? '+' : lt === 'delete' ? '-' : '', [ 'line-indicator', `line-indicator-${ lt }` ] )
+      }${ this.block( tokens, [ 'context' ] ) }${ ending }`, [ 'line', `line-${ side }`, `line-${ lt }` ] ),
       skip: ( { skip: { original: o, modified: m } } ) => this.tag( 'div', o || m ? `… ${ [
         o && `O${ o.start }:${ o.start + o.length }`, m && `M${ m.start }:${ m.start + m.length }`
-      ].filter( Boolean ).join( ' / ' ) } …` : '…', [ 'row', 'skip' ] ),
+      ].filter( Boolean ).join( ' / ' ) } …` : '…', [ 'line', 'row', 'skip' ] ),
 
       lines: ( { lines } ) => this.block( lines, [ 'inline' ] ),
 
