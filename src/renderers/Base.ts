@@ -117,6 +117,11 @@ export class Base< O > implements Renderer< O > {
     };
   }
 
+  private renderUnified ( ctx: RenderContext< UnifiedData > ) : UnifiedRender< O > {
+    const hunks = this.renderHunks( ctx );
+    return { out: () => this.options.hunks( { ...ctx, hunks: Array.from( hunks(), render => render() ) } ), hunks };
+  }
+
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
