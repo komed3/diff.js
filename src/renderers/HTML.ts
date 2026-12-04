@@ -24,9 +24,9 @@ export class HTML extends Base< string > implements Renderer< string > {
       ending: ( { line: { ending: { original: o, modified: m } } } ) => o === null || m === null || o === m ? '' :
         this.tag( 'span', `${ this.endingLabel( o ) } &rarr; ${ this.endingLabel( m ) }`, [ 'ending' ] ),
       line: ( {} ) => '',
-      skip: ( { skip: { original: o, modified: m } } ) => this.tag( 'div', o || m ? `\n… ${ [
+      skip: ( { skip: { original: o, modified: m } } ) => this.tag( 'div', o || m ? `… ${ [
         o && `O${ o.start }:${ o.start + o.length }`, m && `M${ m.start }:${ m.start + m.length }`
-      ].filter( Boolean ).join( ' / ' ) } …\n` : '\n…\n', [ 'row', 'skip' ] ),
+      ].filter( Boolean ).join( ' / ' ) } …` : '…', [ 'row', 'skip' ] ),
 
       lines: ( { lines } ) => this.block( lines, [ 'inline' ] ),
 
