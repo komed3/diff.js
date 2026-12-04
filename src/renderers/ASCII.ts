@@ -23,8 +23,8 @@ export class ASCII extends Base< string > implements Renderer< string > {
       header: ( { hunk: { header: { original, modified } } } ) =>
         `@@ -${ original.start },${ original.length } +${ modified.start },${ modified.length } @@`,
       magnitude: ( { hunk: { magnitude: { absolute, relative, percentage, boxes } } } ) => [
-        absolute && this.signed( absolute.value ), relative && this.signed( relative.ratio ),
-        typeof percentage?.percentage === 'number' && `${ percentage.percentage }%`,
+        absolute && this.signed( absolute.value ), relative && this.signed( Number( relative.ratio?.toFixed( 3 ) ) ),
+        typeof percentage?.percentage === 'number' && `${ Number( percentage.percentage.toFixed( 3 ) ) }%`,
         boxes && `${ this.signed( boxes.insert ) } ${ this.signed( boxes.delete * (-1) ) } [${
           boxes.segments.map( ( n, i ) => '+-~ '[ i ].repeat( n ) ).join( '' ) }]`
       ].filter( Boolean ).join( ' ' ),
