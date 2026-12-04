@@ -20,21 +20,23 @@ test( 'Inline', async t => {
 
     assert.deepEqual( result, { granularity: 'line', lines: [ {
       number: 1, tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
-      ending: { original: '', modified: '' }
+      ending: { original: '', modified: '' }, type: 'change'
     } ] } );
   } );
 
   await t.test( 'preserves unchanged lines', () => {
     const { lines } = format( 'first\nold\nlast', 'first\nnew\nlast', { context: 1 } );
 
-    assert.deepEqual( lines, [
-      { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' } },
-      {
-        number: 2, tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
-        ending: { original: '\n', modified: '\n' }
-      },
-      { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' } }
-    ] );
+    assert.deepEqual( lines, [ {
+      number: 1, tokens: [ { type: 'equal', value: 'first' } ],
+      ending: { original: '\n', modified: '\n' }, type: 'equal'
+    }, {
+      number: 2, tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
+      ending: { original: '\n', modified: '\n' }, type: 'change'
+    }, {
+      number: 3, tokens: [ { type: 'equal', value: 'last' } ],
+      ending: { original: '', modified: '' }, type: 'equal'
+    } ] );
   } );
 
   await t.test( 'preserves unchanged input with all context', () => {
