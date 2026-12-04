@@ -17,10 +17,10 @@ const create = ( original, modified, maxGap = 1 ) => new Engine( {
 
 test( 'Defragment', async t => {
   await t.test( 'merges changes across short equal gaps', () => {
-    const result = create( 'axby', 'azbw' );
+    const { script } = create( 'axby', 'azbw' );
 
-    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert' ] );
-    assert.deepEqual( result.script[ 0 ].edit.operations.slice( 1 ).map( ( { original, modified } ) => [
+    assert.deepEqual( script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert' ] );
+    assert.deepEqual( script[ 0 ].edit.operations.slice( 1 ).map( ( { original, modified } ) => [
       original.start, original.length, modified.start, modified.length
     ] ), [ [ 1, 3, 1, 0 ], [ 4, 0, 1, 3 ] ] );
   } );
@@ -32,9 +32,9 @@ test( 'Defragment', async t => {
   } );
 
   await t.test( 'preserves equal tokens at the end', () => {
-    const result = create( 'axbc', 'azbc' );
+    const { script } = create( 'axbc', 'azbc' );
 
-    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert', 'equal' ] );
-    assert.deepEqual( result.script[ 0 ].edit.operations.at( -1 ).original, { start: 2, length: 2 } );
+    assert.deepEqual( script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert', 'equal' ] );
+    assert.deepEqual( script[ 0 ].edit.operations.at( -1 ).original, { start: 2, length: 2 } );
   } );
 } );
