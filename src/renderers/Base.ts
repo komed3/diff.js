@@ -135,7 +135,6 @@ export class Base< O > implements Renderer< O > {
   public render ( data: RenderSource ) {
     if ( 'lines' in data ) return this.renderInline( this.context( data ) );
     if ( 'rows' in data ) return this.renderSideBySide( this.context( data ) );
-
-    return {} as any;
+    return this.renderUnified( this.context( data ) );
   }
 }
