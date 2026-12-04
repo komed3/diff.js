@@ -19,14 +19,14 @@ test( 'SideBySide', async t => {
     const { rows } = format( 'first\nold\nlast', 'first\nnew\nlast', { context: 'all' } );
 
     assert.deepEqual( rows, [ {
-      original: { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' } },
-      modified: { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' } }
+      original: { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' }, type: 'equal' },
+      modified: { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' }, type: 'equal' }
     }, {
-      original: { number: 2, tokens: [ { type: 'delete', value: 'old' } ], ending: { original: '\n', modified: '\n' } },
-      modified: { number: 2, tokens: [ { type: 'insert', value: 'new' } ], ending: { original: '\n', modified: '\n' } }
+      original: { number: 2, tokens: [ { type: 'delete', value: 'old' } ], ending: { original: '\n', modified: '\n' }, type: 'delete' },
+      modified: { number: 2, tokens: [ { type: 'insert', value: 'new' } ], ending: { original: '\n', modified: '\n' }, type: 'insert' }
     }, {
-      original: { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' } },
-      modified: { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' } }
+      original: { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' }, type: 'equal' },
+      modified: { number: 3, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' }, type: 'equal' }
     } ] );
   } );
 
