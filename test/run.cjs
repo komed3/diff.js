@@ -27,6 +27,8 @@ require( './core/Similarity.test.cjs' );
 
 // --- processors ---
 
+require( './processors/Defragment.test.cjs' );
+
 // --- formatters ---
 
 //require( './formatters/Inline.test.cjs' );
