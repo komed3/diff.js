@@ -55,7 +55,7 @@ export class Base< O > implements Renderer< O > {
     const render = this.renderLine.bind( this );
 
     return function* () { for ( const [ lineIndex, line ] of lines.entries() )
-      yield render( { ...ctx, line, lineIndex } ) };
+      yield render( { ...ctx, line, lineIndex, side: 'inline' } ) };
   }
 
   private renderSkip ( ctx: RenderSkipContext ) : SkipRender< O > {
@@ -66,7 +66,7 @@ export class Base< O > implements Renderer< O > {
     const renderLine = this.renderLine.bind( this ), renderSkip = this.renderSkip.bind( this );
 
     return function* () { for ( const [ lineIndex, line ] of ctx.data.lines.entries() )
-      yield 'number' in line ? renderLine( { ...ctx, line, lineIndex } ) : renderSkip( { ...ctx, skip: line } ) };
+      yield 'number' in line ? renderLine( { ...ctx, line, lineIndex, side: 'inline' } ) : renderSkip( { ...ctx, skip: line } ) };
   }
 
   private renderInline ( ctx: RenderContext< InlineData > ) : InlineRender< O > {
@@ -75,8 +75,9 @@ export class Base< O > implements Renderer< O > {
   }
 
   private renderRow ( ctx: RenderRowContext ) : SideBySideRowRender< O > {
-    const original = ctx.row.original && this.renderLine( { ...ctx, line: ctx.row.original, lineIndex: ctx.rowIndex } );
-    const modified = ctx.row.modified && this.renderLine( { ...ctx, line: ctx.row.modified, lineIndex: ctx.rowIndex } );
+    const { row, rowIndex: lineIndex } = ctx;
+    const original = row.original && this.renderLine( { ...ctx, line: row.original, lineIndex, side: 'original' } );
+    const modified = row.modified && this.renderLine( { ...ctx, line: row.modified, lineIndex, side: 'modified' } );
 
     return Object.assign( () => this.options.row( {
       ...ctx, original: original?.() ?? null, modified: modified?.() ?? null
