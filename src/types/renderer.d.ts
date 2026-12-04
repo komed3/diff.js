@@ -11,8 +11,8 @@ export type RenderFn< O, T = {} > = ( () => O ) & T;
 export type Render< O, T > = { out: RenderFn< O > } & T;
 export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
-export interface RenderContext {
-  readonly data: RenderSource;
+export interface RenderContext< T extends RenderSource = RenderSource > {
+  readonly data: T;
   readonly maxLineLength: number;
   readonly maxLineNumberWidth: number;
   readonly lineCount: number;
@@ -32,12 +32,12 @@ export interface RenderSkipContext extends RenderContext {
   readonly skip: SkipRange;
 }
 
-export interface RenderRowContext extends RenderContext {
+export interface RenderRowContext extends RenderContext< SideBySideData > {
   readonly row: SideBySideRow;
   readonly rowIndex: number;
 }
 
-export interface RenderHunkContext extends RenderContext {
+export interface RenderHunkContext extends RenderContext< UnifiedData > {
   readonly hunk: UnifiedHunk;
   readonly hunkIndex: number;
 }
@@ -49,15 +49,15 @@ export interface RenderTemplates< O > {
   line?: RenderTemplate< RenderLineContext, O, { number: O, tokens: O[], ending: O } >;
   skip?: RenderTemplate< RenderSkipContext, O >;
 
-  lines?: RenderTemplate< RenderContext, O, { lines: O[] } >;
+  lines?: RenderTemplate< RenderContext< InlineData >, O, { lines: O[] } >;
 
   row?: RenderTemplate< RenderRowContext, O, { original: O | null, modified: O | null } >;
-  rows?: RenderTemplate< RenderContext, O, { rows: O[] } >;
+  rows?: RenderTemplate< RenderContext< SideBySideData >, O, { rows: O[] } >;
 
   header?: RenderTemplate< RenderHunkContext, O >;
   magnitude?: RenderTemplate< RenderHunkContext, O >;
   hunk?: RenderTemplate< RenderHunkContext, O, { header: O, magnitude: O, lines: O[] } >;
-  hunks?: RenderTemplate< RenderContext, O, { hunks: O[] } >;
+  hunks?: RenderTemplate< RenderContext< UnifiedData >, O, { hunks: O[] } >;
 }
 
 export type TokenRender< O > = RenderFn< O >;
