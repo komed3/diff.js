@@ -11,15 +11,15 @@ export class ASCII extends Base< string > implements Renderer< string > {
       line: ( {} ) => '',
       skip: ( {} ) => '',
 
-      lines: ( {} ) => '',
+      lines: ( { lines } ) => lines.join( '\n' ),
 
       row: ( {} ) => '',
-      rows: ( {} ) => '',
+      rows: ( { rows } ) => rows.join( '\n' ),
 
       header: ( {} ) => '',
       magnitude: ( {} ) => '',
       hunk: ( {} ) => '',
-      hunks: ( {} ) => ''
+      hunks: ( { hunks } ) => hunks.join( '\n\n' )
     } );
   }
 }
