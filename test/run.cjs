@@ -23,7 +23,7 @@ require( './core/Hunk.test.cjs' );
 require( './core/LineParser.test.cjs' );
 //require( './core/Magnitude.test.cjs' );
 //require( './core/Output.test.cjs' );
-//require( './core/Similarity.test.cjs' );
+require( './core/Similarity.test.cjs' );
 
 // --- formatters ---
 
