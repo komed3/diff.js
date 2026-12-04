@@ -26,7 +26,7 @@ export class HTML extends Base< string > implements Renderer< string > {
       line: ( { side, line: { type: lt }, number, tokens, ending } ) => this.tag( 'div', `${ number }${
         this.tag( 'span', lt === 'insert' ? '+' : lt === 'delete' ? '-' : '', [ 'line-indicator', `line-indicator-${ lt }` ] )
       }${ this.block( tokens, [ 'context' ] ) }${ ending }`, [ 'line', `line-${ side }`, `line-${ lt }` ] ),
-      skip: ( ctx ) => ctx.type === 'sideBySide'
+      skip: ctx => ctx.type === 'sideBySide'
         ? this.tag( 'tr', this.tag( 'td', this.skip( ctx, '' ), [], ' colspan="2"' ), [ 'line', 'row', 'skip' ] )
         : this.tag( 'div', this.skip( ctx, '' ), [ 'line', 'row', 'skip' ] ),
 
