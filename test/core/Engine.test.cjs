@@ -141,4 +141,15 @@ test( 'Engine', async t => {
 
     assert.equal( result.script.filter( ( { operation: { type } } ) => type === 'change' ).length, 3 );
   } );
+
+  await t.test( 'runs processors in order and passes results along', () => {
+    const calls = [], result = engine( { processors: [
+      { process ( result ) { calls.push( 'first' ); return { ...result, original: 'first' } } },
+      { process ( result ) { calls.push( result.original ); return { ...result, modified: result.original } } }
+    ] } ).process( { original: 'old', modified: 'new' } );
+
+    assert.deepEqual( calls, [ 'first', 'first' ] );
+    assert.equal( result.original, 'first' );
+    assert.equal( result.modified, 'first' );
+  } );
 } );
