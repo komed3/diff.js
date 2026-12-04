@@ -81,6 +81,15 @@ export class Base< O > implements Renderer< O > {
     return ( ! row.original || 'number' in row.original ) && ( ! row.modified || 'number' in row.modified );
   }
 
+  private renderRows ( ctx: RenderContext< SideBySideData > ) : RenderGenerator< SideBySideRowRender< O > | SkipRender< O > > {
+    const renderRow = this.renderRow.bind( this ), renderSkip = this.renderSkip.bind( this ), isRow = this.isRow.bind( this );
+
+    return function* () { for ( let i = 0; i < ctx.data.rows.length; i++ ) {
+      const row = ctx.data.rows[ i ];
+      yield isRow( row ) ? renderRow( { ...ctx, row, rowIndex: i } ) : renderSkip( { ...ctx, skip: row } );
+    } };
+  }
+
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
