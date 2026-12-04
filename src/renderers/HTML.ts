@@ -17,7 +17,8 @@ export class HTML extends Base< string > implements Renderer< string > {
 
   public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
-      token: ( {} ) => '',
+      token: ( { token: { type, value } } ) =>
+        this.tag( type === 'insert' ? 'ins' : type === 'delete' ? 'del' : 'span', this.escape( value ), [ type ] ),
       lineNumber: ( {} ) => '',
       ending: ( {} ) => '',
       line: ( {} ) => '',
