@@ -24,11 +24,20 @@ const create = ( original, modified, tokenComparator ) => new Engine( {
 
 test( 'Normalize', async t => {
   await t.test( 'normalizes common prefixes and suffixes', () => {
-    const result = create( 'hello!end', 'hello?end' );
+    const { script } = create( 'hello!end', 'hello?end' );
 
-    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert', 'equal' ] );
-    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { original, modified } ) => [
+    assert.deepEqual( script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert', 'equal' ] );
+    assert.deepEqual( script[ 0 ].edit.operations.map( ( { original, modified } ) => [
       original.start, original.length, modified.start, modified.length
     ] ), [ [ 0, 5, 0, 5 ], [ 5, 1, 5, 0 ], [ 5, 0, 5, 1 ], [ 6, 3, 6, 3 ] ] );
+  } );
+
+  await t.test( 'uses the configured token comparator', () => {
+    const { script } = create( 'Hello!', 'hello?', COMPARATORS.caseInsensitive() );
+
+    assert.deepEqual( script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert' ] );
+    assert.deepEqual( script[ 0 ].edit.operations.map( ( { original, modified } ) => [
+      original.start, original.length, modified.start, modified.length
+    ] ), [ [ 0, 5, 0, 5 ], [ 5, 1, 5, 0 ], [ 5, 0, 5, 1 ] ] );
   } );
 } );
