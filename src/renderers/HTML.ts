@@ -26,15 +26,15 @@ export class HTML extends Base< string > implements Renderer< string > {
       line: ( {} ) => '',
       skip: ( {} ) => '',
 
-      lines: ( {} ) => '',
+      lines: ( { lines } ) => this.block( lines, [ 'inline' ] ),
 
       row: ( {} ) => '',
-      rows: ( {} ) => '',
+      rows: ( { rows } ) => this.block( rows, [ 'side-by-side' ] ),
 
       header: ( {} ) => '',
       magnitude: ( {} ) => '',
       hunk: ( {} ) => '',
-      hunks: ( {} ) => ''
+      hunks: ( { hunks } ) => this.block( hunks, [ 'unified' ] )
     } );
   }
 }
