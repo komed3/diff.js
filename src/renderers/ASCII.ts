@@ -9,14 +9,15 @@ export class ASCII extends Base< string > implements Renderer< string > {
       lineNumber: ( {} ) => '',
       ending: ( {} ) => '',
       line: ( {} ) => '',
-      skip: ( {} ) => '',
+      skip: () => '…',
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
       row: ( {} ) => '',
       rows: ( { rows } ) => rows.join( '\n' ),
 
-      header: ( {} ) => '',
+      header: ( { hunk: { header: { original, modified } } } ) =>
+        `@@ -${ original.start },${ original.length } +${ modified.start },${ modified.length } @@`,
       magnitude: ( {} ) => '',
       hunk: ( {} ) => '',
       hunks: ( { hunks } ) => hunks.join( '\n\n' )
