@@ -152,4 +152,9 @@ test( 'Engine', async t => {
     assert.equal( result.original, 'first' );
     assert.equal( result.modified, 'first' );
   } );
+
+  await t.test( 'allows an empty processor pipeline', () => {
+    const result = engine( { processors: [] } ).process( { original: 'old', modified: 'new' } );
+    assert.deepEqual( result, { original: 'old', modified: 'new', script: [] } );
+  } );
 } );
