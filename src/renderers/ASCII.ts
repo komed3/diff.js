@@ -5,7 +5,8 @@ import { Base } from './Base';
 export class ASCII extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
-      token: ( { token: { type, value: v } } ) => type === 'equal' ? v : `${ type === 'insert' ? '+' : '-' }[${ v }]`,
+      token: ( { token: { type, value } } ) =>
+        type === 'equal' ? value : `${ type === 'insert' ? '+' : '-' }[${ value }]`,
       lineNumber: ( { line: { number }, maxLineNumberWidth } ) => String( number ).padStart( maxLineNumberWidth ),
       ending: ( { line: { ending: { original: o, modified: m } } } ) =>
         o === null || m === null || o === m ? '' : `[${ this.endingLabel( o ) } → ${ this.endingLabel( m ) }]`,
@@ -13,8 +14,9 @@ export class ASCII extends Base< string > implements Renderer< string > {
         `${ type === 'inline' ? number : `${ side === 'original' || type === 'unified' && lt !== 'insert'
           ? `${ number } ${ ' '.repeat( maxLineNumberWidth ) }` : `${ ' '.repeat( maxLineNumberWidth ) } ${ number }`
         } ${ lt === 'insert' ? '+' : lt === 'delete' ? '-' : ' ' }` } ${ tokens.join( '' ) } ${ ending }`,
-      skip: ( { skip: { original: o, modified: m } } ) =>
-        `\n${ o ? `… L${ o.start }-${ o.start + o.length } …` : m ? `… L${ m.start }-${ m.start + m.length } …` : '…' }\n`,
+      skip: ( { skip: { original: o, modified: m } } ) => o || m ? `\n… ${ [
+        o && `O${ o.start }-${ o.start + o.length }`, m && `M${ m.start }-${ m.start + m.length }`
+      ].filter( Boolean ).join( ' / ' ) } …\n` : '\n…\n',
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
