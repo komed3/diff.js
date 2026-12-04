@@ -1,8 +1,9 @@
 import type { InlineData, InlineLine, SideBySideData, SideBySideRow, SkipRange, UnifiedData } from '../types/formatter';
 import type {
-  InlineRender, LineRender, RenderContext, Renderer, RenderGenerator, RenderHunkContext, RenderLineContext,
-  RenderOptions, RenderOutput, RenderRowContext, RenderSkipContext, RenderSource, RenderTokenContext,
-  SideBySideRender, SideBySideRowRender, SkipRender, TokenRender, UnifiedHunkRender, UnifiedRender
+  InlineRender, LineRender, RenderContext, RenderContextType, Renderer, RenderGenerator,
+  RenderHunkContext, RenderLineContext, RenderOptions, RenderOutput, RenderRowContext,
+  RenderSkipContext, RenderSource, RenderTokenContext, SideBySideRender, SideBySideRowRender,
+  SkipRender, TokenRender, UnifiedHunkRender, UnifiedRender
 } from '../types/renderer';
 
 
@@ -17,16 +18,16 @@ export class Base< O > implements Renderer< O > {
     return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
   }
 
-  private context < T extends RenderSource > ( data: T ) : RenderContext< T > {
+  private context < T extends RenderSource > ( data: T, type: RenderContextType< T > ) : RenderContext< T > {
     const lines = 'lines' in data ? data.lines.filter( ( line ): line is InlineLine => 'number' in line )
       : 'rows' in data ? data.rows.flatMap( ( { original, modified } ) => [ original, modified ]
         .filter( ( line ): line is InlineLine => !! line && 'number' in line ) )
       : data.hunks.flatMap( ( { lines } ) => lines );
 
-    return { data,
+    return {
+      data, type, lineCount: lines.length,
       maxLineLength: Math.max( 0, ...lines.map( ( { tokens } ) => tokens.reduce( ( n, { value } ) => n + value.length, 0 ) ) ),
-      maxLineNumberWidth: String( Math.max( 0, ...lines.map( ( { number } ) => number ) ) ).length,
-      lineCount: lines.length
+      maxLineNumberWidth: String( Math.max( 0, ...lines.map( ( { number } ) => number ) ) ).length
     };
   }
 
@@ -130,8 +131,8 @@ export class Base< O > implements Renderer< O > {
   public render ( data: UnifiedData ) : UnifiedRender< O >;
 
   public render ( data: RenderSource ) {
-    if ( 'lines' in data ) return this.renderInline( this.context( data ) );
-    if ( 'rows' in data ) return this.renderSideBySide( this.context( data ) );
-    return this.renderUnified( this.context( data ) );
+    if ( 'lines' in data ) return this.renderInline( this.context( data, 'inline' ) );
+    if ( 'rows' in data ) return this.renderSideBySide( this.context( data, 'sideBySide' ) );
+    return this.renderUnified( this.context( data, 'unified' ) );
   }
 }
