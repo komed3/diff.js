@@ -11,8 +11,15 @@ export type RenderFn< O, T = {} > = ( () => O ) & T;
 export type Render< O, T > = { out: RenderFn< O > } & T;
 export type RenderTemplate< C, O, T = {} > = ( ctx: C & T ) => O;
 
+export type RenderContextType< T extends RenderSource > =
+  T extends InlineData ? 'inline'
+    : T extends SideBySideData ? 'sideBySide'
+      : T extends UnifiedData ? 'unified'
+        : never;
+
 export interface RenderContext< T extends RenderSource = RenderSource > {
   readonly data: T;
+  readonly type: RenderContextType< T >;
   readonly maxLineLength: number;
   readonly maxLineNumberWidth: number;
   readonly lineCount: number;
