@@ -13,7 +13,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
         o === null || m === null || o === m ? '' : `[${ this.endingLabel( o ) } → ${ this.endingLabel( m ) }]`,
       line: ( {} ) => '',
       skip: ( { skip: { original: o, modified: m } } ) =>
-        o ? `L${ o.start }…${ o.start + o.length }` : m ? `L${ m.start }…${ m.start + m.length }` : '…',
+        o ? `… L${ o.start }-${ o.start + o.length } …` : m ? `… L${ m.start }-${ m.start + m.length } …` : '…',
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
