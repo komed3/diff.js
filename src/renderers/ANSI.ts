@@ -9,8 +9,8 @@ export class ANSI extends Base< string > implements Renderer< string > {
 
   public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
-      token: ( { token: { type, value } } ) =>
-        type === 'insert' ? this.escape( value, '1;42;97' ) : type === 'delete' ? this.escape( value, '1;41;97' ) : value,
+      token: ( { token: { type, value: v } } ) =>
+        type === 'insert' ? this.escape( v, '1;42;97' ) : type === 'delete' ? this.escape( v, '1;41;97' ) : v,
       lineNumber: ( {} ) => '',
       ending: ( {} ) => '',
       line: ( {} ) => '',
@@ -21,9 +21,11 @@ export class ANSI extends Base< string > implements Renderer< string > {
       row: ( {} ) => '',
       rows: ( { rows } ) => rows.join( '\n' ),
 
-      header: ( {} ) => '',
+      header: ( { hunk: { header: { original: o, modified: m } } } ) =>
+        this.escape( `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`, '1;36' ),
       magnitude: ( {} ) => '',
-      hunk: ( {} ) => '',
+      hunk: ( { header, magnitude, lines } ) =>
+        `${ header }${ magnitude.length ? `   ${ magnitude }` : '' }\n\n${ lines.join( '\n' ) }\n`,
       hunks: ( { hunks } ) => hunks.join( '\n\n' )
     } );
   }
