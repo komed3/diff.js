@@ -18,7 +18,9 @@ export class ANSI extends Base< string > implements Renderer< string > {
       lineNumber: ( { line: { number }, maxLineNumberWidth } ) => String( number ).padStart( maxLineNumberWidth ),
       ending: ( {} ) => '',
       line: ( {} ) => '',
-      skip: ( {} ) => '',
+      skip: ( { skip: { original: o, modified: m } } ) => this.escape( o || m ? `\n… ${ [
+        o && `O${ o.start }-${ o.start + o.length }`, m && `M${ m.start }-${ m.start + m.length }`
+      ].filter( Boolean ).join( ' / ' ) } …\n` : '\n…\n', '2' ),
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
