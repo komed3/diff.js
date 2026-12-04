@@ -1,8 +1,8 @@
 import type { InlineData, InlineLine, SideBySideData, SideBySideRow, SkipRange, UnifiedData } from '../types/formatter';
 import type {
-  InlineRender, LineRender, RenderContext, Renderer, RenderGenerator, RenderLineContext,
+  InlineRender, LineRender, RenderContext, Renderer, RenderGenerator, RenderHunkContext, RenderLineContext,
   RenderOptions, RenderOutput, RenderRowContext, RenderSkipContext, RenderSource, RenderTokenContext,
-  SideBySideRender, SideBySideRowRender, SkipRender, TokenRender, UnifiedRender
+  SideBySideRender, SideBySideRowRender, SkipRender, TokenRender, UnifiedHunkRender, UnifiedRender
 } from '../types/renderer';
 
 
@@ -98,6 +98,15 @@ export class Base< O > implements Renderer< O > {
   private renderSideBySide ( ctx: RenderContext< SideBySideData > ) : SideBySideRender< O > {
     const rows = this.renderRows( ctx );
     return { out: () => this.options.rows( { ...ctx, rows: Array.from( rows(), render => render() ) } ), rows };
+  }
+
+  private renderHunk ( ctx: RenderHunkContext ) : UnifiedHunkRender< O > {
+    const header = () => this.options.header( ctx ), magnitude = () => this.options.magnitude( ctx );
+    const lines = this.renderLines( ctx, ctx.hunk.lines );
+
+    return Object.assign( () => this.options.hunk( {
+      ...ctx, header: header(), magnitude: magnitude(), lines: Array.from( lines(), render => render() )
+    } ), { header, magnitude, lines } );
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
