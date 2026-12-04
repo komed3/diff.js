@@ -90,6 +90,11 @@ export class Base< O > implements Renderer< O > {
     } };
   }
 
+  private renderSideBySide ( ctx: RenderContext< SideBySideData > ) : SideBySideRender< O > {
+    const rows = this.renderRows( ctx );
+    return { out: () => this.options.rows( { ...ctx, rows: Array.from( rows(), render => render() ) } ), rows };
+  }
+
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
     this.options = { ...defaultOptions, ...options };
   }
@@ -102,6 +107,7 @@ export class Base< O > implements Renderer< O > {
 
   public render ( data: RenderSource ) {
     if ( 'lines' in data ) return this.renderInline( this.context( data ) );
+    if ( 'rows' in data ) return this.renderSideBySide( this.context( data ) );
 
     return {} as any;
   }
