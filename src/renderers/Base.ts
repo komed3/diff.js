@@ -1,8 +1,8 @@
 import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
 import type {
   InlineRender, LineRender, RenderContext, Renderer, RenderGenerator, RenderLineContext,
-  RenderOptions, RenderOutput, RenderSkipContext, RenderSource, RenderTokenContext,
-  SideBySideRender, SkipRender, TokenRender, UnifiedRender
+  RenderOptions, RenderOutput, RenderRowContext, RenderSkipContext, RenderSource, RenderTokenContext,
+  SideBySideRender, SideBySideRowRender, SkipRender, TokenRender, UnifiedRender
 } from '../types/renderer';
 
 
@@ -66,6 +66,15 @@ export class Base< O > implements Renderer< O > {
   private renderInline ( ctx: RenderContext< InlineData > ) : InlineRender< O > {
     const lines = this.renderInlineLines( ctx );
     return { out: () => this.options.lines( { ...ctx, lines: Array.from( lines(), render => render() ) } ), lines };
+  }
+
+  private renderRow ( ctx: RenderRowContext ) : SideBySideRowRender< O > {
+    const original = ctx.row.original && this.renderLine( { ...ctx, line: ctx.row.original, lineIndex: ctx.rowIndex } );
+    const modified = ctx.row.modified && this.renderLine( { ...ctx, line: ctx.row.modified, lineIndex: ctx.rowIndex } );
+
+    return Object.assign( () => this.options.row( {
+      ...ctx, original: original?.() ?? null, modified: modified?.() ?? null
+    } ), { original, modified } );
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
