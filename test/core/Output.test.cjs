@@ -25,7 +25,7 @@ test( 'Output', async t => {
   } );
 
   await t.test( 'overrides inherited render options per call', () => {
-    const output = new Output( data, { line: ( _, tokens ) => `global:${ tokens.join( '' ) }` } );
+    const output = new Output( data, { line: ( { tokens } ) => `global:${ tokens.join( '' ) }` } );
 
     assert.equal( output.ascii().out(), 'global:oldnew' );
     assert.equal( output.ascii( { line: () => 'local' } ).out(), 'local' );
