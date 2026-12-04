@@ -40,4 +40,4 @@ require( './formatters/Unified.test.cjs' );
 
 require( './renderers/ANSI.test.cjs' );
 require( './renderers/ASCII.test.cjs' );
-//require( './renderers/HTML.test.cjs' );
+require( './renderers/HTML.test.cjs' );
