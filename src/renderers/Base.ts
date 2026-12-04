@@ -1,7 +1,7 @@
 import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
 import type {
-  InlineRender, LineRender, RenderContext, Renderer, RenderGenerator,
-  RenderLineContext, RenderOptions, RenderOutput, RenderSkipContext, RenderSource, RenderTokenContext,
+  InlineRender, LineRender, RenderContext, Renderer, RenderGenerator, RenderLineContext,
+  RenderOptions, RenderOutput, RenderSkipContext, RenderSource, RenderTokenContext,
   SideBySideRender, SkipRender, TokenRender, UnifiedRender
 } from '../types/renderer';
 
