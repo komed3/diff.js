@@ -8,3 +8,15 @@ const { Engine } = require( '../../dist/cjs/core/Engine.js' );
 const { Compare } = require( '../../dist/cjs/processors/Compare.js' );
 const { Normalize } = require( '../../dist/cjs/processors/Normalize.js' );
 const { Character } = require( '../../dist/cjs/tokenizers/Character.js' );
+
+
+const algorithm = new Myers();
+const replace = { diff ( { original, modified } ) { return [
+  { type: 'delete', original: { start: 0, length: original.length }, modified: { start: 0, length: 0 } },
+  { type: 'insert', original: { start: 0, length: 0 }, modified: { start: 0, length: modified.length } }
+] } };
+
+const create = ( original, modified, tokenComparator ) => new Engine( {
+  algorithm, tokenizer: new Character(), tokenAlgorithm: replace, tokenComparator,
+  processors: [ new Compare(), new Normalize() ]
+} ).process( { original, modified } );
