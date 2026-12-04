@@ -34,8 +34,8 @@ test( 'SideBySide', async t => {
     const { rows } = format( 'first\nremoved\nlast', 'first\nadded\nlast', { context: 0 } );
 
     assert.deepEqual( rows, [ {
-      original: { number: 2, tokens: [ { type: 'delete', value: 'removed' } ], ending: { original: '\n', modified: '\n' } },
-      modified: { number: 2, tokens: [ { type: 'insert', value: 'added' } ], ending: { original: '\n', modified: '\n' } }
+      original: { number: 2, tokens: [ { type: 'delete', value: 'removed' } ], ending: { original: '\n', modified: '\n' }, type: 'delete' },
+      modified: { number: 2, tokens: [ { type: 'insert', value: 'added' } ], ending: { original: '\n', modified: '\n' }, type: 'insert' }
     } ] );
   } );
 
