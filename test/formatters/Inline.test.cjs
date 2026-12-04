@@ -88,11 +88,9 @@ test( 'Inline', async t => {
       tokenizer: new Word()
     } );
 
-    assert.deepEqual( lines, [ {
-      number: 1,
-      tokens: [ { type: 'equal', value: 'hello ' }, { type: 'delete', value: 'world' }, { type: 'insert', value: 'there' } ],
-      ending: { original: '', modified: '' }
-    } ] );
+    assert.deepEqual( lines, [ { number: 1, tokens: [
+      { type: 'equal', value: 'hello ' }, { type: 'delete', value: 'world' }, { type: 'insert', value: 'there' }
+    ], ending: { original: '', modified: '' }, type: 'change' } ] );
   } );
 
   await t.test( 'falls back to line granularity without token edits', () => {
