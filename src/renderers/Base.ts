@@ -37,9 +37,8 @@ export class Base< O > implements Renderer< O > {
   private renderTokens ( ctx: RenderLineContext ) : RenderGenerator< TokenRender< O > > {
     const render = this.renderToken.bind( this );
 
-    return function* () {
-      for ( const [ tokenIndex, token ] of ctx.line.tokens.entries() ) yield render( { ...ctx, token, tokenIndex } );
-    };
+    return function* () { for ( const [ tokenIndex, token ] of ctx.line.tokens.entries() )
+      yield render( { ...ctx, token, tokenIndex } ) };
   }
 
   private renderLine ( ctx: RenderLineContext ) : LineRender< O > {
@@ -48,13 +47,14 @@ export class Base< O > implements Renderer< O > {
       : ctx.line.tokens.map( ( { value } ) => value ) as O[];
 
     return Object.assign( () => this.options.line( { ...ctx, number, tokens, ending } ),
-      ctx.data.granularity === 'token' ? { tokens: this.renderTokens( ctx ) } : {}
-    );
+      ctx.data.granularity === 'token' ? { tokens: this.renderTokens( ctx ) } : {} );
   }
 
   private renderLines ( ctx: RenderContext, lines: readonly InlineLine[] ) : RenderGenerator< LineRender< O > > {
     const render = this.renderLine.bind( this );
-    return function* () { for ( const [ lineIndex, line ] of lines.entries() ) yield render( { ...ctx, line, lineIndex } ) };
+
+    return function* () { for ( const [ lineIndex, line ] of lines.entries() )
+      yield render( { ...ctx, line, lineIndex } ) };
   }
 
   private renderSkip ( ctx: RenderSkipContext ) : SkipRender< O > {
@@ -65,8 +65,7 @@ export class Base< O > implements Renderer< O > {
     const renderLine = this.renderLine.bind( this ), renderSkip = this.renderSkip.bind( this );
 
     return function* () { for ( const [ lineIndex, line ] of ctx.data.lines.entries() )
-      yield 'number' in line ? renderLine( { ...ctx, line, lineIndex } ) : renderSkip( { ...ctx, skip: line } );
-    };
+      yield 'number' in line ? renderLine( { ...ctx, line, lineIndex } ) : renderSkip( { ...ctx, skip: line } ) };
   }
 
   private renderInline ( ctx: RenderContext< InlineData > ) : InlineRender< O > {
@@ -91,8 +90,7 @@ export class Base< O > implements Renderer< O > {
     const renderRow = this.renderRow.bind( this ), renderSkip = this.renderSkip.bind( this ), isRow = this.isRow.bind( this );
 
     return function* () { for ( const [ rowIndex, row ] of ctx.data.rows.entries() )
-      yield isRow( row ) ? renderRow( { ...ctx, row, rowIndex } ) : renderSkip( { ...ctx, skip: row } );
-    };
+      yield isRow( row ) ? renderRow( { ...ctx, row, rowIndex } ) : renderSkip( { ...ctx, skip: row } ) };
   }
 
   private renderSideBySide ( ctx: RenderContext< SideBySideData > ) : SideBySideRender< O > {
@@ -112,9 +110,8 @@ export class Base< O > implements Renderer< O > {
   private renderHunks ( ctx: RenderContext< UnifiedData > ) : RenderGenerator< UnifiedHunkRender< O > > {
     const render = this.renderHunk.bind( this );
 
-    return function* () {
-      for ( const [ hunkIndex, hunk ] of ctx.data.hunks.entries() ) yield render( { ...ctx, hunk, hunkIndex } );
-    };
+    return function* () { for ( const [ hunkIndex, hunk ] of ctx.data.hunks.entries() )
+      yield render( { ...ctx, hunk, hunkIndex } ) };
   }
 
   private renderUnified ( ctx: RenderContext< UnifiedData > ) : UnifiedRender< O > {
