@@ -24,9 +24,7 @@ export class ANSI extends Base< string > implements Renderer< string > {
         `${ number } ${ ' '.repeat( maxLineNumberWidth ) }` : `${ ' '.repeat( maxLineNumberWidth ) } ${ number }` } ${
           lt === 'insert' ? this.escape( '+', '32' ) : lt === 'delete' ? this.escape( '-', '31' ) : ' '
         }` } ${ lt === 'equal' ? this.escape( tokens.join( '' ), '2' ) : tokens.join( '' ) } ${ ending }`,
-      skip: ( { skip: { original: o, modified: m } } ) => this.escape( o || m ? `\n… ${ [
-        o && `O${ o.start }:${ o.start + o.length }`, m && `M${ m.start }:${ m.start + m.length }`
-      ].filter( Boolean ).join( ' / ' ) } …\n` : '\n…\n', '2' ),
+      skip: ctx => this.escape( this.skip( ctx ), '2' ),
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
