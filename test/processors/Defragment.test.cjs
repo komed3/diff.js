@@ -13,3 +13,18 @@ const algorithm = new Myers();
 const create = ( original, modified, maxGap = 1 ) => new Engine( {
   algorithm, tokenizer: new Character(), processors: [ new Compare(), new Defragment( { maxGap } ) ]
 } ).process( { original, modified } );
+
+
+test( 'Defragment', async t => {
+  await t.test( 'merges changes across short equal gaps', () => {
+    const result = create( 'axby', 'azbw' );
+
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [
+      'equal', 'delete', 'insert'
+    ] );
+
+    assert.deepEqual( result.script[ 0 ].edit.operations.slice( 1 ).map( ( { original, modified } ) => [
+      original.start, original.length, modified.start, modified.length
+    ] ), [ [ 1, 3, 1, 0 ], [ 4, 0, 1, 3 ] ] );
+  } );
+} );
