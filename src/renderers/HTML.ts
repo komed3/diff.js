@@ -28,8 +28,9 @@ export class HTML extends Base< string > implements Renderer< string > {
 
       lines: ( { lines } ) => this.block( lines, [ 'inline' ] ),
 
-      row: ( {} ) => '',
-      rows: ( { rows } ) => this.block( rows, [ 'side-by-side' ] ),
+      row: ( { original: o, modified: m } ) =>
+        this.tag( 'tr', this.tag( 'td', o ?? '', [ 'original' ] ) + this.tag( 'td', m ?? '', [ 'modified' ] ), [ 'row' ] ),
+      rows: ( { rows } ) => this.tag( 'table', this.block( rows, [], 'tbody' ), [ 'side-by-side' ] ),
 
       header: ( {} ) => '',
       magnitude: ( {} ) => '',
