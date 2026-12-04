@@ -1,4 +1,4 @@
-import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
+import type { InlineData, InlineLine, SideBySideData, SideBySideRow, SkipRange, UnifiedData } from '../types/formatter';
 import type {
   InlineRender, LineRender, RenderContext, Renderer, RenderGenerator, RenderLineContext,
   RenderOptions, RenderOutput, RenderRowContext, RenderSkipContext, RenderSource, RenderTokenContext,
@@ -75,6 +75,10 @@ export class Base< O > implements Renderer< O > {
     return Object.assign( () => this.options.row( {
       ...ctx, original: original?.() ?? null, modified: modified?.() ?? null
     } ), { original, modified } );
+  }
+
+  private isRow ( row: SideBySideRow | SkipRange ) : row is SideBySideRow {
+    return ( ! row.original || 'number' in row.original ) && ( ! row.modified || 'number' in row.modified );
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
