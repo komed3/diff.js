@@ -36,7 +36,16 @@ export class HTML extends Base< string > implements Renderer< string > {
 
       header: ( { hunk: { header: { original: o, modified: m } } } ) =>
         this.tag( 'div', `@@ -${ o.start },${ o.length } +${ m.start },${ m.length } @@`, [ 'hunk-header' ] ),
-      magnitude: ( {} ) => '',
+      magnitude: ( { hunk: { magnitude: { absolute, relative, percentage: p, boxes } } } ) => [
+        absolute && this.tag( 'span', this.signed( absolute.value ), [ 'magnitude-absolute' ] ),
+        relative && this.tag( 'span', this.signed( Number( relative.ratio?.toFixed( 3 ) ) ), [ 'magnitude-relative' ] ),
+        typeof p?.percentage === 'number' && this.tag( 'span', `${ Number( p.percentage.toFixed( 3 ) ) }%`, [ 'magnitude-percentage' ] ),
+        boxes && this.tag( 'span', this.signed( boxes.insert ), [ 'magnitude-insert' ] ) +
+          this.tag( 'span', this.signed( boxes.delete ), [ 'magnitude-delete' ] ) +
+          this.block( boxes.segments.map( ( n, i ) => this.tag( 'span', '', [
+            'magnitude-box', `magnitude-box-${ [ 'insert', 'delete', 'change', 'equal' ][ i ] }`
+          ] ).repeat( n ) ), [ 'magnitude-boxes' ], 'span' )
+      ].filter( Boolean ).join( ' ' ),
       hunk: ( { header, magnitude: mag, lines } ) =>
         this.tag( 'section', `${ header }${ mag ? mag : '' }${ this.block( lines, [ 'hunk-lines' ] ) }`, [ 'hunk' ] ),
       hunks: ( { hunks } ) => this.block( hunks, [ 'unified' ] )
