@@ -45,6 +45,20 @@ test( 'Magnitude', async t => {
     } );
   } );
 
+  await t.test( 'preserves unequal box proportions with minimum segments', () => {
+    const original = [ 'x'.repeat( 100 ), 'a', 'o'.repeat( 100 ), 'footer' ].join( '\n' );
+    const modified = [ 'x'.repeat( 100 ), 'aaaaa', 'z', 'footer' ].join( '\n' );
+    const [ magnitude ] = analyze( original, modified );
+
+    assert.deepEqual( magnitude.boxes(), {
+      value: 2, baseValue: 207, insert: 6, delete: 101, segments: [ 1, 2, 0, 2 ], total: 5
+    } );
+
+    assert.deepEqual( magnitude.boxes( { total: 2 } ), {
+      value: 2, baseValue: 207, insert: 6, delete: 101, segments: [ 1, 1, 0, 0 ], total: 2
+    } );
+  } );
+
   await t.test( 'shows changes separately when requested', () => {
     const [ magnitude ] = analyze( 'old', 'new' );
 
