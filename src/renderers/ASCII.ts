@@ -11,13 +11,15 @@ export class ASCII extends Base< string > implements Renderer< string > {
         String( number ).padStart( maxLineNumberWidth ),
       ending: ( { line: { ending: { original: o, modified: m } } } ) =>
         o === null || m === null || o === m ? '' : `[${ this.endingLabel( o ) } → ${ this.endingLabel( m ) }]`,
-      line: ( {} ) => '',
+      line: ( { type, number, tokens, ending } ) =>
+        `${ type === 'inline' ? number : '' } ${ tokens.join( '' ) } ${ ending }`,
       skip: ( { skip: { original: o, modified: m } } ) =>
-        o ? `… L${ o.start }-${ o.start + o.length } …` : m ? `… L${ m.start }-${ m.start + m.length } …` : '…',
+        o ? `\n… L${ o.start }-${ o.start + o.length } …\n` : m ? `\n… L${ m.start }-${ m.start + m.length } …\n` : '\n…\n',
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
-      row: () => '',
+      row: ( { original: o, modified: m } ) =>
+        [ o, m ].filter( Boolean ).join( '\n' ) + ( o && ! m || ! o && m ? '\n' : '' ),
       rows: ( { rows } ) => rows.join( '\n' ),
 
       header: ( { hunk: { header: { original, modified } } } ) =>
