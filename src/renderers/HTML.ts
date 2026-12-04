@@ -19,8 +19,10 @@ export class HTML extends Base< string > implements Renderer< string > {
     super( options, {
       token: ( { token: { type, value } } ) =>
         this.tag( type === 'insert' ? 'ins' : type === 'delete' ? 'del' : 'span', this.escape( value ), [ type ] ),
-      lineNumber: ( {} ) => '',
-      ending: ( {} ) => '',
+      lineNumber: ( { line: { number }, side } ) =>
+        this.tag( 'span', String( number ), [ 'number', `number-${ side }` ] ),
+      ending: ( { line: { ending: { original: o, modified: m } } } ) => o === null || m === null || o === m ? '' :
+        this.tag( 'span', `${ this.endingLabel( o ) } &rarr; ${ this.endingLabel( m ) }`, [ 'ending' ] ),
       line: ( {} ) => '',
       skip: ( {} ) => '',
 
