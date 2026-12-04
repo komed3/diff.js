@@ -5,10 +5,8 @@ import { Base } from './Base';
 export class ASCII extends Base< string > implements Renderer< string > {
   public constructor ( options: RenderOptions< string > = {} ) {
     super( options, {
-      token: ( { token: { type, value } } ) =>
-        type === 'equal' ? value : `${ type === 'insert' ? '+' : '-' }[${ value }]`,
-      lineNumber: ( { line: { number }, maxLineNumberWidth } ) =>
-        String( number ).padStart( maxLineNumberWidth ),
+      token: ( { token: { type, value: v } } ) => type === 'equal' ? v : `${ type === 'insert' ? '+' : '-' }[${ v }]`,
+      lineNumber: ( { line: { number }, maxLineNumberWidth } ) => String( number ).padStart( maxLineNumberWidth ),
       ending: ( { line: { ending: { original: o, modified: m } } } ) =>
         o === null || m === null || o === m ? '' : `[${ this.endingLabel( o ) } → ${ this.endingLabel( m ) }]`,
       line: ( { type, side, line: { type: lt }, number, tokens, ending, maxLineNumberWidth } ) =>
