@@ -15,7 +15,7 @@ require( './tokenizers/Word.test.cjs' );
 // --- core ---
 
 require( './core/Analyzer.test.cjs' );
-//require( './core/Comparator.test.cjs' );
+require( './core/Comparator.test.cjs' );
 //require( './core/Diff.test.cjs' );
 require( './core/Engine.test.cjs' );
 //require( './core/Heatmap.test.cjs' );
