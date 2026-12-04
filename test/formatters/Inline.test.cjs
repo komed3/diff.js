@@ -105,7 +105,7 @@ test( 'Inline', async t => {
 
     assert.deepEqual( lines, [ {
       number: 1, tokens: [ { type: 'delete', value: 'text' }, { type: 'insert', value: 'text' } ],
-      ending: { original: '\n', modified: '\r\n' }
+      ending: { original: '\n', modified: '\r\n' }, type: 'change'
     } ] );
   } );
 
