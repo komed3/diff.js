@@ -7,7 +7,8 @@ export class ASCII extends Base< string > implements Renderer< string > {
     super( options, {
       token: ( { token: { type, value } } ) =>
         type === 'equal' ? value : `${ type === 'insert' ? '+' : '-' }[${ value }]`,
-      lineNumber: ( {} ) => '',
+      lineNumber: ( { line: { number }, maxLineNumberWidth } ) =>
+        String( number ).padStart( maxLineNumberWidth ),
       ending: ( { line: { ending: { original: o, modified: m } } } ) =>
         o === null || m === null || o === m ? '' : `[${ this.endingLabel( o ) } → ${ this.endingLabel( m ) }]`,
       line: ( {} ) => '',
