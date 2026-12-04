@@ -32,7 +32,7 @@ require( './processors/Normalize.test.cjs' );
 
 // --- formatters ---
 
-//require( './formatters/Inline.test.cjs' );
+require( './formatters/Inline.test.cjs' );
 //require( './formatters/SideBySide.test.cjs' );
 //require( './formatters/Unified.test.cjs' );
 
