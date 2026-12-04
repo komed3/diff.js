@@ -30,4 +30,11 @@ test( 'Defragment', async t => {
       'equal', 'delete', 'insert', 'equal', 'delete', 'insert'
     ] );
   } );
+
+  await t.test( 'preserves equal tokens at the end', () => {
+    const result = create( 'axbc', 'azbc' );
+
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert', 'equal' ] );
+    assert.deepEqual( result.script[ 0 ].edit.operations.at( -1 ).original, { start: 2, length: 2 } );
+  } );
 } );
