@@ -24,4 +24,10 @@ test( 'Defragment', async t => {
       original.start, original.length, modified.start, modified.length
     ] ), [ [ 1, 3, 1, 0 ], [ 4, 0, 1, 3 ] ] );
   } );
+
+  await t.test( 'respects the configured maximum gap', () => {
+    assert.deepEqual( create( 'axby', 'azbw', 0 ).script[ 0 ].edit.operations.map( ( { type } ) => type ), [
+      'equal', 'delete', 'insert', 'equal', 'delete', 'insert'
+    ] );
+  } );
 } );
