@@ -17,7 +17,7 @@ export class Base< O > implements Renderer< O > {
     return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
   }
 
-  private context ( data: RenderSource ) : RenderContext {
+  private context < T extends RenderSource > ( data: T ) : RenderContext< T > {
     const lines = 'lines' in data ? data.lines.filter( ( line ): line is InlineLine => 'number' in line )
       : 'rows' in data ? data.rows.flatMap( ( { original, modified } ) => [ original, modified ]
         .filter( ( line ): line is InlineLine => !! line && 'number' in line ) )
@@ -79,6 +79,8 @@ export class Base< O > implements Renderer< O > {
   public render ( data: UnifiedData ) : UnifiedRender< O >;
 
   public render ( data: RenderSource ) {
+    if ( 'lines' in data ) return this.renderInline( this.context( data ) );
+
     return {} as any;
   }
 }
