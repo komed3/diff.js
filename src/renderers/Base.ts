@@ -18,6 +18,13 @@ export class Base< O > implements Renderer< O > {
     return { '': 'EOF', '\n': 'LF', '\r\n': 'CRLF', '\r': 'CR', '\u2028': 'LS', '\u2029': 'PS' }[ ending ] ?? 'UNK';
   }
 
+  protected skip ( { skip: { original: o, modified: m } }: RenderSkipContext, lb = '\n' ) : string {
+    if ( o == null && m == null ) return `${ lb }…${ lb }`;
+    if ( o && m && o.start === m.start && o.length === m.length ) return `${ lb }… L${ o.start }:${ o.start + o.length } …${ lb }`;
+    return `${ lb }… ${ [ o && `O${ o.start }:${ o.start + o.length }`, m && `M${ m.start }:${ m.start + m.length }` ]
+      .filter( Boolean ).join( ' / ' ) } …${ lb }`;
+  }
+
   private context < T extends RenderSource > ( data: T, type: RenderContextType< T > ) : RenderContext< T > {
     const lines = 'lines' in data ? data.lines.filter( ( line ): line is InlineLine => 'number' in line )
       : 'rows' in data ? data.rows.flatMap( ( { original, modified } ) => [ original, modified ]
