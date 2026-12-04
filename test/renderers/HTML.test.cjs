@@ -14,7 +14,7 @@ test( 'HTML', async t => {
 
     assert.match( output, /<del class="diff-delete">old<\/del>/ );
     assert.match( output, /<ins class="diff-insert">new<\/ins>/ );
-    assert.ok( output.includes( '<div class="diff-content">' ) );
+    assert.ok( output.includes( '<div class="diff-inline">' ) );
   } );
 
   await t.test( 'passes token values without rendering them at line granularity', () => {
@@ -59,10 +59,10 @@ test( 'HTML', async t => {
   await t.test( 'renders side-by-side rows in separate containers', () => {
     const output = render( formatSideBySide( 'old', 'new', { granularity: 'token' } ) );
 
-    assert.ok( output.includes( '<div class="diff-side-by-side">' ) );
-    assert.ok( output.includes( '<div class="diff-row">' ) );
-    assert.ok( output.includes( '<div class="diff-original">' ) );
-    assert.ok( output.includes( '<div class="diff-modified">' ) );
+    assert.ok( output.includes( '<table class="diff-side-by-side">' ) );
+    assert.ok( output.includes( '<tr class="diff-row">' ) );
+    assert.ok( output.includes( '<td class="diff-original">' ) );
+    assert.ok( output.includes( '<td class="diff-modified">' ) );
     assert.ok( output.includes( '<del class="diff-delete">old</del>' ) );
     assert.ok( output.includes( '<ins class="diff-insert">new</ins>' ) );
   } );
@@ -77,8 +77,8 @@ test( 'HTML', async t => {
   await t.test( 'renders empty cells for missing sides', () => {
     const output = render( formatSideBySide( 'first\nlast', 'first\nadded\nlast', { context: 0, granularity: 'token' } ) );
 
-    assert.ok( output.includes( '<div class="diff-original"></div>' ) );
-    assert.ok( output.includes( '<div class="diff-modified">' ) );
+    assert.ok( output.includes( '<td class="diff-original"></td>' ) );
+    assert.ok( output.includes( '<td class="diff-modified">' ) );
     assert.ok( output.includes( '<ins class="diff-insert">added</ins>' ) );
   } );
 
@@ -142,7 +142,7 @@ test( 'HTML', async t => {
 
   await t.test( 'preserves empty lines in changes', () => {
     const output = render( formatSideBySide( 'first\nlast', 'first\n\nlast', { context: 0 } ) );
-    assert.ok( output.includes( '<div class="diff-modified"><div class="diff-line diff-line-modified">' ) );
+    assert.ok( output.includes( '<td class="diff-modified"><div class="diff-line diff-line-modified">' ) );
   } );
 
   await t.test( 'does not include newline characters in the output', () => {
