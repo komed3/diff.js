@@ -142,7 +142,7 @@ test( 'HTML', async t => {
 
   await t.test( 'preserves empty lines in changes', () => {
     const output = render( formatSideBySide( 'first\nlast', 'first\n\nlast', { context: 0 } ) );
-    assert.ok( output.includes( '<td class="diff-modified"><div class="diff-line diff-line-modified">' ) );
+    assert.ok( output.includes( '<td class="diff-modified"><div class="diff-line diff-line-modified diff-line-insert">' ) );
   } );
 
   await t.test( 'does not include newline characters in the output', () => {
