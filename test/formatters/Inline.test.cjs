@@ -42,15 +42,27 @@ test( 'Inline', async t => {
   await t.test( 'preserves unchanged input with all context', () => {
     const { lines } = format( 'first\nlast', 'first\nlast', { context: 'all' } );
 
-    assert.deepEqual( lines, [
-      { number: 1, tokens: [ { type: 'equal', value: 'first' } ], ending: { original: '\n', modified: '\n' } },
-      { number: 2, tokens: [ { type: 'equal', value: 'last' } ], ending: { original: '', modified: '' } }
-    ] );
+    assert.deepEqual( lines, [ {
+      number: 1, tokens: [ { type: 'equal', value: 'first' } ],
+      ending: { original: '\n', modified: '\n' }, type: 'equal'
+    }, {
+      number: 2, tokens: [ { type: 'equal', value: 'last' } ],
+      ending: { original: '', modified: '' }, type: 'equal'
+    } ] );
   } );
 
   await t.test( 'indicates omitted lines through line numbers', () => {
     const { lines } = format( 'old\none\ntwo\nthree\nlast', 'new\none\ntwo\nthree\nend', { context: 0 } );
-    assert.deepEqual( lines.map( ( { number } ) => number ), [ 1, 5 ] );
+
+    assert.deepEqual( lines, [ {
+      number: 1, type: 'change', tokens: [ { type: 'delete', value: 'old' }, { type: 'insert', value: 'new' } ],
+      ending: { original: '\n', modified: '\n' }
+    }, {
+      original: { start: 1, length: 3 }, modified: { start: 1, length: 3 }
+    }, {
+      number: 5, type: 'change', tokens: [ { type: 'delete', value: 'last' }, { type: 'insert', value: 'end' } ],
+      ending: { original: '', modified: '' }
+    } ] );
   } );
 
   await t.test( 'numbers inserted lines on the modified side', () => {
