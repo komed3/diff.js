@@ -1,4 +1,4 @@
-import type { InlineData, InlineLine, SideBySideData, SkipRange, UnifiedData } from '../types/formatter';
+import type { InlineData, InlineLine, SideBySideData, UnifiedData } from '../types/formatter';
 import type {
   InlineRender, LineRender, RenderContext, Renderer, RenderGenerator,
   RenderLineContext, RenderOptions, RenderOutput, RenderSkipContext, RenderSource, RenderTokenContext,
@@ -54,24 +54,17 @@ export class Base< O > implements Renderer< O > {
     return () => this.options.skip( ctx );
   }
 
-  private renderLines ( ctx: RenderContext, lines: readonly InlineLine[] ) : RenderGenerator< LineRender< O > > {
-    const render = this.renderLine.bind( this );
-    return function* () { for ( let i = 0; i < lines.length; i++ ) yield render( { ...ctx, line: lines[ i ], lineIndex: i } ) };
-  }
-
-  private renderInlineLines (
-    ctx: RenderContext, lines: readonly ( InlineLine | SkipRange )[]
-  ) : RenderGenerator< LineRender< O > | SkipRender< O > > {
+  private renderInlineLines ( ctx: RenderContext< InlineData > ) : RenderGenerator< LineRender< O > | SkipRender< O > > {
     const renderLine = this.renderLine.bind( this ), renderSkip = this.renderSkip.bind( this );
 
-    return function* () { for ( let i = 0; i < lines.length; i++ ) {
-      const line = lines[ i ];
+    return function* () { for ( let i = 0; i < ctx.data.lines.length; i++ ) {
+      const line = ctx.data.lines[ i ];
       yield 'number' in line ? renderLine( { ...ctx, line, lineIndex: i } ) : renderSkip( { ...ctx, skip: line } );
     } };
   }
 
-  private renderInline ( ctx: RenderContext ) : InlineRender< O > {
-    const lines = this.renderInlineLines( ctx, ( ctx.data as InlineData ).lines );
+  private renderInline ( ctx: RenderContext< InlineData > ) : InlineRender< O > {
+    const lines = this.renderInlineLines( ctx );
     return { out: () => this.options.lines( { ...ctx, lines: Array.from( lines(), render => render() ) } ), lines };
   }
 
