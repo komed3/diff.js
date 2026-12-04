@@ -1,6 +1,6 @@
 import type {
-  InlineData, InlineLine, InlineToken, SideBySideData, SideBySideRow,
-  SkipRange, UnifiedData, UnifiedHunk
+  FormatSide, InlineData, InlineLine, InlineToken, SideBySideData,
+  SideBySideRow, SkipRange, UnifiedData, UnifiedHunk
 } from './formatter';
 
 
@@ -28,6 +28,7 @@ export interface RenderContext< T extends RenderSource = RenderSource > {
 export interface RenderLineContext extends RenderContext {
   readonly line: InlineLine;
   readonly lineIndex: number;
+  readonly side: FormatSide;
 }
 
 export interface RenderTokenContext extends RenderLineContext {
