@@ -37,8 +37,8 @@ export class Base< O > implements Renderer< O > {
   private renderTokens ( ctx: RenderLineContext ) : RenderGenerator< TokenRender< O > > {
     const render = this.renderToken.bind( this );
 
-    return function* () { for ( const [ tokenIndex, token ] of ctx.line.tokens.entries() )
-      yield render( { ...ctx, token, tokenIndex } );
+    return function* () {
+      for ( const [ tokenIndex, token ] of ctx.line.tokens.entries() ) yield render( { ...ctx, token, tokenIndex } );
     };
   }
 
@@ -107,6 +107,14 @@ export class Base< O > implements Renderer< O > {
     return Object.assign( () => this.options.hunk( {
       ...ctx, header: header(), magnitude: magnitude(), lines: Array.from( lines(), render => render() )
     } ), { header, magnitude, lines } );
+  }
+
+  private renderHunks ( ctx: RenderContext< UnifiedData > ) : RenderGenerator< UnifiedHunkRender< O > > {
+    const render = this.renderHunk.bind( this );
+
+    return function* () {
+      for ( const [ hunkIndex, hunk ] of ctx.data.hunks.entries() ) yield render( { ...ctx, hunk, hunkIndex } );
+    };
   }
 
   public constructor ( options: RenderOptions< O >, defaultOptions: Required< RenderOptions< O > > ) {
