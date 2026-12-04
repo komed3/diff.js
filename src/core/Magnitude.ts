@@ -96,8 +96,16 @@ export class Magnitude {
     const { original, modified, inserted: ins, deleted: del, changed: c } = this.stats;
     const amounts = [ ins + ( change ? 0 : c ), del + ( change ? 0 : c ), change ? c : 0 ];
     const sum = ins + del + ( change ? c : c * 2 );
-    const filled = sum && original + modified ? Math.min( total, Math.ceil( sum / ( original + modified ) * total ) ) : 0;
-    const raw = amounts.map( n => sum ? n / sum * filled : 0 ), seg = raw.map( Math.floor );
+    const minimum = [ Number( amounts[ 0 ] > 0 ), Number( amounts[ 1 ] > 0 ), 0 ];
+
+    const filled = sum && original + modified ? Math.min( total, Math.max(
+      minimum[ 0 ] + minimum[ 1 ] + Number( amounts[ 0 ] !== amounts[ 1 ] && minimum[ 0 ] && minimum[ 1 ] ),
+      Math.ceil( sum / ( original + modified ) * total )
+    ) ) : 0;
+
+    const raw = amounts.map(
+      ( n, i ) => minimum[ i ] + ( sum ? n / sum * ( filled - minimum[ 0 ] - minimum[ 1 ] ) : 0 )
+    ), seg = raw.map( Math.floor );
 
     while ( seg[ 0 ] + seg[ 1 ] + seg[ 2 ] < filled ) {
       const i = raw.reduce( ( best, n, i ) => n - seg[ i ] > raw[ best ] - seg[ best ] ? i : best, 0 );
