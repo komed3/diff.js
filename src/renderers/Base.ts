@@ -52,6 +52,11 @@ export class Base< O > implements Renderer< O > {
     );
   }
 
+  private renderLines ( ctx: RenderContext, lines: readonly InlineLine[] ) : RenderGenerator< LineRender< O > > {
+    const render = this.renderLine.bind( this );
+    return function* () { for ( const [ lineIndex, line ] of lines.entries() ) yield render( { ...ctx, line, lineIndex } ) };
+  }
+
   private renderSkip ( ctx: RenderSkipContext ) : SkipRender< O > {
     return () => this.options.skip( ctx );
   }
