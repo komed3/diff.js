@@ -40,4 +40,8 @@ test( 'Normalize', async t => {
       original.start, original.length, modified.start, modified.length
     ] ), [ [ 0, 5, 0, 5 ], [ 5, 1, 5, 0 ], [ 5, 0, 5, 1 ] ] );
   } );
+
+  await t.test( 'keeps fully different tokens as separate changes', () => {
+    assert.deepEqual( create( 'abc', 'xyz' ).script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'delete', 'insert' ] );
+  } );
 } );
