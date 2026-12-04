@@ -20,3 +20,15 @@ const create = ( original, modified, tokenComparator ) => new Engine( {
   algorithm, tokenizer: new Character(), tokenAlgorithm: replace, tokenComparator,
   processors: [ new Compare(), new Normalize() ]
 } ).process( { original, modified } );
+
+
+test( 'Normalize', async t => {
+  await t.test( 'normalizes common prefixes and suffixes', () => {
+    const result = create( 'hello!end', 'hello?end' );
+
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { type } ) => type ), [ 'equal', 'delete', 'insert', 'equal' ] );
+    assert.deepEqual( result.script[ 0 ].edit.operations.map( ( { original, modified } ) => [
+      original.start, original.length, modified.start, modified.length
+    ] ), [ [ 0, 5, 0, 5 ], [ 5, 1, 5, 0 ], [ 5, 0, 5, 1 ], [ 6, 3, 6, 3 ] ] );
+  } );
+} );
