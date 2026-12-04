@@ -25,6 +25,8 @@ require( './core/Magnitude.test.cjs' );
 //require( './core/Output.test.cjs' );
 require( './core/Similarity.test.cjs' );
 
+// --- processors ---
+
 // --- formatters ---
 
 //require( './formatters/Inline.test.cjs' );
