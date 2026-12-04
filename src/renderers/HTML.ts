@@ -23,12 +23,13 @@ export class HTML extends Base< string > implements Renderer< string > {
         this.tag( 'span', String( number ), [ 'number', `number-${ side }` ] ),
       ending: ( { line: { ending: { original: o, modified: m } } } ) => o === null || m === null || o === m ? '' :
         this.tag( 'span', `${ this.endingLabel( o ) } &rarr; ${ this.endingLabel( m ) }`, [ 'ending' ] ),
-      line: ( { side, line: { type: lt }, number, tokens, ending } ) => this.tag( 'div', `${ number }${
-        this.tag( 'span', lt === 'insert' ? '+' : lt === 'delete' ? '-' : '', [ 'line-indicator', `line-indicator-${ lt }` ] )
-      }${ this.block( tokens, [ 'context' ] ) }${ ending }`, [ 'line', `line-${ side }`, `line-${ lt }` ] ),
+      line: ( { data: { granularity }, side, line: { type: lt }, number, tokens, ending } ) => this.tag( 'div', `${ number }${
+        this.tag( 'span', lt === 'insert' ? '+' : lt === 'delete' ? '-' : '', [ 'line-indicator', `line-indicator-${ lt }` ] ) }${
+        this.block( granularity === 'token' ? tokens : tokens.map( v => this.escape( v ) ), [ 'context' ] ) }${
+        ending }`, [ 'line', `line-${ side }`, `line-${ lt }` ] ),
       skip: ctx => ctx.type === 'sideBySide'
         ? this.tag( 'tr', this.tag( 'td', this.skip( ctx, '' ), [], ' colspan="2"' ), [ 'line', 'row', 'skip' ] )
-        : this.tag( 'div', this.skip( ctx, '' ), [ 'line', 'row', 'skip' ] ),
+        : this.tag( 'div', this.skip( ctx, '' ), [ 'row', 'skip' ] ),
 
       lines: ( { lines } ) => this.block( lines, [ 'inline' ] ),
 
