@@ -15,7 +15,8 @@ export class ASCII extends Base< string > implements Renderer< string > {
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
-      row: ( {} ) => '',
+      row: ( { original: o, modified: m } ) =>
+        [ o, m ].filter( Boolean ).join( '\n' ) + ( o && ! m || ! o && m ? '\n' : '' ),
       rows: ( { rows } ) => rows.join( '\n' ),
 
       header: ( { hunk: { header: { original, modified } } } ) =>
