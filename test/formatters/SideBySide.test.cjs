@@ -66,8 +66,8 @@ test( 'SideBySide', async t => {
     const { rows } = format( 'text\n', 'text\r\n', { context: 0 } );
 
     assert.deepEqual( rows, [ {
-      original: { number: 1, tokens: [ { type: 'delete', value: 'text' } ], ending: { original: '\n', modified: '\r\n' } },
-      modified: { number: 1, tokens: [ { type: 'insert', value: 'text' } ], ending: { original: '\n', modified: '\r\n' } }
+      original: { number: 1, tokens: [ { type: 'delete', value: 'text' } ], ending: { original: '\n', modified: '\r\n' }, type: 'delete' },
+      modified: { number: 1, tokens: [ { type: 'insert', value: 'text' } ], ending: { original: '\n', modified: '\r\n' }, type: 'insert' }
     } ] );
   } );
 } );
