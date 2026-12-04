@@ -16,7 +16,7 @@ export class ASCII extends Base< string > implements Renderer< string > {
           ? `${ number } ${ ' '.repeat( maxLineNumberWidth ) }` : `${ ' '.repeat( maxLineNumberWidth ) } ${ number }`
         } ${ lt === 'insert' ? '+' : lt === 'delete' ? '-' : ' ' }` } ${ tokens.join( '' ) } ${ ending }`,
       skip: ( { skip: { original: o, modified: m } } ) =>
-        o ? `\n… L${ o.start }-${ o.start + o.length } …\n` : m ? `\n… L${ m.start }-${ m.start + m.length } …\n` : '\n…\n',
+        `\n${ o ? `… L${ o.start }-${ o.start + o.length } …` : m ? `… L${ m.start }-${ m.start + m.length } …` : '…' }\n`,
 
       lines: ( { lines } ) => lines.join( '\n' ),
 
