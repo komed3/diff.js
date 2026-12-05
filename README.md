@@ -363,6 +363,22 @@ The built-in processors are available through the `PROZESSORS` collection. Proce
 
 ### Lines
 
+The `LineParser` splits text into `Line` objects:
+
+```ts
+interface Line {
+  readonly value: string;
+  readonly ending: string;
+  readonly offset: number;
+  readonly contentEnd: number;
+  readonly end: number;
+}
+```
+
+The parser recognizes the following line-ending sequences: `LF`, `CRLF`, `CR`, Unicode line separator (`LS`) and paragraph separator (`PS`). A final line without a line ending is retained.
+
+The offsets refer to positions in the original input string. `offset` marks the beginning of the line, `contentEnd` marks the end of its content, and `end` marks the end of the line including its line ending.
+
 
 ## Hunks & Magnitude
 
