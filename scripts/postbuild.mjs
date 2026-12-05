@@ -19,4 +19,8 @@ const preamble = `/*!\n * ${ name } v${ version }\n * ${ copyright }\n * Build: 
 const bundle = await readFile( 'dist/bundle.js', 'utf8' );
 const minified = bundle.replace( /(?:\r\n|\r|\n)+$/, '' );
 const escaped = minified.replace( /\r\n|\r|\n/g, e => JSON.stringify( e ).slice( 1, -1 ) );
-await writeFile( 'dist/bundle.js', preamble + escaped + '\n' );
+
+const renamed = escaped.replace( 'var diffJs=(()=>{', 'var _diffJs=(()=>{' );
+if ( renamed === escaped ) throw new Error( 'Bundle entry point not found.' );
+
+await writeFile( 'dist/bundle.js', preamble + renamed + 'var diffJs=_diffJs.default;\n' );
