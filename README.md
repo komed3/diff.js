@@ -73,3 +73,16 @@ The browser bundle exposes the default export as `diffJs`, including individual 
   console.log( output.ansi().out() );
 </script>
 ```
+
+
+## Core Concepts
+
+The library separates text comparison into four stages:
+
+1. **Engine:** Compares two texts and produces a structured `Result` containing the edit script.
+2. **Analysis:** Evaluates the edit script to calculate statistics, similarity, heatmaps and change blocks.
+3. **Formatting:** Converts the result into inline, side-by-side or unified data.
+4. **Rendering:** Converts formatted data into strings or other output representations.
+
+The edit script forms the common foundation for all subsequent operations. Comparison remains independent of formatting and rendering, allowing a single result to be reused for different output formats and analyses.
+
