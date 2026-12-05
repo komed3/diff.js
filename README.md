@@ -320,7 +320,7 @@ The built-in processors are:
 
 The built-in processors are available through the `PROZESSORS` collection. Processor instances and constructors can also be supplied through `EngineOptions.processors`.
 
-### Edit Script
+### Line & Edit Script
 
 Each `LineScript` entry represents an operation between the original and modified text. It contains the corresponding `Line` objects, an operation and, when tokenization is enabled for a changed line, an optional token-level `EditScript`. A missing line is represented by `null`.
 
