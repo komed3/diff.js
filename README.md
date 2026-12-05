@@ -142,6 +142,60 @@ The engine supplies the configured comparator to the algorithm through `Sequence
 
 ## Comparators
 
+Comparators define how two elements are evaluated for equality. They implement the `Comparator` interface and operate on `Comparable` values:
+
+```ts
+interface Comparable< C = string > {
+  value: C;
+}
+
+interface Comparator< C extends Comparable > {
+  equals: ( o: C, m: C ) => boolean;
+  key?: ( value: C ) => unknown;
+}
+```
+
+`equals` compares two elements and returns a boolean. The optional `key` function provides a lookup key for algorithms that support key-based matching.
+
+The exported `COMPARATORS` collection provides the following built-in comparator factories:
+
+| Comparator | Behavior |
+|---|---|
+| `exact` | Compares values without normalization. |
+| `whitespace` | Removes all whitespace before comparison. |
+| `collapsedWhitespace` | Trims leading and trailing whitespace and replaces consecutive whitespace with a single space. |
+| `trimmed` | Removes leading and trailing whitespace. |
+| `caseInsensitive` | Converts values to lowercase before comparison. |
+| `unicode` | Normalizes values to NFC before comparison. |
+
+Comparators can be configured independently for line and token comparisons through `DiffOptions.engine.comparator` and `DiffOptions.engine.tokenComparator`. Both default to `exact`.
+
+### Comparator Options
+
+All comparator factories accept optional `ComparatorOptions`:
+
+```ts
+interface ComparatorOptions {
+  lineEndings?: boolean;
+}
+```
+
+`lineEndings` defaults to `true`. For line values, different line-ending sequences are therefore treated as differences even when the normalized content matches. Setting the option to `false` excludes line endings from the comparison. This option has no effect on values without line-ending metadata, such as tokens.
+
+### Custom Comparators
+
+`createComparator()` creates a comparator from a normalization function:
+
+```ts
+const comparator = createComparator(
+  value => value.toLowerCase().replace( /[^a-z0-9]/g, '' )
+);
+```
+
+The factory applies the normalization function to both values before comparing them and also provides a corresponding `key` function.
+
+A custom comparator can alternatively implement `Comparator<C>` directly. Both approaches can be used for line and token comparisons.
+
 
 ## Tokenizers
 
