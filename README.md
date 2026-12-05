@@ -262,6 +262,42 @@ The callback receives the input string and returns an array of tokens. Each toke
 
 ## Engine
 
+The `Engine` compares two text inputs and processes the resulting comparison through an ordered sequence of processors. It accepts `EngineOptions` and processes an `Input`:
+
+```ts
+interface Input {
+  original: string;
+  modified: string;
+}
+
+interface EngineOptions< T extends TokenMeta = {} > {
+  algorithm?: Algorithm;
+  comparator?: Comparator< Line >;
+  tokenizer?: Tokenizer< T >;
+  tokenAlgorithm?: Algorithm;
+  tokenComparator?: Comparator< Token< T > >;
+  processors?: Processor< T >[];
+}
+```
+
+The default configuration uses the following settings:
+
+- `Myers` for line comparison.
+- Exact comparison for lines and tokens.
+- The configured line algorithm for token comparison, unless `tokenAlgorithm` specifies a separate algorithm.
+- No tokenization unless a tokenizer is provided.
+- `Compare` as the default processor.
+
+`process()` returns a `Result` containing both input strings and the generated line-level edit script:
+
+```ts
+interface Result< T extends TokenMeta = {} > {
+  original: string;
+  modified: string;
+  script: LineScript< T >[];
+}
+```
+
 ### Edit Script
 
 ### Processors
