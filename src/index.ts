@@ -18,7 +18,7 @@ export type * from './types/tokenizer';
 
 import { Analyzer } from './core/Analyzer';
 import { COMPARATORS, createComparator } from './core/Comparator';
-import { Diff, diff, factory } from './core/Diff';
+import { ALGORITHMS, Diff, diff, factory, PROZESSORS, TOKENIZERS } from './core/Diff';
 import { Engine } from './core/Engine';
 import { Heatmap } from './core/Heatmap';
 import { Hunk } from './core/Hunk';
@@ -47,18 +47,20 @@ import { HTML } from './renderers/HTML';
 
 
 export {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, Compare, createComparator,
-  Custom, Defragment, Diff, diff, Engine, factory, Heatmap, Histogram, HTML,
-  Hunk, HuntSzymanski, LCS, LineParser, Magnitude, Myers, Normalize, Output,
-  Patience, Similarity, Word
+  ALGORITHMS, Analyzer, ANSI, ASCII, Character, COMPARATORS, Compare,
+  createComparator, Custom, Defragment, Diff, diff, Engine, factory,
+  Heatmap, Histogram, HTML, Hunk, HuntSzymanski, LCS, LineParser,
+  Magnitude, Myers, Normalize, Output, Patience, PROZESSORS, Similarity,
+  TOKENIZERS, Word
 };
 
 
 export const diffJs = Object.assign( Diff, {
-  Analyzer, ANSI, ASCII, Character, COMPARATORS, Compare, createComparator,
-  Custom, Defragment, diff, Engine, factory, Heatmap, Histogram, HTML,
-  Hunk, HuntSzymanski, LCS, LineParser, Magnitude, Myers, Normalize, Output,
-  Patience, Similarity, Word
+  ALGORITHMS, Analyzer, ANSI, ASCII, Character, COMPARATORS, Compare,
+  createComparator, Custom, Defragment, diff, Engine, factory, Heatmap,
+  Histogram, HTML, Hunk, HuntSzymanski, LCS, LineParser, Magnitude,
+  Myers, Normalize, Output, Patience, PROZESSORS, Similarity,
+  TOKENIZERS, Word
 } );
 
 export default diffJs;
