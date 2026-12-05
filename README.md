@@ -110,7 +110,7 @@ interface Sequence< C extends Comparable > {
 
 `equals` performs element comparisons according to the configured comparator. The optional `key` function provides a lookup key for matching elements. The algorithm returns an array of edit operations (`equal`, `insert` and `delete`).
 
-The built-in implementations are:
+The built-in implementations – addressable via `ALGORITHMS` collection – are:
 
 | Class | Identifier | Description |
 |---|---|---|
