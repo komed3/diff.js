@@ -65,7 +65,7 @@ console.log( output.ansi().out() );
 The browser bundle exposes the default export as `diffJs`, including individual modules as static properties.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@komed3/diff.js@1.0.0/bundle"></script>
+<script src="https://cdn.jsdelivr.net/npm/@komed3/diff.js@1.0.0/dist/bundle.js"></script>
 <script>
   const comparison = new diffJs( original, modified );
   const output = comparison.unified();
@@ -199,7 +199,7 @@ A custom comparator can alternatively implement `Comparator<C>` directly. Both a
 
 ## Tokenizers
 
-Tokenizers split line content into tokens for fine-grained comparison. Tokenization is optional and is performed for changed lines when a tokenizer is configured.
+Tokenizers split line content into tokens for fine-grained comparison. Tokenization is optional and is performed for paired changed lines when a tokenizer is configured.
 
 A tokenizer implements the following interface:
 
