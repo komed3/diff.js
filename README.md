@@ -25,3 +25,51 @@ The package requires **Node.js 18 or later**.
 ```bash
 npm install @komed3/diff.js
 ```
+
+
+## Usage
+
+`diff.js` supports both a default export and named exports. The default export provides access to the `Diff` class and all public modules; named exports allow individual imports.
+
+### ESM
+
+```js
+import diffJs, { Diff, Myers, Word } from '@komed3/diff.js';
+
+// Default export
+const comparison = new diffJs( original, modified );
+// Named export
+const comparison = new Diff( original, modified );
+
+const output = comparison.unified();
+console.log( output.ansi().out() );
+```
+
+### CommonJS
+
+```js
+const diffJs = require( '@komed3/diff.js' );
+const { Diff, Myers, Word } = require( '@komed3/diff.js' );
+
+// Default export
+const comparison = new diffJs( original, modified );
+// Named export
+const comparison = new Diff( original, modified );
+
+const output = comparison.unified();
+console.log( output.ansi().out() );
+```
+
+### Browser Bundle
+
+The browser bundle exposes the default export as `diffJs`, including individual modules as static properties.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@komed3/diff.js@1.0.0/bundle"></script>
+<script>
+  const comparison = new diffJs( original, modified );
+  const output = comparison.unified();
+
+  console.log( output.ansi().out() );
+</script>
+```
