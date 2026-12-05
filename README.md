@@ -661,6 +661,88 @@ The built-in `ANSI`, `ASCII` and `HTML` renderers extend `Base`, which provides 
 
 ## High-level API
 
+`Diff` provides the high-level interface for text comparison. Its constructor performs the comparison immediately and stores the original inputs and resulting edit script.
+
+```ts
+const diff = new Diff( original, modified, options );
+```
+
+The instance exposes three readonly properties:
+
+- `original`: Original input string.
+- `modified`: Modified input string.
+- `result`: The generated `Result`, including the line-level edit script.
+
+### Configuration
+
+`DiffOptions<T>` combines the configuration of the individual components:
+
+| Option | Description |
+|---|---|
+| `engine` | Comparison algorithms, comparators, tokenizers and processors. |
+| `format` | Default formatter options, including granularity and unified magnitude settings. |
+| `render` | Default callbacks for built-in renderers. |
+| `hunk` | Default hunk context. |
+| `similarity` | Default similarity settings. |
+| `heatmap` | Default heatmap settings. |
+
+The `engine` option accepts the following configuration:
+
+- `algorithm`: Line comparison algorithm.
+- `comparator`: Line comparator.
+- `tokenizer`: Tokenizer for changed lines.
+- `tokenAlgorithm`: Optional algorithm for token comparison.
+- `tokenComparator`: Optional comparator for token comparison.
+- `processors`: Optional sequence of post-processors.
+
+Algorithms can be specified by built-in identifier, instance or constructor. Comparators accept built-in identifiers, comparator instances or configuration objects containing `type` and optional `options`. Tokenizers accept built-in identifiers, instances, constructors or configuration objects. Custom tokenizers use the `custom` type with `CustomTokenizerOptions`.
+
+Processors accept built-in identifiers, instances or constructors. The available built-in processors are `compare`, `normalize` and `defragment`.
+
+The default formatter granularity is `token`. Unified magnitude settings default to an empty configuration, enabling the default magnitude data to be generated.
+
+### Instance Methods
+
+The `Diff` instance provides access to the analysis and formatting components:
+
+| Method | Return type | Description |
+|---|---|---|
+| `hunks(options?)` | `HunkData[]` | Creates hunks from the edit script. |
+| `analyze()` | `Analyzer` | Creates an analyzer for the comparison result. |
+| `similarity(options?)` | `Similarity` | Creates a configured similarity calculator. |
+| `heatmap(options?)` | `HeatmapData` | Generates heatmap data. |
+| `inline(options?)` | `Output<InlineData>` | Formats inline output. |
+| `sideBySide(options?)` | `Output<SideBySideData>` | Formats side-by-side output. |
+| `unified(options?)` | `Output<UnifiedData>` | Formats unified output. |
+| `format(type, options?)` | `Output` | Selects a formatter by identifier. |
+
+The `format()` method accepts `inline`, `sideBySide` or `unified`. Its return type depends on the selected format.
+
+Per-call options are merged with the corresponding instance defaults, with per-call values taking precedence. This applies to hunk creation, similarity calculation, heatmap generation and formatting. The renderer defaults supplied through `render` are passed to the resulting `Output` instance and can be overridden by the built-in rendering methods.
+
+### Convenience Functions
+
+`diff()` provides a functional alternative to constructing a `Diff` instance directly:
+
+```ts
+const comparison = diff( original, modified, options );
+```
+
+It accepts the same inputs and options as the `Diff` constructor and returns a `Diff` instance.
+
+`factory()` creates a reusable comparison function with shared configuration:
+
+```ts
+const compare = factory( {
+  engine: { tokenizer: 'word' },
+  format: { granularity: 'token' }
+} );
+
+const comparison = compare( original, modified );
+```
+
+The returned function accepts the two input strings and creates a new `Diff` instance for each comparison. The configured options are reused across calls.
+
 
 ## Public Exports
 
