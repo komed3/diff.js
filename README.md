@@ -300,6 +300,45 @@ interface Result< T extends TokenMeta = {} > {
 
 ### Edit Script
 
+Each `LineScript` entry represents an operation between the original and modified text. It contains the corresponding `Line` objects, an operation and, when tokenization is enabled for a changed line, an optional token-level `EditScript`. A missing line is represented by `null`.
+
+```ts
+interface LineScript< T extends TokenMeta = {} > {
+  original: Line | null;
+  modified: Line | null;
+  operation: LineOperation;
+  edit?: EditScript< T >;
+}
+
+interface EditScript< T extends TokenMeta = {} > {
+  original: Token< T >[];
+  modified: Token< T >[];
+  operations: Operation[];
+}
+```
+
+Line-level operations include `equal`, `insert`, `delete` and `change`. Token-level operations include `equal`, `insert` and `delete`:
+
+| Type | Meaning |
+|---|---|
+| `equal` | Matching ranges on both sides. |
+| `insert` | A range exists only in the modified text. |
+| `delete` | A range exists only in the original text. |
+| `change` | A line was replaced by another line. |
+
+`Operation` defines token-level operations. `LineOperation` extends these types with `change`, which is used exclusively by the line-level script.
+
+Operation ranges use the following structure:
+
+```ts
+interface Range {
+  readonly start: number;
+  readonly length: number;
+}
+```
+
+`start` specifies a zero-based index in the corresponding sequence. `length` specifies the number of elements in the range. Insertions and deletions have a zero-length range on the side without content.
+
 ### Processors
 
 ### Lines
