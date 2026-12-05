@@ -86,3 +86,44 @@ The library separates text comparison into four stages:
 
 The edit script forms the common foundation for all subsequent operations. Comparison remains independent of formatting and rendering, allowing a single result to be reused for different output formats and analyses.
 
+
+## Algorithms
+
+
+## Comparators
+
+
+## Tokenizers
+
+
+## Engine
+
+
+## Hunks & Magnitude
+
+
+## Analysis
+
+### Analyzer
+
+### Similarity
+
+### Heatmap
+
+
+## Formatters
+
+
+## Renderers
+
+
+## High-level API
+
+
+## Public Exports
+
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.  
+© Copyright 2026 Paul Köhler (komed3).
