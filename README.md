@@ -199,6 +199,66 @@ A custom comparator can alternatively implement `Comparator<C>` directly. Both a
 
 ## Tokenizers
 
+Tokenizers split line content into tokens for fine-grained comparison. Tokenization is optional and is performed only for changed lines when token-level formatting is used.
+
+A tokenizer implements the following interface:
+
+```ts
+interface Tokenizer< T extends TokenMeta = {} > {
+  tokenize ( text: string ) : Token< T >[];
+}
+```
+
+Each `Token` contains the following properties:
+
+- `type`: Token category.
+- `value`: Token content.
+- `start`: Start offset in the input string.
+- `end`: End offset in the input string.
+
+`TokenMeta` serves as the base type for custom token metadata. Additional properties can be defined through the generic type parameter:
+
+```ts
+type TokenMeta = object;
+
+type Token< T extends TokenMeta = {} > = T & {
+  readonly type: string;
+  readonly value: string;
+  readonly start: number;
+  readonly end: number;
+};
+```
+
+The built-in implementations are:
+
+| Class | Identifier | Description |
+|---|---|---|
+| `Word` | `word` | Uses `Intl.Segmenter` with word granularity. Tokens are classified as `word`, `whitespace` or `punctuation`. |
+| `Character` | `character` | Splits text into Unicode grapheme clusters. Each token has the type `character`. |
+| `Custom` | – | Delegates tokenization to a supplied callback. |
+
+`TokenizerOptions` supports an optional `locale` property, which is passed to the built-in segmenters:
+
+```ts
+interface TokenizerOptions {
+  locale?: string;
+}
+```
+
+The built-in tokenizers are available through the `TOKENIZERS` collection and can be configured through `DiffOptions.engine.tokenizer`. Custom tokenizer instances and constructors can also be supplied.
+
+### Custom Tokenizers
+
+`CustomTokenizerOptions` defines the callback used by the `Custom` tokenizer:
+
+```ts
+interface CustomTokenizerOptions< T extends TokenMeta = {} > {
+  callback ( text: string ) : Token< T >[];
+}
+```
+
+The callback receives the input string and returns an array of tokens. Each token must provide a `type`, `value`, `start` and `end` property. The offsets refer to positions in the input string.
+
 
 ## Engine
 
