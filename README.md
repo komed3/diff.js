@@ -6,16 +6,16 @@ The library consists of independent modules that can be used separately or throu
 
 ## Features
 
-- **Diff algorithms:** Myers, LCS, Hunt–Szymanski, Patience and Histogram.
-- **Comparators:** Exact, whitespace-aware, case-insensitive and Unicode-aware comparison.
-- **Tokenizers:** Word, character and custom tokenization.
-- **Processors:** Compare, Normalize and Defragment.
-- **Formatters:** Inline, side-by-side and unified output.
-- **Renderers:** ANSI, ASCII and HTML output, plus custom renderers.
-- **Statistics:** Counts for lines, characters, tokens and edit operations.
-- **Hunks:** Grouping of changes with configurable context.
-- **Analysis:** Similarity scores, heatmaps and change magnitude.
-- **Modular API:** Individual components and a high-level `Diff` interface.
+- **[Algorithms](#algorithms)** – Myers, LCS, Hunt–Szymanski, Patience and Histogram.
+- **[Comparators](#comparators)** – Exact, whitespace-aware, case-insensitive and Unicode-aware comparison.
+- **[Tokenizers](#tokenizers)** – Word, character and custom tokenization.
+- **[Processors](#processors)** – Compare, Normalize and Defragment.
+- **[Formatters](#formatters)** – Inline, side-by-side and unified output.
+- **[Renderers](#renderers)** – ANSI, ASCII and HTML output, plus custom renderers.
+- **[Statistics](#analyzer)** – Counts for lines, characters, tokens and edit operations.
+- **[Hunks](#hunks--magnitude)** – Grouping of changes with configurable context.
+- **[Analysis](#analysis)** – Similarity scores, heatmaps and change magnitude.
+- **[Modular API](#high-level-api)** – Individual components and a high-level `Diff` interface.
 
 
 ## Installation
@@ -201,6 +201,12 @@ A custom comparator can alternatively implement `Comparator<C>` directly. Both a
 
 
 ## Engine
+
+### Edit Script
+
+### Processors
+
+### Lines
 
 
 ## Hunks & Magnitude
