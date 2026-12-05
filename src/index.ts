@@ -1,3 +1,17 @@
+/**
+ * diff.js
+ *
+ * Modular text comparison library for JavaScript and TypeScript.
+ *
+ * Provides algorithms and components for comparing, analyzing,
+ * formatting and rendering text differences.
+ *
+ * @author Paul Köhler (komed3)
+ * @license MIT
+ * @version 1.0.0
+ */
+
+
 export type * from './types/algorithm';
 export type * from './types/analyze';
 export type * from './types/comparator';
