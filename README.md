@@ -39,7 +39,7 @@ import diffJs, { Diff, Myers, Word } from '@komed3/diff.js';
 // Default export
 const comparison = new diffJs( original, modified );
 // Named export
-const comparison = new Diff( original, modified );
+const namedComparison = new Diff( original, modified );
 
 const output = comparison.unified();
 console.log( output.ansi().out() );
@@ -54,7 +54,7 @@ const { Diff, Myers, Word } = require( '@komed3/diff.js' );
 // Default export
 const comparison = new diffJs( original, modified );
 // Named export
-const comparison = new Diff( original, modified );
+const namedComparison = new Diff( original, modified );
 
 const output = comparison.unified();
 console.log( output.ansi().out() );
