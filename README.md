@@ -89,6 +89,56 @@ The edit script forms the common foundation for all subsequent operations. Compa
 
 ## Algorithms
 
+An algorithm implements the `Algorithm` interface:
+
+```ts
+interface Algorithm {
+  diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[];
+}
+```
+
+The algorithm receives a `Sequence<C>` containing both input arrays and the configured comparator functions:
+
+```ts
+interface Sequence< C extends Comparable > {
+  original: readonly C[];
+  modified: readonly C[];
+  equals: ( o: C, m: C ) => boolean;
+  key?: ( value: C ) => unknown;
+}
+```
+
+`equals` performs element comparisons according to the configured comparator. The optional `key` function provides a lookup key for matching elements. The algorithm returns an array of edit operations (`equal`, `insert` and `delete`).
+
+The built-in implementations are:
+
+| Class | Identifier | Description |
+|---|---|---|
+| `Myers` | `myers` | Myers' shortest edit script algorithm. |
+| `LCS` | `lcs` | Longest Common Subsequence using dynamic programming. |
+| `HuntSzymanski` | `huntSzymanski` | LCS-based algorithm optimized for sparse matches. |
+| `Patience` | `patience` | Uses unique common elements as anchors and selects an increasing subsequence. |
+| `Histogram` | `histogram` | Selects anchors based on element occurrence frequencies. |
+
+Algorithms can be specified as instances, constructors or identifiers through `DiffOptions.engine.algorithm` and `DiffOptions.engine.tokenAlgorithm`. The `Engine` constructor accepts `Algorithm` instances directly through `EngineOptions`.
+
+### Custom Algorithms
+
+Custom algorithms implement the `Algorithm` interface and return valid operations with ranges relative to the supplied sequences:
+
+```ts
+import type { Algorithm, Comparable, Sequence, Operation } from '@komed3/diff.js';
+
+class MyAlgorithm implements Algorithm {
+  public diff < C extends Comparable > ( seq: Sequence< C > ) : Operation[] {
+    // Return equal, insert and delete operations.
+    return [];
+  }
+}
+```
+
+The engine supplies the configured comparator to the algorithm through `Sequence`. Custom implementations should use `seq.equals` for element comparisons to preserve the configured comparison semantics. The optional `seq.key` function can be used to accelerate candidate lookup.
+
 
 ## Comparators
 
