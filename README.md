@@ -586,6 +586,78 @@ interface Formatter< O extends FormatterData > {
 
 ## Renderers
 
+Renderers convert formatter data into an output representation. The built-in renderer types are `ansi`, `ascii` and `html`.
+
+Each render result provides an `out()` function for the complete output and a generator for accessing individual elements:
+
+| Format | Complete Output | Element Generator |
+|---|---|---|
+| Inline | `out()` | `lines()` |
+| Side-by-side | `out()` | `rows()` |
+| Unified | `out()` | `hunks()` |
+
+The generators yield callable render functions. These functions produce the output for their respective elements and expose additional functions where applicable:
+
+- **Lines** provide `tokens()` in token granularity.
+- **Side-by-side rows** expose `original` and `modified` line render functions, either of which may be `null`.
+- **Unified hunks** provide `header()`, `magnitude()` and `lines()`.
+
+The generators allow individual elements to be rendered independently of the complete output.
+
+### Render Options
+
+`RenderOptions<O>` defines callbacks for the individual rendering stages. Each callback receives a context object containing the formatter data, format type and shared rendering metadata. Contexts for individual elements also provide the corresponding line, row, token or hunk information.
+
+| Callback | Purpose |
+|---|---|
+| `token(ctx)` | Renders an individual token. |
+| `lineNumber(ctx)` | Renders a line number. |
+| `ending(ctx)` | Renders line-ending information. |
+| `line(ctx)` | Combines the line number, tokens and ending. |
+| `skip(ctx)` | Renders an omitted range. |
+| `lines(ctx)` | Combines inline lines. |
+| `row(ctx)` | Combines the original and modified sides of a row. |
+| `rows(ctx)` | Combines side-by-side rows. |
+| `header(ctx)` | Renders a unified hunk header. |
+| `magnitude(ctx)` | Renders hunk magnitude data. |
+| `hunk(ctx)` | Combines the header, magnitude and lines of a hunk. |
+| `hunks(ctx)` | Combines unified hunks. |
+
+The callbacks are optional. The built-in renderers provide defaults for all stages, which can be selectively overridden.
+
+`FormatSide` identifies `inline`, `original` or `modified`. The rendering context also provides the format type, line count, maximum line length and maximum line-number width.
+
+The `line` callback receives already-rendered line numbers and ending information. Its `tokens` property contains rendered token values in token granularity and plain strings in line granularity.
+
+### Output
+
+The `Output` class provides the following methods for rendering formatter data:
+
+- `ansi(options?)`
+- `ascii(options?)`
+- `html(options?)`
+- `render(type, options?)`
+- `custom(RendererClass, options?)`
+- `json()`
+
+Rendering methods accept optional `RenderOptions` and return a structured render result. `json()` returns the formatter data as a JSON string.
+
+### Custom Renderers
+
+Custom renderers implement the `Renderer<O>` interface:
+
+```ts
+interface Renderer< O > {
+  render < T extends RenderSource > ( data: T ) : RenderOutput< O, T >;
+}
+```
+
+`RenderOutput` maps the formatter data type to its corresponding structured render result: `InlineRender`, `SideBySideRender` or `UnifiedRender`. This preserves format-specific element access and return types.
+
+Custom renderer classes can be supplied to `Output.custom()`. Their constructors accept `RenderOptions<O>` and may define an additional context type for custom callback options.
+
+The built-in `ANSI`, `ASCII` and `HTML` renderers extend `Base`, which provides the shared rendering pipeline. Their default callbacks define the respective output representations.
+
 
 ## High-level API
 
