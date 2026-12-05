@@ -16,3 +16,12 @@ The library consists of independent modules that can be used separately or throu
 - **Hunks:** Grouping of changes with configurable context.
 - **Analysis:** Similarity scores, heatmaps and change magnitude.
 - **Modular API:** Individual components and a high-level `Diff` interface.
+
+
+## Installation
+
+```bash
+npm install @komed3/diff.js
+```
+
+**Requirements:** Node.js 18 or later.
