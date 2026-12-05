@@ -439,11 +439,95 @@ The `insert` and `delete` totals always include replaced content on both sides. 
 
 ## Analysis
 
+The analysis components operate on a `Result` and provide statistics, similarity scores, change distributions and visual representations.
+
 ### Analyzer
+
+`Analyzer` provides independent methods for inspecting different aspects of a comparison:
+
+| Method | Return Type | Description |
+|---|---|---|
+| `lines()` | `MetricStats` | Line counts and change rates. |
+| `characters()` | `CharacterStats` | Character counts in UTF-16 code units, Unicode code points and UTF-8 bytes, including line endings. |
+| `tokens()` | `TokenStats` | Token counts, changed-line coverage and token change blocks. |
+| `operations()` | `OperationStats` | Operation totals and change-block classifications. |
+| `blocks()` | `Block[]` | Contiguous groups of changed operations. |
+| `patterns()` | `PatternStats` | Operation runs, transitions and recurring sequences. |
+| `distribution()` | `DistributionStats` | Spatial distribution and concentration of changes. |
+
+#### MetricStats
+
+`MetricStats` provides `original`, `modified`, `equal`, `inserted`, `deleted` and `changed` counts, together with the following metrics:
+
+- `delta`: Difference between modified and original counts.
+- `changeRate`: Overall proportion of changed content.
+- `insertionRate` and `deletionRate`: Relative insertion and deletion rates.
+- `retentionRate`: Proportion of the original content retained.
+- `growthRate` and `sizeRatio`: Relative size change and size ratio. Both are `null` when the original size is zero.
+
+#### CharacterStats
+
+`CharacterStats` contains a `CharacterMetric` for each counting method. Each metric separates equal, inserted, deleted and changed characters on both sides.
+
+#### TokenStats
+
+`TokenStats` reports token counts, changed token blocks, largest and average block sizes, changed-line coverage and change rates. Token statistics only include lines for which token-level edits were generated.
+
+#### OperationStats
+
+`OperationStats` provides counts for equal, insert, delete and change operations. It also distinguishes insertion-only, deletion-only, replacement, change-only and mixed blocks.
+
+#### Block
+
+A `Block` represents a contiguous group of operations and contains the original and modified ranges, insertion, deletion and change counts, its `type`, `size` and `churn`. The supported block types are `insert`, `delete`, `replace`, `change` and `mixed`.
+
+#### PatternStats
+
+`PatternStats` describes consecutive operation runs, transitions between operation types, recurring sequences of two or three operations and per-type run magnitudes.
+
+#### DistributionStats
+
+`DistributionStats` describes the spatial distribution of changes. It provides affected ranges, density, coverage and gap statistics for both sides, as well as block statistics grouped by type and overall change concentration.
 
 ### Similarity
 
+`Similarity` calculates similarity scores from a `Result`:
+
+```ts
+interface SimilarityOptions {
+  mode?: 'retention' | 'similarity' | 'combined';
+  weighting?: 'lines' | 'characters';
+  locale?: string;
+}
+```
+
+The available modes define different scoring methods:
+
+- `retention`: Measures the proportion of original content retained.
+- `similarity`: Measures common content relative to the larger side.
+- `combined`: Combines retention and similarity by averaging both scores.
+
+Weighting defaults to `characters`. The `lines` mode assigns equal weight to each line. Character weighting uses Unicode grapheme lengths and supports an optional locale.
+
+`get()` returns the overall score between `0` and `1`, or `null` when a required token-level comparison is unavailable. `lines()` returns a `SimilarityLine[]` containing the per-line scores, line indices, operation type, original and modified lengths, and common length.
+
 ### Heatmap
+
+`Heatmap` maps changes to a two-dimensional grid. The `create(result)` method generates a `HeatmapData` object using the following options:
+
+```ts
+interface HeatmapOptions {
+  x?: number | 'auto';
+  y?: number | 'auto';
+  filter?: 'all' | 'insert' | 'delete' | 'change';
+}
+```
+
+Both dimensions default to `'auto'`. The filter defaults to `'all'`.
+
+`HeatmapData` contains `width`, `height` and a flat `cells` array. Each `HeatmapCell` provides its grid coordinates, `intensity`, total `activity` and separate insertion, deletion and change weights.
+
+Intensity ranges from `-1` (deletion) to `+1` (insertion). Change activity contributes to total activity but not to signed intensity. The maximum grid size is one million cells.
 
 
 ## Formatters
