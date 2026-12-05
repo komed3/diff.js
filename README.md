@@ -20,8 +20,8 @@ The library consists of independent modules that can be used separately or throu
 
 ## Installation
 
+The package requires **Node.js 18 or later**.
+
 ```bash
 npm install @komed3/diff.js
 ```
-
-**Requirements:** Node.js 18 or later.
