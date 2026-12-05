@@ -341,6 +341,26 @@ interface Range {
 
 ### Processors
 
+Processors implement the `Processor` interface and receive the current `Result` together with the engine context:
+
+```ts
+interface Processor< T extends TokenMeta = {} > {
+  process ( result: Result< T >, context: EngineContext< T > ) : Result< T >;
+}
+```
+
+Processors are executed in the order specified by `EngineOptions.processors`. The default pipeline contains only `Compare`.
+
+The built-in processors are:
+
+| Class | Identifier | Description |
+|---|---|---|
+| `Compare` | `compare` | Parses both inputs into lines, compares them using the configured algorithm and creates the line-level edit script. When a tokenizer is provided, paired changed lines also receive token-level edit scripts.
+| `Defragment` | `defragment` | Merges token-level changes separated by short equal ranges into larger delete and insert operations. The maximum gap is configurable through `maxGap`, which defaults to `1`. |
+| `Normalize` | `normalize` | Refines token-level edit scripts by identifying matching prefixes and suffixes around changed ranges, using the configured token comparator. |
+
+The built-in processors are available through the `PROZESSORS` collection. Processor instances and constructors can also be supplied through `EngineOptions.processors`.
+
 ### Lines
 
 
