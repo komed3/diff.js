@@ -30,9 +30,9 @@ import { Output } from './Output';
 import { Similarity } from './Similarity';
 
 
-const algorithms = { myers: Myers, lcs: LCS, huntSzymanski: HuntSzymanski, histogram: Histogram, patience: Patience } as const;
-const tokenizers = { word: Word, character: Character } as const;
-const processors = { compare: Compare, defragment: Defragment, normalize: Normalize } as const;
+export const ALGORITHMS = { myers: Myers, lcs: LCS, huntSzymanski: HuntSzymanski, histogram: Histogram, patience: Patience } as const;
+export const TOKENIZERS = { word: Word, character: Character } as const;
+export const PROZESSORS = { compare: Compare, defragment: Defragment, normalize: Normalize } as const;
 
 
 export class Diff< T extends TokenMeta = {} > {
@@ -46,7 +46,7 @@ export class Diff< T extends TokenMeta = {} > {
     if ( value === undefined ) return undefined;
 
     if ( typeof value === 'function' ) return new value();
-    if ( typeof value === 'string' && value in algorithms ) return new algorithms[ value ]();
+    if ( typeof value === 'string' && value in ALGORITHMS ) return new ALGORITHMS[ value ]();
     if ( typeof value === 'object' && value !== null ) return value;
 
     throw new TypeError( `Invalid diff algorithm: ${ JSON.stringify( value ) }` );
@@ -66,11 +66,11 @@ export class Diff< T extends TokenMeta = {} > {
     if ( value === undefined ) return undefined;
 
     if ( typeof value === 'function' ) return new value();
-    if ( typeof value === 'string' && value in tokenizers ) return new tokenizers[ value ]() as unknown as Tokenizer< T >;
+    if ( typeof value === 'string' && value in TOKENIZERS ) return new TOKENIZERS[ value ]() as unknown as Tokenizer< T >;
 
     if ( typeof value === 'object' && value !== null ) return 'tokenize' in value
       ? value : value.type === 'custom' ? new Custom< T >( value.options )
-      : new tokenizers[ value.type ]( value.options ) as unknown as Tokenizer< T >;
+      : new TOKENIZERS[ value.type ]( value.options ) as unknown as Tokenizer< T >;
 
     throw new TypeError( `Invalid tokenizer: ${ JSON.stringify( value ) }` );
   }
@@ -79,7 +79,7 @@ export class Diff< T extends TokenMeta = {} > {
     if ( values === undefined ) return undefined;
 
     return values.map( v => {
-      if ( typeof v === 'string' && v in processors ) return new processors[ v ]();
+      if ( typeof v === 'string' && v in PROZESSORS ) return new PROZESSORS[ v ]();
       if ( typeof v === 'function' ) return new v();
       if ( typeof v === 'object' && v !== null && 'process' in v && typeof v.process === 'function' ) return v;
 
