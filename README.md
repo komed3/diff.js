@@ -48,7 +48,7 @@ console.log( output.ansi().out() );
 ### CommonJS
 
 ```js
-const diffJs = require( '@komed3/diff.js' );
+const diffJs = require( '@komed3/diff.js' ).default;
 const { Diff, Myers, Word } = require( '@komed3/diff.js' );
 
 // Default export
