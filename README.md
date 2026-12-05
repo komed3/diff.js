@@ -382,6 +382,60 @@ The offsets refer to positions in the original input string. `offset` marks the 
 
 ## Hunks & Magnitude
 
+The `Hunk` class groups changed lines together with their surrounding context:
+
+```ts
+interface HunkOptions {
+  context?: number | 'all';
+}
+```
+
+The default context is three lines. A numeric value specifies the number of unchanged lines included before and after each change. `'all'` includes the complete script. Changes whose context ranges overlap or touch are merged into a single hunk.
+
+`Hunk.create(result)` returns an array of `HunkData` objects. Each hunk contains the original and modified ranges, a `HunkHeader` and the corresponding `LineScript` entries:
+
+```ts
+interface HunkData< T extends TokenMeta = {} > {
+  readonly original: Range;
+  readonly modified: Range;
+  readonly header: HunkHeader;
+  readonly lines: readonly LineScript< T >[];
+}
+
+interface HunkHeader {
+  readonly original: Range;
+  readonly modified: Range;
+}
+```
+
+The hunk ranges use zero-based positions. Header ranges adjust the starting positions for display, using one-based line numbers when the corresponding range is non-empty.
+
+`Magnitude` calculates metrics for an individual hunk. Its constructor accepts a `HunkData` object or `null` and provides the following methods:
+
+- `absolute(options)` – Returns the absolute value of a metric.
+- `relative(options)` – Returns the metric relative to a specified base.
+- `percentage(options)` – Returns the metric as a percentage of the base.
+- `boxes(options)` – Returns a compact distribution of insertions, deletions and changes.
+
+Magnitude metrics are based on the character lengths of line content, excluding line endings. Token-level edit scripts are used to distinguish equal, inserted, deleted and changed content within replaced lines.
+
+The shared `MagnitudeOptions` interface defines the metric and reference base:
+
+```ts
+interface MagnitudeOptions {
+  metric?: keyof MetricStats;
+  base?: 'original' | 'modified' | 'combined' | 'maximum' | number;
+}
+```
+
+The default metric is `changed`, and the default base is `original`. A numeric value can be used as a custom base.
+
+`MagnitudePercentageOptions` extends the shared options with `precision` (default `1`). `MagnitudeBoxesOptions` adds `total` (default `5`) and `change` (default `false`).
+
+The box result contains insertion and deletion totals, the total number of boxes and four segments: `insert`, `delete`, `change` and `empty`.
+
+The `insert` and `delete` totals always include replaced content on both sides. With `change` set to `false`, replacements also contribute to both the insert and delete segments. With `change` set to `true`, replacements are represented separately in the change segment. The remaining boxes are assigned to the empty segment.
+
 
 ## Analysis
 
