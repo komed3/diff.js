@@ -532,6 +532,57 @@ Intensity ranges from `-1` (deletion) to `+1` (insertion). Change activity contr
 
 ## Formatters
 
+Formatters transform a `Result` into presentation-independent data structures. Three formats are available:
+
+| Class | Identifier | Return Type | Description |
+|---|---|---|---|
+| `Inline` | `inline` | `InlineData` | Sequential list of lines with combined changes. |
+| `SideBySide` | `sideBySide` | `SideBySideData` | Rows containing the original and modified lines independently. |
+| `Unified` | `unified` | `UnifiedData` | Change hunks with headers and optional magnitude metrics. |
+
+All formats support `FormatterOptions`:
+
+```ts
+interface FormatterOptions extends HunkOptions {
+  granularity?: 'line' | 'token';
+}
+```
+
+Granularity defaults to `line`. Token granularity uses token-level edit scripts for changed lines. If tokenization is disabled, changed lines remain represented as line-level changes.
+
+The `context` option controls the number of unchanged lines included around changes. It defaults to `3`. Changes with overlapping or touching context ranges are grouped into the same hunk. Unchanged ranges outside the hunks are represented by `SkipRange` entries. Setting `context` to `'all'` includes the complete script without skipped ranges.
+
+`UnifiedOptions` extends `FormatterOptions` with optional magnitude calculations:
+
+```ts
+interface UnifiedOptions extends FormatterOptions {
+  magnitude?: {
+    absolute?: MagnitudeOptions;
+    relative?: MagnitudeOptions;
+    percentage?: MagnitudePercentageOptions;
+    boxes?: MagnitudeBoxesOptions;
+  };
+}
+```
+
+The resulting data structures depend on the selected format:
+
+- `InlineData` contains `granularity` and `lines`. Each entry is either an `InlineLine` or a `SkipRange`.
+- `SideBySideData` contains `granularity` and `rows`. Each row is either a `SideBySideRow` or a `SkipRange`. A `SideBySideRow` contains an original and modified `InlineLine`, either of which may be `null`.
+- `UnifiedData` contains `granularity` and `hunks`. Each hunk includes its ranges, header, formatted lines and configured magnitude results.
+
+A `SkipRange` contains the original and modified ranges, either of which may be `null`.
+
+An `InlineLine` contains a line number, operation type, an array of tokens and line-ending information. Each `InlineToken` has a `type` (`equal`, `insert` or `delete`) and a `value`. `InlineEnding` preserves the original and modified line endings, including `null` when a side is absent.
+
+The `Formatter<O>` interface defines the common contract for custom formatters:
+
+```ts
+interface Formatter< O extends FormatterData > {
+  format ( result: Result ) : O;
+}
+```
+
 
 ## Renderers
 
