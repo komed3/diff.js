@@ -199,7 +199,7 @@ A custom comparator can alternatively implement `Comparator<C>` directly. Both a
 
 ## Tokenizers
 
-Tokenizers split line content into tokens for fine-grained comparison. Tokenization is optional and is performed only for changed lines when token-level formatting is used.
+Tokenizers split line content into tokens for fine-grained comparison. Tokenization is optional and is performed for changed lines when a tokenizer is configured.
 
 A tokenizer implements the following interface:
 
