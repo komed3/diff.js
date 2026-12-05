@@ -1,6 +1,6 @@
 {
   "name": "@komed3/diff.js",
-  "description": "A modular text diff library with multiple algorithms, token-level analysis, formatting and rendering.",
+  "description": "Modular text diff library with multiple algorithms, token-level analysis, formatting and rendering",
   "license": "MIT",
   "version": "1.0.0",
   "author": {
@@ -29,7 +29,6 @@
     "unified-diff",
     "side-by-side",
     "html",
-    "cli",
     "ascii",
     "ansi"
   ],
